@@ -1,0 +1,266 @@
+
+================================================================
+  REPORTING TRÉSORERIE AWB — SCRIPTS POWER QUERY M
+  À coller dans Power BI Desktop > Transform Data > Advanced Editor
+  Source : DataModel_PowerBI.xlsx
+================================================================
+
+=== PARAMÈTRE À CRÉER D'ABORD ===
+  Home > Manage Parameters > New Parameter
+  Nom : pChemin_Fichier
+  Type : Texte
+  Valeur par défaut : C:\Votre\Chemin\DataModel_PowerBI.xlsx
+
+================================================================
+FACT_Marche
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_Marche",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"EUR_MAD", type number},
+        {"USD_MAD", type number},
+        {"ESTR", type number},
+        {"SOFR", type number},
+        {"Delta_EUR", type number},
+        {"Delta_USD", type number},
+        {"Delta_ESTR_bps", type number},
+        {"Delta_SOFR_bps", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+FACT_Cash
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_Cash",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"Pivot1_EUR", type number}, {"Pivot1_USD", type number},
+        {"Pivot2_EUR", type number}, {"Pivot2_USD", type number},
+        {"Annexes_EUR", type number}, {"Annexes_USD", type number},
+        {"EUR_MAD", type number}, {"USD_MAD", type number},
+        {"CV_Pivot1_MAD", type number}, {"CV_Pivot2_MAD", type number},
+        {"CV_Annexes_MAD", type number}, {"CV_Total_MAD", type number},
+        {"Delta_J1_MAD", type number}, {"Delta_J1_Pct", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+FACT_Placements
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_Placements",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"EUR_MAD", type number}, {"USD_MAD", type number},
+        {"ESTR", type number}, {"SOFR", type number},
+        {"BL_Enc_EUR", type number}, {"BL_TMP_EUR", type number},
+        {"BL_Enc_USD", type number}, {"BL_TMP_USD", type number},
+        {"BL_CV_MAD", type number}, {"BL_TMP_Pond", type number},
+        {"FX_Enc_EUR", type number}, {"FX_TMP_EUR", type number},
+        {"FX_Enc_USD", type number}, {"FX_TMP_USD", type number},
+        {"FX_CV_MAD", type number}, {"FX_TMP_Pond", type number},
+        {"FZ_Enc_EUR", type number}, {"FZ_TMP_EUR", type number},
+        {"FZ_Enc_USD", type number}, {"FZ_TMP_USD", type number},
+        {"FZ_CV_MAD", type number}, {"FZ_TMP_Pond", type number},
+        {"BE_Enc_EUR", type number}, {"BE_TMP_EUR", type number},
+        {"BE_Enc_USD", type number}, {"BE_TMP_USD", type number},
+        {"BE_CV_MAD", type number}, {"BE_TMP_Pond", type number},
+        {"TMP_Global_EUR", type number}, {"Spread_EUR_vs_ESTR_bps", type number},
+        {"TMP_Global_USD", type number}, {"Spread_USD_vs_SOFR_bps", type number},
+        {"CV_Total_MAD", type number}, {"TMP_Moy_Global", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+FACT_Emprunts
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_Emprunts",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"EUR_MAD", type number}, {"USD_MAD", type number},
+        {"ESTR", type number}, {"SOFR", type number},
+        {"FilX_CV_MAD", type number}, {"FilX_TMP_Pond", type number},
+        {"FilY_CV_MAD", type number}, {"FilY_TMP_Pond", type number},
+        {"FilZ_CV_MAD", type number}, {"FilZ_TMP_Pond", type number},
+        {"TradesLoan_CV_MAD", type number}, {"TradesLoan_TMP_Pond", type number},
+        {"BanqEtr_CV_MAD", type number}, {"BanqEtr_TMP_Pond", type number},
+        {"BanqLoc_CV_MAD", type number}, {"BanqLoc_TMP_Pond", type number},
+        {"DAT_CV_MAD", type number}, {"DAT_TMP_Pond", type number},
+        {"Cout_Moy_EUR", type number}, {"Spread_EUR_vs_ESTR_bps", type number},
+        {"Cout_Moy_USD", type number}, {"Spread_USD_vs_SOFR_bps", type number},
+        {"CV_Total_MAD", type number}, {"Cout_Moy_Global", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+FACT_CPs_Historique
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_CPs_Historique",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"EUR_MAD", type number}, {"USD_MAD", type number},
+        {"ESTR", type number}, {"SOFR", type number},
+        {"Enc_EUR", type number}, {"TMP_EUR", type number},
+        {"Enc_USD", type number}, {"TMP_USD", type number},
+        {"CV_Total_MAD", type number},
+        {"Spread_EUR_vs_ESTR_bps", type number},
+        {"Spread_USD_vs_SOFR_bps", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+FACT_GestionDeleguee
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_GestionDeleguee",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"EUR_MAD", type number}, {"USD_MAD", type number},
+        {"ESTR", type number}, {"SOFR", type number},
+        {"Enc_EUR_Emprunte", type number}, {"TMP_EUR_Cout", type number},
+        {"Enc_USD_Emprunte", type number}, {"TMP_USD_Cout", type number},
+        {"CV_Total_MAD", type number},
+        {"Spread_EUR_vs_ESTR_bps", type number},
+        {"Spread_USD_vs_SOFR_bps", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+FACT_PL
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="FACT_PL",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"Compartiment", type text},
+        {"PL_N1", type number}, {"PL_N", type number},
+        {"Variation", type number},
+        {"PL_YTD_N", type number}, {"PL_YTD_N1", type number},
+        {"Variation_YTD", type number},
+        {"Objectif", type number}, {"TRO", type number}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null)
+in
+    FilteredRows
+
+================================================================
+DIM_Calendrier
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="DIM_Calendrier",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"Annee", Int64.Type},
+        {"Trimestre", Int64.Type},
+        {"Mois_Num", Int64.Type},
+        {"Mois_Nom", type text},
+        {"Semaine", Int64.Type},
+        {"Jour_Semaine", Int64.Type},
+        {"Jour_Sem_Nom", type text},
+        {"Is_Weekend", Int64.Type},
+        {"Annee_Mois", type text},
+        {"QuarterLabel", type text}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null),
+    AddMoisAnnee = Table.AddColumn(FilteredRows, "Mois_Annee_Label",
+        each Date.ToText([Date], "MMM yyyy"), type text)
+in
+    AddMoisAnnee
+
+================================================================
+DIM_Tickets_CPs
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="DIM_Tickets_CPs",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"N_Ticket", type text}, {"Type", type text},
+        {"Emetteur", type text}, {"Devise", type text},
+        {"Date_Emission", type date}, {"Date_Echeance", type date},
+        {"Duree_j", Int64.Type}, {"Jours_Restants", Int64.Type},
+        {"Montant_Devise", type number}, {"Taux", type number},
+        {"Limite_Globale_MAD", type number},
+        {"Expo_Totale_MAD", type number},
+        {"Util_Limite_Pct", type number},
+        {"Statut", type text}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [N_Ticket] <> null),
+    AddCouleur = Table.AddColumn(FilteredRows, "Couleur_Statut",
+        each if [Util_Limite_Pct] >= 90 then "Rouge"
+             else if [Util_Limite_Pct] >= 70 then "Orange"
+             else "Vert", type text),
+    AddUrgence = Table.AddColumn(AddCouleur, "Urgence_Tombee",
+        each if [Jours_Restants] <= 7 then "Critique"
+             else if [Jours_Restants] <= 30 then "A venir"
+             else "OK", type text)
+in
+    AddUrgence
+
+================================================================
+DIM_Limites
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="DIM_Limites",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Num", Int64.Type}, {"Emetteur", type text},
+        {"Limite_Globale_MAD", type number}, {"Notes", type text}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Emetteur] <> null)
+in
+    FilteredRows
+
+================================================================
+DIM_Faits_Marquants
+================================================================
+let
+    Source = Excel.Workbook(File.Contents(pChemin_Fichier), null, true),
+    Sheet = Source{[Item="DIM_Faits_Marquants",Kind="Sheet"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    TypedTable = Table.TransformColumnTypes(PromotedHeaders,{
+        {"Date", type date},
+        {"Categorie", type text}, {"Compartiment", type text},
+        {"Fait_Marquant", type text}, {"Impact", type text},
+        {"Montant", type number}, {"Devise", type text}
+    }),
+    FilteredRows = Table.SelectRows(TypedTable, each [Date] <> null),
+    AddIcone = Table.AddColumn(FilteredRows, "Icone_Impact",
+        each if [Impact] = "Positif" then "+"
+             else if [Impact] = "Negatif" then "!"
+             else "~", type text)
+in
+    AddIcone

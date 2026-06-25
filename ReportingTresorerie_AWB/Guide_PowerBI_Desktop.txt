@@ -1,0 +1,452 @@
+
+================================================================
+  GUIDE DE CONSTRUCTION DU RAPPORT POWER BI DESKTOP
+  Reporting Trésorerie & Trading Monétaire — AWB
+  Reproduire le mockup en 7 pages
+================================================================
+
+PRÉREQUIS :
+  • Power BI Desktop installé (gratuit : powerbi.microsoft.com)
+  • Fichier DataModel_PowerBI.xlsx sur ton PC
+  • Ce guide ouvert en parallèle
+
+================================================================
+ÉTAPE 1 — IMPORTER LES DONNÉES (≈ 10 min)
+================================================================
+
+1.1  Ouvrir Power BI Desktop > Get Data > Excel Workbook
+1.2  Sélectionner DataModel_PowerBI.xlsx
+1.3  Dans le Navigator, cocher TOUTES les sheets :
+     ☑ FACT_Marche
+     ☑ FACT_Cash
+     ☑ FACT_Placements
+     ☑ FACT_Emprunts
+     ☑ FACT_CPs_Historique
+     ☑ FACT_GestionDeleguee
+     ☑ FACT_PL
+     ☑ DIM_Calendrier
+     ☑ DIM_Tickets_CPs
+     ☑ DIM_Limites
+     ☑ DIM_Faits_Marquants
+1.4  Cliquer "Transform Data"
+
+1.5  Pour CHAQUE table, dans Advanced Editor, coller le script M
+     correspondant depuis le fichier PowerQuery_M_Scripts.txt
+     (les scripts typent correctement toutes les colonnes)
+
+1.6  Cliquer "Close & Apply"
+
+================================================================
+ÉTAPE 2 — CRÉER LE MODÈLE EN ÉTOILE (≈ 5 min)
+================================================================
+
+2.1  Aller dans l'onglet "Model" (icône hexagone à gauche)
+
+2.2  Créer les relations suivantes (glisser-déposer Date → Date) :
+     FACT_Cash[Date]             → DIM_Calendrier[Date]
+     FACT_Placements[Date]       → DIM_Calendrier[Date]
+     FACT_Emprunts[Date]         → DIM_Calendrier[Date]
+     FACT_CPs_Historique[Date]   → DIM_Calendrier[Date]
+     FACT_GestionDeleguee[Date]  → DIM_Calendrier[Date]
+     FACT_PL[Date]               → DIM_Calendrier[Date]
+     FACT_Marche[Date]           → DIM_Calendrier[Date]
+     DIM_Tickets_CPs[Emetteur]   → DIM_Limites[Emetteur]
+
+2.3  Toutes en Many-to-One (*:1), sens de filtre : Single
+
+================================================================
+ÉTAPE 3 — CRÉER LA TABLE DE MESURES (≈ 2 min)
+================================================================
+
+3.1  Home > Enter Data > nommer la table "KPIs" > Load
+3.2  Clic droit sur "KPIs" > New Measure
+3.3  Coller chaque mesure DAX du fichier DAX_Measures.txt
+     (copier/coller une mesure à la fois dans la barre de formule)
+
+CONSEIL : créer un dossier par section dans la table KPIs :
+  • Dossier "1_Liquidite"    → mesures page 1
+  • Dossier "2_Cash"         → mesures page 2
+  • Dossier "3_Placements"   → mesures page 3
+  • Dossier "4_Emprunts"     → mesures page 4
+  • Dossier "5_CPs"          → mesures page 5
+  • Dossier "6_GestDel"      → mesures page 6
+  • Dossier "7_PL"           → mesures page 7
+
+================================================================
+ÉTAPE 4 — APPLIQUER LE THÈME COULEURS AWB (≈ 2 min)
+================================================================
+
+4.1  View > Themes > Customize current theme
+4.2  Couleurs à configurer :
+     Primary    : #0D1B2A  (Navy)
+     Secondary  : #C9A84C  (Gold)
+     Positive   : #1A7A4A  (Green)
+     Negative   : #B22222  (Red)
+     Neutral    : #2E6DA4  (Blue)
+     Warning    : #E07B00  (Orange)
+     Background : #F0F3F7  (Light gray)
+     Surface    : #FFFFFF
+
+4.3  Fonts : Segoe UI pour tout (Power BI default)
+
+================================================================
+ÉTAPE 5 — PAGE 1 : POSITION LIQUIDITÉ GLOBALE
+================================================================
+
+5.1  RENOMMER la page : "Position Liquidité"
+
+5.2  FOND DE PAGE :
+     Format Page > Canvas Background > Couleur #F0F3F7
+
+5.3  BANDEAU TITRE (rectangle en haut) :
+     Insert > Shapes > Rectangle
+     Couleur fond : #0D1B2A, largeur 100%, hauteur 50px
+     Insert > Text Box > "AWB — REPORTING TRÉSORERIE" couleur Gold
+
+5.4  KPI CARDS (ligne du haut) — créer 4 cards :
+     Visual : Card (nouveau) ou KPI
+
+     Card 1 — LIQUIDITÉ TOTALE :
+       Field : [Liquidité Totale MAD]
+       Format > Data label > Unité : Mrd, 2 décimales
+       Title : "Position Liquidité Globale"
+       Fond : #0D1B2A, texte #C9A84C
+
+     Card 2 — CASH :
+       Field : [Cash Total MAD]
+       Title : "Cash Correspondants"
+       Fond : blanc, accent bleu gauche
+
+     Card 3 — PLACEMENTS :
+       Field : [Placements Total MAD]
+       Title : "Placements"
+       Fond : blanc, accent vert gauche
+
+     Card 4 — CPs / T-BILLS :
+       Field : [CPs Total MAD]
+       Title : "CPs / T-Bills"
+       Fond : blanc, accent orange gauche
+
+5.5  GRAPHIQUE ÉVOLUTION (grand, à gauche) :
+     Visual : Line Chart
+     X Axis    : DIM_Calendrier[Date] (niveau Jour)
+     Y Axis    :
+       - [Liquidité Totale MAD] → ligne Gold, épaisseur 3
+       - [Placements Total MAD] → ligne Verte, épaisseur 2
+       - [CPs Total MAD]        → ligne Orange, épaisseur 1.5
+       - [Cash Total MAD]       → ligne Bleue, épaisseur 1
+     Legend : Oui (en haut)
+     Title : "Évolution Position Liquidité — 3 Compartiments"
+     Format Y : Milliards MAD
+
+5.6  DONUT RÉPARTITION (droite, haut) :
+     Visual : Donut Chart
+     Legend    : "Compartiment" (créer une table de correspondance)
+     Values    : CV MAD (via mesure par compartiment)
+
+     ASTUCE : Créer une table "DIM_Compartiments" avec 3 lignes :
+       Compartiment | CV_MAD_Mesure
+       Cash         | [Cash Total MAD]
+       Placements   | [Placements Total MAD]
+       CPs/T-Bills  | [CPs Total MAD]
+
+     Couleurs: Cash=#2E6DA4, Placements=#1A7A4A, CPs=#E07B00
+
+5.7  MINI CARDS YTD MAX/MIN (droite, bas) :
+     Card [Liquidité MAX YTD]  → fond vert clair
+     Card [Liquidité MIN YTD]  → fond rouge clair
+     Card [Liquidité Moy YTD]  → fond navy
+
+5.8  SLICERS (bande sous le titre) :
+     Slicer 1 : DIM_Calendrier[Annee]        → Tile style
+     Slicer 2 : DIM_Calendrier[QuarterLabel] → Dropdown
+     Slicer 3 : DIM_Calendrier[Mois_Nom]     → Dropdown
+     Slicer 4 : DIM_Calendrier[Date]         → Relative Date (is in this year)
+
+================================================================
+ÉTAPE 6 — PAGE 2 : COMPTES CORRESPONDANTS
+================================================================
+
+6.1  COPIER la page 1 > Renommer "Comptes Corresp."
+
+6.2  REMPLACER les 4 cards par :
+     Card 1 : [Cash Total MAD]         → "Total CV MAD"
+     Card 2 : [CV Pivot Principal]     → "Pivot Principal"
+     Card 3 : [CV Pivot Secondaire]    → "Pivot Secondaire"
+     Card 4 : [CV Annexes]             → "Comptes Annexes"
+     Card 5 : [Jours Négatifs Pivot1 YTD] + [Jours Négatifs Pivot2 YTD]
+
+6.3  GRAPHIQUE ÉVOLUTION :
+     X Axis : Date
+     Y Axis : [Cash Total MAD], [CV Pivot Principal], [CV Pivot Secondaire], [CV Annexes]
+
+6.4  TABLEAU POSITION DU JOUR :
+     Visual : Table
+     Columns :
+       - Texte "Compte" (variable calculée ou table DIM)
+       - [Pivot1 EUR J], [Pivot1 USD J]
+       - [CV Pivot Principal]
+     Répéter pour Pivot2 et Annexes
+     Total row : [Cash Total MAD]
+
+6.5  CARDS YTD COMPARAISON :
+     [Cash YTD Moy N]     → "Moy. YTD 2026"
+     [Cash YTD Moy N-1]   → "Moy. YTD 2025"
+     [Cash Delta YTD vs N-1] → "Δ YTD N vs N-1"  fond vert si > 0
+
+6.6  ANNOTATION JOURS NÉGATIFS :
+     Sur le graphique, utiliser le visuel "Reference Line" ou
+     ajouter un visuel Alert (icône rouge) conditionnel sur
+     [Jours Négatifs Pivot2 YTD] > 0
+
+================================================================
+ÉTAPE 7 — PAGE 3 : PLACEMENTS
+================================================================
+
+7.1  Renommer la page "Placements"
+
+7.2  CARDS (6 cartes) :
+     [Plac Total MAD]          → "Encours Total"
+     [Plac TMP EUR]            → "TMP EUR Pondéré"
+     [Plac TMP USD]            → "TMP USD Pondéré"
+     [Plac Spread EUR bps]     → "Spread EUR vs €STR"
+     [Plac Spread USD bps]     → "Spread USD vs SOFR"
+     [Plac % BL] (max)         → "Top Contrepartie"
+
+7.3  GRAPHIQUE ÉVOLUTION :
+     Y : [Plac Total MAD], [Plac BL CV MAD], [Plac BE CV MAD], [Plac FZ CV MAD], [Plac FX CV MAD]
+
+7.4  BARRES RÉPARTITION CONTREPARTIES :
+     Visual : Bar Chart horizontal
+     Y Axis : "Contrepartie" (créer table DIM_ContrepartiesPlac avec 4 lignes)
+     X Axis : CV MAD par contrepartie
+
+     OU utiliser un Stacked Bar Chart avec une colonne de données "Contrepartie"
+     en créant une table "FACT_Plac_Contrepart" via Power Query :
+
+     FACT_Plac_Contrepart = Table.Combine({
+         Table.AddColumn(Source, "Contrepartie", each "Banques Locales"),
+         Table.AddColumn(Source, "Contrepartie", each "Filiale X"),
+         ...
+     })
+
+7.5  DONUT DEVISE :
+     Visual : Donut
+     Legend : "EUR" / "USD"
+     Values : [CPs Enc EUR CV MAD], [CPs Enc USD CV MAD]
+     Couleurs : EUR=#2E6DA4, USD=#1A7A4A
+
+7.6  GRAPHIQUE SPREAD EUR/USD (2 graphiques côte à côte) :
+     Visual : Area Chart (ou Line+Shaded Area)
+     X : Date
+     Y Line 1 : [Plac TMP EUR] → couleur bleue
+     Y Line 2 : [ESTR J]       → couleur violette pointillée
+     Y Area    : [Plac Spread EUR bps] → zone verte transparente
+     Annotation : badge "+XX bps" via une Card conditionnelle
+
+7.7  TABLEAU DÉTAIL :
+     Visual : Table
+     Columns : Contrepartie | Enc EUR | TMP EUR | Spread EUR | Enc USD | TMP USD | Spread USD | CV MAD | % Total | Δ YTD
+     Conditional Formatting sur les spreads : vert si > 0, rouge si < 0
+
+================================================================
+ÉTAPE 8 — PAGE 4 : EMPRUNTS
+================================================================
+
+8.1  Renommer "Emprunts"
+
+8.2  CARDS (6 cartes) :
+     [Empr Total MAD]      → "Encours Total"
+     [Empr Cout EUR]       → "Coût EUR Pondéré"
+     [Empr Cout USD]       → "Coût USD Pondéré"
+     [NIM Global bps]      → "NIM Global"    couleur verte
+     [Levier]              → "Levier"         format "0.00x"
+     [Empr Spread EUR bps] + [Empr Spread USD bps] → card double
+
+8.3  GRAPHIQUE ÉVOLUTION :
+     Y1 : [Empr Total MAD]   → axe gauche (ligne rouge)
+     Y2 : [Empr Cout EUR]    → axe droit (ligne orange)
+     Y2 : [ESTR J]           → axe droit (pointillé violet)
+     Y2 : [SOFR J]           → axe droit (pointillé teal)
+
+8.4  CARDS NIM YTD :
+     [NIM EUR bps] → fond vert
+     [NIM EUR YTD N-1] → fond gris
+     [NIM Variation vs N-1] → fond navy gold
+
+8.5  GRAPHIQUE LEVIER :
+     Visual : Line Chart
+     Y : [Levier]
+     Reference Line : 0.85 en rouge (seuil)
+
+8.6  TABLEAU DÉTAIL PAR CATÉGORIE :
+     Créer FACT_Empr_Contrepart (même logique que placements, unpivot)
+     Columns : Catégorie | CV MAD | Coût EUR | Spread EUR | Coût USD | Spread USD | Δ YTD
+
+================================================================
+ÉTAPE 9 — PAGE 5 : CPs / T-BILLS
+================================================================
+
+9.1  Renommer "CPs / T-Bills"
+
+9.2  CARDS (5 cartes) :
+     [CPs Encours MAD]         → "Encours Total"
+     [CPs Duree Moy Ponderee]  → "Durée Moy. Portefeuille"
+     [CPs % EUR] + [CPs % USD] → "Répartition Devise"
+     [CPs TMP EUR] + [CPs TMP USD] → "TMP EUR / USD"
+     [Nb Emetteurs Critique] + [Nb Emetteurs Vigilance] → "Alertes"
+
+9.3  ALERTE BANNIÈRE :
+     Visual : Card ou Text Box avec mise en forme conditionnelle
+     Si [Nb Emetteurs Critique] > 0 → fond rouge, texte d'alerte
+     Utiliser une mesure :
+     [Message Alerte] = IF([Nb Emetteurs Critique] > 0,
+         "⚠️ " & [Nb Emetteurs Critique] & " émetteur(s) critique(s) — limite dépassée à 90%",
+         "Toutes limites sous contrôle ✓")
+
+9.4  UTILISATION DES LIMITES (graphique barres horizontal) :
+     Source : DIM_Tickets_CPs
+     Visual : Bar Chart horizontal
+     Y : DIM_Tickets_CPs[Emetteur]
+     X : MAX(DIM_Tickets_CPs[Util_Limite_Pct])
+     Conditional Formatting : <70%=Vert, 70-90%=Orange, >90%=Rouge
+     Trier par utilisation décroissante
+     Format X : 0.0%
+
+9.5  TOMBÉES SUR 1 MOIS :
+     Visual : Table (filtrée sur Jours_Restants <= 30)
+     Columns : Jours_Restants | Date_Echeance | Emetteur | Type | Devise | Montant_Devise
+     Conditional Formatting sur Jours_Restants
+     Tri : Jours_Restants croissant
+
+     Total tombées : Cards [Tombées 30j EUR M] et [Tombées 30j USD M]
+
+9.6  SPREAD vs BENCHMARKS :
+     Visual : Clustered Bar ou KPI visual
+     [CPs Spread EUR bps] → barre verte
+     [CPs Spread USD bps] → barre verte
+
+================================================================
+ÉTAPE 10 — PAGE 6 : GESTION DÉLÉGUÉE
+================================================================
+
+10.1 Renommer "Gestion Déléguée"
+
+10.2 CARDS (4 cartes) :
+     [GD Total MAD]      → "Encours Total"
+     [GD TMP EUR]        → "Coût EUR (Filiale)"
+     [GD TMP USD]        → "Coût USD (Filiale)"
+     [GD Spread EUR bps] + [GD Spread USD bps] → "Gain Spread YTD"
+
+10.3 GRAPHIQUE ÉVOLUTION :
+     Y : [GD Total MAD]
+     Format : ligne dorée (Gold)
+
+10.4 CARDS SPREADS :
+     [GD Spread EUR bps] → grande card fond vert "+XX bps"
+     [GD Spread USD bps] → grande card fond vert "+XX bps"
+
+10.5 TABLEAU JOURNALIER :
+     Source : FACT_GestionDeleguee
+     Columns : Date | Enc EUR | TMP EUR | Enc USD | TMP USD | CV MAD | Spread EUR | Spread USD | Δ J-1
+     Tri : Date décroissant
+     Montrer 5-10 dernières lignes (filtre Top N par Date)
+
+================================================================
+ÉTAPE 11 — PAGE 7 : P&L
+================================================================
+
+11.1 Renommer "P&L"
+
+11.2 CARDS (4 cartes) :
+     [PL YTD N]          → "PL TRD YTD 2026"     couleur gold
+     [TRO Global]        → "TRO Global"            format %
+     Meilleur TRO : texte conditionnel + valeur
+     Pire TRO : texte conditionnel + valeur
+
+11.3 GRAPHIQUE ÉVOLUTION PL vs OBJECTIF :
+     Source : FACT_PL filtré sur Compartiment = "PL TRD" et Annee = 2026
+     Visual : Line Chart
+     X : Date
+     Y1 : [PL_YTD_N]     → ligne Gold  "PL TRD YTD réalisé"
+     Y1 : [Trajectoire Objectif] → pointillé Navy "Objectif"
+     Y1 : [PL_YTD_N1]    → ligne verte transparente "N-1"
+     X Axis : Mois (niveau Month)
+     Annotation TODAY : reference line verticale
+
+11.4 TRO PAR COMPARTIMENT (barres horizontales) :
+     Visual : Bar Chart horizontal
+     Filter : Compartiment ≠ "PL TRD", Date = dernier mois
+     Y : Compartiment
+     X : TRO (calculé)
+     Conditional Formatting : <25%=Rouge, 25-33%=Orange, >33%=Vert
+     Reference Line : 0.333 (= 4 mois sur 12)
+
+11.5 TABLEAU SUIVI MENSUEL :
+     Source : FACT_PL filtré Annee = 2026
+     Columns : Compartiment | PL N-1 | PL N | Variation | PL YTD N | PL YTD N-1 | Var YTD | Objectif | TRO
+     Total Row : FACT_PL[Compartiment] = "PL TRD"
+     Conditional Formatting : Variation > 0 = vert, < 0 = rouge
+     Format TRO : Pourcentage, 1 décimale
+
+================================================================
+ÉTAPE 12 — NAVIGATION ENTRE PAGES (Buttons)
+================================================================
+
+12.1 Insert > Buttons > Blank
+12.2 Créer 7 boutons en haut (ou à gauche) avec les noms :
+     1. Position Liquidité
+     2. Comptes Corresp.
+     3. Placements
+     4. Emprunts
+     5. CPs / T-Bills
+     6. Gestion Déléguée
+     7. P&L
+12.3 Action : Page Navigation → page correspondante
+12.4 Grouper dans un bookmark panel ou utiliser un slicer visuels
+
+================================================================
+ÉTAPE 13 — BARRE MARCHÉ (Market Ticker)
+================================================================
+
+13.1 Créer 4 cards en ligne (sous le titre) :
+     [EUR MAD J]       → "EUR/MAD"
+     [USD MAD J]       → "USD/MAD"
+     [ESTR J]          → "€STR"    format %
+     [SOFR J]          → "SOFR"    format %
+     [NIM Global bps]  → "NIM"     format "+0.0 bps"
+12.2 Format : fond #1A3A5C, texte doré, police monospace (Consolas)
+
+================================================================
+ÉTAPE 14 — PUBLICATION ET ACTUALISATION
+================================================================
+
+14.1 File > Publish to Power BI Service
+14.2 Dans Power BI Service > Dataset Settings > Scheduled Refresh
+     → Actualisation quotidienne à l'heure souhaitée
+
+14.3 Pour la mise à jour des données :
+     Chaque matin, l'équipe remplit les nouvelles lignes dans
+     le fichier Excel source (comme aujourd'hui)
+     → Power BI actualise automatiquement
+
+================================================================
+RACCOURCIS UTILES POWER BI DESKTOP
+================================================================
+
+Ctrl + Z          → Annuler
+Ctrl + Shift + V  → Coller format seulement
+Ctrl + G          → Grouper visuels
+Alt + Maj         → Alignement magnétique
+F4                → Ouvrir propriétés format
+Ctrl + clic       → Multi-sélection visuels
+Right-click menu  → Copy visual / Paste to new page
+
+================================================================
+FICHIERS LIVRÉS DANS CE DOSSIER
+================================================================
+
+DataModel_PowerBI.xlsx     → Données structurées en étoile (11 tables)
+DAX_Measures.txt           → Toutes les mesures DAX (copy/paste)
+PowerQuery_M_Scripts.txt   → Scripts M pour chaque table
+Guide_PowerBI_Desktop.txt  → Ce guide

@@ -1,0 +1,595 @@
+
+================================================================
+  REPORTING TRÉSORERIE — AWB
+  MESURES DAX COMPLÈTES POUR POWER BI DESKTOP
+  Toutes les mesures à copier dans la table de mesures "KPIs"
+================================================================
+
+=== TABLE DE MESURES : créer une table vide nommée "KPIs" ===
+
+----------------------------------------------------------------
+PAGE 1 — POSITION LIQUIDITÉ GLOBALE
+----------------------------------------------------------------
+
+// Position totale du jour
+[Liquidité Totale MAD] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+VAR Cash = CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD], 1), FACT_Cash[Date] = LastDate)
+VAR Plac = CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD], 1), FACT_Placements[Date] = LastDate)
+VAR CPs = CALCULATE(LASTNONBLANK(FACT_CPs_Historique[CV_Total_MAD], 1), FACT_CPs_Historique[Date] = LastDate)
+RETURN Cash + Plac + CPs
+
+// Encours Cash Correspondants
+[Cash Total MAD] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD], 1), FACT_Cash[Date] = LastDate)
+
+// Encours Placements
+[Placements Total MAD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD], 1), FACT_Placements[Date] = LastDate)
+
+// Encours CPs / T-Bills
+[CPs Total MAD] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[CV_Total_MAD], 1), FACT_CPs_Historique[Date] = LastDate)
+
+// Gestion Déléguée
+[GestDel Total MAD] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[CV_Total_MAD], 1), FACT_GestionDeleguee[Date] = LastDate)
+
+// Variation vs J-1
+[Liquidité Delta J-1] :=
+VAR AllDates = ALLSELECTED(FACT_Cash[Date])
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+VAR PrevDate = CALCULATE(LASTDATE(FACT_Cash[Date]), FACT_Cash[Date] < LastDate, AllDates)
+VAR Liq_J0 = [Liquidité Totale MAD]
+VAR Cash_J1 = CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD],1), FACT_Cash[Date] = PrevDate)
+VAR Plac_J1 = CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD],1), FACT_Placements[Date] = PrevDate)
+VAR CPs_J1 = CALCULATE(LASTNONBLANK(FACT_CPs_Historique[CV_Total_MAD],1), FACT_CPs_Historique[Date] = PrevDate)
+RETURN Liq_J0 - (Cash_J1 + Plac_J1 + CPs_J1)
+
+// Parts relatives
+[% Cash du Total] := DIVIDE([Cash Total MAD], [Liquidité Totale MAD])
+[% Placements du Total] := DIVIDE([Placements Total MAD], [Liquidité Totale MAD])
+[% CPs du Total] := DIVIDE([CPs Total MAD], [Liquidité Totale MAD])
+
+// MAX / MIN YTD Liquidité
+[Liquidité MAX YTD] :=
+CALCULATE(
+    MAXX(SUMMARIZE(FACT_Cash, FACT_Cash[Date], "_liq",
+        CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD],1))
+        + CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD],1))
+        + CALCULATE(LASTNONBLANK(FACT_CPs_Historique[CV_Total_MAD],1))),
+    [_liq]),
+YEAR(FACT_Cash[Date]) = 2026)
+
+[Liquidité MIN YTD] :=
+CALCULATE(
+    MINX(SUMMARIZE(FACT_Cash, FACT_Cash[Date], "_liq",
+        CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD],1))
+        + CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD],1))
+        + CALCULATE(LASTNONBLANK(FACT_CPs_Historique[CV_Total_MAD],1))),
+    [_liq]),
+YEAR(FACT_Cash[Date]) = 2026)
+
+[Liquidité Moy YTD] :=
+AVERAGEX(
+    SUMMARIZE(FACT_Cash, FACT_Cash[Date]),
+    CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD],1))
+    + CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD],1))
+    + CALCULATE(LASTNONBLANK(FACT_CPs_Historique[CV_Total_MAD],1)))
+
+----------------------------------------------------------------
+PAGE 2 — COMPTES CORRESPONDANTS
+----------------------------------------------------------------
+
+// Pivot Principal
+[CV Pivot Principal] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[CV_Pivot1_MAD], 1), FACT_Cash[Date] = LastDate)
+
+// Pivot Secondaire
+[CV Pivot Secondaire] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[CV_Pivot2_MAD], 1), FACT_Cash[Date] = LastDate)
+
+// Annexes
+[CV Annexes] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[CV_Annexes_MAD], 1), FACT_Cash[Date] = LastDate)
+
+// Variation J-1 Cash
+[Cash Delta J-1] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+VAR PrevDate = CALCULATE(LASTDATE(FACT_Cash[Date]), FACT_Cash[Date] < LastDate)
+VAR V0 = CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD],1), FACT_Cash[Date]=LastDate)
+VAR V1 = CALCULATE(LASTNONBLANK(FACT_Cash[CV_Total_MAD],1), FACT_Cash[Date]=PrevDate)
+RETURN V0 - V1
+
+// Jours solde négatif YTD
+[Jours Négatifs Pivot1 YTD] :=
+COUNTROWS(FILTER(FACT_Cash, FACT_Cash[CV_Pivot1_MAD] < 0 && YEAR(FACT_Cash[Date]) = 2026))
+
+[Jours Négatifs Pivot2 YTD] :=
+COUNTROWS(FILTER(FACT_Cash, FACT_Cash[CV_Pivot2_MAD] < 0 && YEAR(FACT_Cash[Date]) = 2026))
+
+[Jours Négatifs Annexes YTD] :=
+COUNTROWS(FILTER(FACT_Cash, FACT_Cash[CV_Annexes_MAD] < 0 && YEAR(FACT_Cash[Date]) = 2026))
+
+// Comparaison YTD N vs N-1
+[Cash YTD Moy N] :=
+CALCULATE(AVERAGE(FACT_Cash[CV_Total_MAD]), YEAR(FACT_Cash[Date]) = YEAR(TODAY()))
+
+[Cash YTD Moy N-1] :=
+CALCULATE(AVERAGE(FACT_Cash[CV_Total_MAD]), YEAR(FACT_Cash[Date]) = YEAR(TODAY())-1)
+
+[Cash Delta YTD vs N-1] := [Cash YTD Moy N] - [Cash YTD Moy N-1]
+[Cash Delta YTD Pct] := DIVIDE([Cash Delta YTD vs N-1], [Cash YTD Moy N-1])
+
+// EUR et USD du jour
+[Pivot1 EUR J] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[Pivot1_EUR],1), FACT_Cash[Date]=LastDate)
+
+[Pivot1 USD J] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[Pivot1_USD],1), FACT_Cash[Date]=LastDate)
+
+[Pivot2 EUR J] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[Pivot2_EUR],1), FACT_Cash[Date]=LastDate)
+
+[Pivot2 USD J] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[Pivot2_USD],1), FACT_Cash[Date]=LastDate)
+
+[Annexes EUR J] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[Annexes_EUR],1), FACT_Cash[Date]=LastDate)
+
+[Annexes USD J] :=
+VAR LastDate = LASTDATE(FACT_Cash[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Cash[Annexes_USD],1), FACT_Cash[Date]=LastDate)
+
+----------------------------------------------------------------
+PAGE 3 — PLACEMENTS
+----------------------------------------------------------------
+
+// Encours total
+[Plac Total MAD] := [Placements Total MAD]
+
+// TMP EUR pondéré
+[Plac TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[TMP_Global_EUR],1), FACT_Placements[Date]=LastDate)
+
+// TMP USD pondéré
+[Plac TMP USD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[TMP_Global_USD],1), FACT_Placements[Date]=LastDate)
+
+// Spread EUR vs ESTR
+[Plac Spread EUR bps] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[Spread_EUR_vs_ESTR_bps],1), FACT_Placements[Date]=LastDate)
+
+// Spread USD vs SOFR
+[Plac Spread USD bps] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[Spread_USD_vs_SOFR_bps],1), FACT_Placements[Date]=LastDate)
+
+// Benchmarks du jour
+[ESTR J] :=
+VAR LastDate = LASTDATE(FACT_Marche[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Marche[ESTR],1), FACT_Marche[Date]=LastDate)
+
+[SOFR J] :=
+VAR LastDate = LASTDATE(FACT_Marche[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Marche[SOFR],1), FACT_Marche[Date]=LastDate)
+
+[EUR MAD J] :=
+VAR LastDate = LASTDATE(FACT_Marche[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Marche[EUR_MAD],1), FACT_Marche[Date]=LastDate)
+
+[USD MAD J] :=
+VAR LastDate = LASTDATE(FACT_Marche[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Marche[USD_MAD],1), FACT_Marche[Date]=LastDate)
+
+// Breakdown par contrepartie
+[Plac BL CV MAD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[BL_CV_MAD],1), FACT_Placements[Date]=LastDate)
+
+[Plac FX CV MAD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[FX_CV_MAD],1), FACT_Placements[Date]=LastDate)
+
+[Plac FZ CV MAD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[FZ_CV_MAD],1), FACT_Placements[Date]=LastDate)
+
+[Plac BE CV MAD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[BE_CV_MAD],1), FACT_Placements[Date]=LastDate)
+
+[Plac % BL] := DIVIDE([Plac BL CV MAD], [Plac Total MAD])
+[Plac % FX] := DIVIDE([Plac FX CV MAD], [Plac Total MAD])
+[Plac % FZ] := DIVIDE([Plac FZ CV MAD], [Plac Total MAD])
+[Plac % BE] := DIVIDE([Plac BE CV MAD], [Plac Total MAD])
+
+// Durée moyenne (calculée à partir des tickets — si disponible dans un futur modèle)
+// Pour l'instant, utiliser DIM_Tickets_CPs pour les tickets actifs
+
+// TMP par contrepartie
+[Plac BL TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[BL_TMP_EUR],1), FACT_Placements[Date]=LastDate)
+
+[Plac BL TMP USD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[BL_TMP_USD],1), FACT_Placements[Date]=LastDate)
+
+[Plac BE TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[BE_TMP_EUR],1), FACT_Placements[Date]=LastDate)
+
+[Plac BE TMP USD] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[BE_TMP_USD],1), FACT_Placements[Date]=LastDate)
+
+[Plac FX TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[FX_TMP_EUR],1), FACT_Placements[Date]=LastDate)
+
+[Plac FZ TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_Placements[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Placements[FZ_TMP_EUR],1), FACT_Placements[Date]=LastDate)
+
+// Spreads par contrepartie
+[Plac BL Spread EUR] := ([Plac BL TMP EUR] - [ESTR J]) * 10000
+[Plac BE Spread EUR] := ([Plac BE TMP EUR] - [ESTR J]) * 10000
+[Plac FX Spread EUR] := ([Plac FX TMP EUR] - [ESTR J]) * 10000
+[Plac BL Spread USD] := ([Plac BL TMP USD] - [SOFR J]) * 10000
+[Plac BE Spread USD] := ([Plac BE TMP USD] - [SOFR J]) * 10000
+
+// YTD delta
+[Plac Delta YTD MAD] :=
+VAR StartYear = DATE(YEAR(TODAY()), 1, 1)
+VAR EndDate = LASTDATE(FACT_Placements[Date])
+VAR V_End = CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD],1), FACT_Placements[Date]=EndDate)
+VAR V_Start = CALCULATE(LASTNONBLANK(FACT_Placements[CV_Total_MAD],1), FACT_Placements[Date]<=StartDate, FACT_Placements[Date]>=DATEADD(StartDate,-5,DAY))
+RETURN V_End - V_Start
+
+----------------------------------------------------------------
+PAGE 4 — EMPRUNTS
+----------------------------------------------------------------
+
+// Encours total
+[Empr Total MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[CV_Total_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+// Coût EUR/USD
+[Empr Cout EUR] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[Cout_Moy_EUR],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr Cout USD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[Cout_Moy_USD],1), FACT_Emprunts[Date]=LastDate)
+
+// Spread emprunts vs benchmarks
+[Empr Spread EUR bps] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[Spread_EUR_vs_ESTR_bps],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr Spread USD bps] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[Spread_USD_vs_SOFR_bps],1), FACT_Emprunts[Date]=LastDate)
+
+// NIM = TMP Placements - Coût Emprunts
+[NIM EUR bps] := ([Plac TMP EUR] - [Empr Cout EUR]) * 10000
+[NIM USD bps] := ([Plac TMP USD] - [Empr Cout USD]) * 10000
+[NIM Global bps] :=
+VAR TotPlac = [Plac Total MAD]
+VAR TotEmpr = [Empr Total MAD]
+VAR TotAll = TotPlac + TotEmpr
+RETURN DIVIDE([NIM EUR bps] * TotPlac + [NIM USD bps] * TotEmpr, TotAll)
+
+// Levier
+[Levier] := DIVIDE([Empr Total MAD], [Plac Total MAD])
+
+// Breakdown par catégorie
+[Empr FilX MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[FilX_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr FilY MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[FilY_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr FilZ MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[FilZ_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr TradesLoan MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[TradesLoan_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr BanqEtr MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[BanqEtr_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr BanqLoc MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[BanqLoc_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+[Empr DAT MAD] :=
+VAR LastDate = LASTDATE(FACT_Emprunts[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_Emprunts[DAT_CV_MAD],1), FACT_Emprunts[Date]=LastDate)
+
+// NIM comparaison YTD N vs N-1
+[NIM EUR YTD N-1] :=
+CALCULATE([NIM EUR bps], YEAR(FACT_Placements[Date]) = YEAR(TODAY())-1)
+
+[NIM Variation vs N-1] := [NIM EUR bps] - [NIM EUR YTD N-1]
+
+----------------------------------------------------------------
+PAGE 5 — CPs / T-BILLS
+----------------------------------------------------------------
+
+// Encours total
+[CPs Encours MAD] := [CPs Total MAD]
+
+// TMP
+[CPs TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[TMP_EUR],1), FACT_CPs_Historique[Date]=LastDate)
+
+[CPs TMP USD] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[TMP_USD],1), FACT_CPs_Historique[Date]=LastDate)
+
+// Spreads
+[CPs Spread EUR bps] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[Spread_EUR_vs_ESTR_bps],1), FACT_CPs_Historique[Date]=LastDate)
+
+[CPs Spread USD bps] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[Spread_USD_vs_SOFR_bps],1), FACT_CPs_Historique[Date]=LastDate)
+
+// Nombre de tickets actifs
+[CPs Tickets Actifs] := COUNTROWS(FILTER(DIM_Tickets_CPs, DIM_Tickets_CPs[Jours_Restants] >= 0))
+
+// Tombées < 30 jours
+[Tombées 30j EUR M] :=
+SUMX(FILTER(DIM_Tickets_CPs, DIM_Tickets_CPs[Jours_Restants] <= 30
+    && DIM_Tickets_CPs[Devise] = "EUR"), DIM_Tickets_CPs[Montant_Devise])
+
+[Tombées 30j USD M] :=
+SUMX(FILTER(DIM_Tickets_CPs, DIM_Tickets_CPs[Jours_Restants] <= 30
+    && DIM_Tickets_CPs[Devise] = "USD"), DIM_Tickets_CPs[Montant_Devise])
+
+// Alertes limites
+[Nb Emetteurs Critique] :=
+COUNTROWS(FILTER(
+    SUMMARIZE(DIM_Tickets_CPs, DIM_Tickets_CPs[Emetteur], "_util", MAX(DIM_Tickets_CPs[Util_Limite_Pct])),
+    [_util] >= 90))
+
+[Nb Emetteurs Vigilance] :=
+COUNTROWS(FILTER(
+    SUMMARIZE(DIM_Tickets_CPs, DIM_Tickets_CPs[Emetteur], "_util", MAX(DIM_Tickets_CPs[Util_Limite_Pct])),
+    [_util] >= 70 && [_util] < 90))
+
+// Durée moyenne pondérée
+[CPs Duree Moy Ponderee] :=
+DIVIDE(
+    SUMX(DIM_Tickets_CPs, DIM_Tickets_CPs[Duree_j] * DIM_Tickets_CPs[Montant_Devise]),
+    SUMX(DIM_Tickets_CPs, DIM_Tickets_CPs[Montant_Devise]))
+
+// % Devise (par rapport aux encours EUR + USD convertis)
+[CPs Enc EUR Total] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[Enc_EUR],1), FACT_CPs_Historique[Date]=LastDate)
+
+[CPs Enc USD Total] :=
+VAR LastDate = LASTDATE(FACT_CPs_Historique[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_CPs_Historique[Enc_USD],1), FACT_CPs_Historique[Date]=LastDate)
+
+[CPs Enc EUR CV MAD] := [CPs Enc EUR Total] * [EUR MAD J]
+[CPs Enc USD CV MAD] := [CPs Enc USD Total] * [USD MAD J]
+[CPs % EUR] := DIVIDE([CPs Enc EUR CV MAD], [CPs Encours MAD])
+[CPs % USD] := DIVIDE([CPs Enc USD CV MAD], [CPs Encours MAD])
+
+----------------------------------------------------------------
+PAGE 6 — GESTION DÉLÉGUÉE
+----------------------------------------------------------------
+
+[GD Total MAD] := [GestDel Total MAD]
+
+[GD TMP EUR] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[TMP_EUR_Cout],1), FACT_GestionDeleguee[Date]=LastDate)
+
+[GD TMP USD] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[TMP_USD_Cout],1), FACT_GestionDeleguee[Date]=LastDate)
+
+[GD Spread EUR bps] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[Spread_EUR_vs_ESTR_bps],1), FACT_GestionDeleguee[Date]=LastDate)
+
+[GD Spread USD bps] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[Spread_USD_vs_SOFR_bps],1), FACT_GestionDeleguee[Date]=LastDate)
+
+[GD Enc EUR] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[Enc_EUR_Emprunte],1), FACT_GestionDeleguee[Date]=LastDate)
+
+[GD Enc USD] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+RETURN CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[Enc_USD_Emprunte],1), FACT_GestionDeleguee[Date]=LastDate)
+
+// Delta J-1 gestion déléguée
+[GD Delta J-1] :=
+VAR LastDate = LASTDATE(FACT_GestionDeleguee[Date])
+VAR PrevDate = CALCULATE(LASTDATE(FACT_GestionDeleguee[Date]), FACT_GestionDeleguee[Date] < LastDate)
+VAR V0 = CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[CV_Total_MAD],1), FACT_GestionDeleguee[Date]=LastDate)
+VAR V1 = CALCULATE(LASTNONBLANK(FACT_GestionDeleguee[CV_Total_MAD],1), FACT_GestionDeleguee[Date]=PrevDate)
+RETURN V0 - V1
+
+----------------------------------------------------------------
+PAGE 7 — P&L TRÉSORERIE
+----------------------------------------------------------------
+
+// PL du mois en cours
+[PL N Mois] :=
+CALCULATE(SUM(FACT_PL[PL_N]),
+    FACT_PL[Compartiment] <> "PL TRD",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()),
+    MONTH(FACT_PL[Date]) = MONTH(TODAY()))
+
+// PL YTD 2026
+[PL YTD N] :=
+CALCULATE(SUM(FACT_PL[PL_YTD_N]),
+    FACT_PL[Compartiment] = "PL TRD",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()),
+    FACT_PL[Date] = EOMONTH(TODAY(),-1))
+
+// PL YTD N-1
+[PL YTD N-1] :=
+CALCULATE(SUM(FACT_PL[PL_YTD_N1]),
+    FACT_PL[Compartiment] = "PL TRD",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()),
+    FACT_PL[Date] = EOMONTH(TODAY(),-1))
+
+// Variation YTD N vs N-1
+[PL Delta YTD vs N-1] := [PL YTD N] - [PL YTD N-1]
+[PL Delta YTD Pct] := DIVIDE([PL Delta YTD vs N-1], [PL YTD N-1])
+
+// Objectif annuel
+[PL Objectif Annuel] :=
+CALCULATE(MAX(FACT_PL[Objectif]),
+    FACT_PL[Compartiment] = "PL TRD",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()))
+
+// TRO Global
+[TRO Global] := DIVIDE([PL YTD N], [PL Objectif Annuel])
+
+// TRO par compartiment
+[TRO Placement 1M-] :=
+CALCULATE(
+    DIVIDE(
+        CALCULATE(SUM(FACT_PL[PL_YTD_N]), FACT_PL[Date] = EOMONTH(TODAY(),-1)),
+        CALCULATE(MAX(FACT_PL[Objectif]))),
+    FACT_PL[Compartiment] = "Placement < 1M",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()))
+
+[TRO Placement 1M+] :=
+CALCULATE(
+    DIVIDE(
+        CALCULATE(SUM(FACT_PL[PL_YTD_N]), FACT_PL[Date] = EOMONTH(TODAY(),-1)),
+        CALCULATE(MAX(FACT_PL[Objectif]))),
+    FACT_PL[Compartiment] = "Placement > 1M",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()))
+
+[TRO Emprunt MM] :=
+CALCULATE(
+    DIVIDE(
+        CALCULATE(SUM(FACT_PL[PL_YTD_N]), FACT_PL[Date] = EOMONTH(TODAY(),-1)),
+        CALCULATE(MAX(FACT_PL[Objectif]))),
+    FACT_PL[Compartiment] = "Emprunt MM",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()))
+
+[TRO CPs Tbills] :=
+CALCULATE(
+    DIVIDE(
+        CALCULATE(SUM(FACT_PL[PL_YTD_N]), FACT_PL[Date] = EOMONTH(TODAY(),-1)),
+        CALCULATE(MAX(FACT_PL[Objectif]))),
+    FACT_PL[Compartiment] = "CPs/Tbills",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()))
+
+[TRO GestDel] :=
+CALCULATE(
+    DIVIDE(
+        CALCULATE(SUM(FACT_PL[PL_YTD_N]), FACT_PL[Date] = EOMONTH(TODAY(),-1)),
+        CALCULATE(MAX(FACT_PL[Objectif]))),
+    FACT_PL[Compartiment] = "Gestion déléguée",
+    YEAR(FACT_PL[Date]) = YEAR(TODAY()))
+
+// PL du meilleur compartiment
+[Meilleur TRO Compartiment] :=
+TOPN(1,
+    SUMMARIZE(
+        FILTER(FACT_PL, FACT_PL[Compartiment] <> "PL TRD" && YEAR(FACT_PL[Date]) = YEAR(TODAY())),
+        FACT_PL[Compartiment],
+        "_tro", DIVIDE(SUM(FACT_PL[PL_YTD_N]), MAX(FACT_PL[Objectif]))),
+    [_tro], DESC)
+
+// Trajectoire objectif (mesure pour le graphique)
+[Trajectoire Objectif] :=
+VAR MoisEcoule = MONTH(MAX(FACT_PL[Date]))
+VAR ObjAnnuel = [PL Objectif Annuel]
+RETURN DIVIDE(ObjAnnuel * MoisEcoule, 12)
+
+----------------------------------------------------------------
+COLONNES CALCULÉES (à ajouter sur les tables)
+----------------------------------------------------------------
+
+// DIM_Calendrier : Libellé Mois-Année pour slicers
+// Colonne : [Mois_Annee_Label] = FORMAT([Date],"MMM YYYY")
+// Colonne : [Annee_Str] = FORMAT([Annee],"0")
+
+// FACT_Placements : Calcul USD en CV MAD pour graphiques
+// Colonne [CV_EUR_MAD] = [BL_Enc_EUR]*[EUR_MAD] + [FX_Enc_EUR]*[EUR_MAD] + [FZ_Enc_EUR]*[EUR_MAD] + [BE_Enc_EUR]*[EUR_MAD]
+// Colonne [CV_USD_MAD] = [BL_Enc_USD]*[USD_MAD] + [FX_Enc_USD]*[USD_MAD] + [FZ_Enc_USD]*[USD_MAD] + [BE_Enc_USD]*[USD_MAD]
+// Colonne [% EUR] = DIVIDE([CV_EUR_MAD], [CV_Total_MAD])
+
+// FACT_Emprunts : NIM sur la ligne
+// Colonne [NIM_EUR_bps_ligne] = ([Cout_Moy_EUR] - [ESTR]) * 10000
+// (nécessite une relation avec FACT_Marche via Date)
+
+// DIM_Tickets_CPs : Statut couleur
+// Colonne [Couleur_Statut] = IF([Util_Limite_Pct]>=90,"Rouge", IF([Util_Limite_Pct]>=70,"Orange","Vert"))
+
+// FACT_PL : TRO formaté
+// Colonne [TRO_Label] = FORMAT([TRO],"0.0%")
+// Colonne [TRO_Status] = IF([TRO]>=0.35,"Haut", IF([TRO]>=0.25,"Moyen","Bas"))
+
+================================================================
+  RELATIONS DU MODÈLE EN ÉTOILE (Power BI > Manage Relationships)
+================================================================
+
+FACT_Cash[Date]             → DIM_Calendrier[Date]  (Many:1, Active)
+FACT_Placements[Date]       → DIM_Calendrier[Date]  (Many:1, Active)
+FACT_Emprunts[Date]         → DIM_Calendrier[Date]  (Many:1, Active)
+FACT_CPs_Historique[Date]   → DIM_Calendrier[Date]  (Many:1, Active)
+FACT_GestionDeleguee[Date]  → DIM_Calendrier[Date]  (Many:1, Active)
+FACT_PL[Date]               → DIM_Calendrier[Date]  (Many:1, Active)
+FACT_Marche[Date]           → DIM_Calendrier[Date]  (Many:1, Active)
+DIM_Tickets_CPs[Emetteur]   → DIM_Limites[Emetteur] (Many:1, Active)
+
+================================================================
+  SLICERS RECOMMANDÉS (Filtres page)
+================================================================
+
+• DIM_Calendrier[Annee]           → Chips/Liste verticale
+• DIM_Calendrier[QuarterLabel]    → Dropdown
+• DIM_Calendrier[Mois_Nom]        → Dropdown
+• DIM_Calendrier[Date]            → Date range slicer
+• DIM_Tickets_CPs[Devise]         → Boutons (EUR / USD / Tous)
+• FACT_PL[Compartiment]           → Multi-sélect liste
+
+================================================================
+  FORMAT DES MESURES (modifier dans la barre de propriétés)
+================================================================
+
+Mesures montants MAD     → Personnalisé : #,##0.00,,"Mrd" ou #,##0.0,"M"
+Mesures pourcentages     → Pourcentage, 2 décimales
+Mesures basis points     → Nombre décimal, 1 décimale, suffixe " bps"
+Mesures taux (TMP/coût) → Pourcentage, 2 décimales
+Mesures dates            → Date courte dd/mm/yyyy
