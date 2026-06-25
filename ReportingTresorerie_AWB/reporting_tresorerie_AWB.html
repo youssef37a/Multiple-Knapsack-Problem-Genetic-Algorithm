@@ -201,6 +201,16 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
         <span class="chip" data-group="year">Tout</span>
       </div>
     </div>
+    <div class="fsep"></div>
+    <div style="display:flex;align-items:center;gap:5px;">
+      <span class="fl">Devise</span>
+      <div class="chips">
+        <span class="chip on" data-group="devise">Toutes</span>
+        <span class="chip" data-group="devise">EUR</span>
+        <span class="chip" data-group="devise">USD</span>
+        <span class="chip" data-group="devise">CV MAD</span>
+      </div>
+    </div>
   </div>
 
   <!-- ROW 2 : Mois toujours visible + Trimestre conditionnel -->
@@ -924,7 +934,7 @@ document.querySelectorAll('.tab').forEach(t=>{
 });
 
 // ── FILTRES SIMPLES ───────────────────────────────────────────────
-['year','mois','quarter'].forEach(group=>{
+['year','devise','mois','quarter'].forEach(group=>{
   document.querySelectorAll(`[data-group="${group}"]`).forEach(c=>{
     c.addEventListener('click',()=>{
       document.querySelectorAll(`[data-group="${group}"]`).forEach(x=>x.classList.remove('on'));
