@@ -13,7 +13,7 @@
   --orange:#E07B00;--orange2:#FFF3CD;--purple:#6C3483;--teal:#0E6655;
   --bg:#F0F3F7;--surface:#FFFFFF;--border:#CBD5E1;--text:#1C2B3A;--text2:#4A5568;
 }
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;scroll-behavior:smooth;}
 
 /* TOP BAR */
 .topbar{background:var(--navy);padding:0 20px;height:46px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;border-bottom:2px solid var(--gold);}
@@ -45,15 +45,22 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overf
 .fsep{width:1px;height:20px;background:var(--border);flex-shrink:0;}
 .slicer-label{font-size:8px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:.8px;background:var(--blue2);padding:2px 7px;border-radius:3px;margin-right:2px;}
 
-/* TABS */
-.tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;overflow-x:auto;position:sticky;top:112px;z-index:100;}
-.tab{padding:10px 16px;font-size:10.5px;font-weight:600;color:var(--text2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:all .15s;}
+/* TABS / NAV */
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;overflow-x:auto;position:sticky;top:112px;z-index:100;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:10px 16px;font-size:10.5px;font-weight:600;color:var(--text2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:all .15s;text-decoration:none;}
 .tab.on{color:var(--navy);border-bottom-color:var(--gold);}
 .tab:hover:not(.on){color:var(--navy);background:var(--bg);}
 .tdot{width:6px;height:6px;border-radius:50%;}
 
-/* PAGES */
-.page{display:none;padding:14px 20px;}.page.on{display:block;}
+/* SECTION HEADERS */
+.sec-hdr{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--navy);margin-bottom:0;position:relative;}
+.sec-hdr-dot{width:10px;height:10px;border-radius:50%;}
+.sec-hdr-title{font-size:11px;font-weight:700;color:#fff;letter-spacing:.6px;text-transform:uppercase;}
+.sec-hdr-badge{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);padding:2px 8px;border-radius:3px;margin-left:auto;}
+
+/* PAGES — all always visible */
+.page{display:block;padding:14px 20px;scroll-margin-top:168px;}
 
 /* GRIDS */
 .krow{display:grid;gap:10px;margin-bottom:12px;}
@@ -248,19 +255,24 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- TABS -->
-<div class="tabs">
-  <div class="tab on" data-page="p1"><span class="tdot" style="background:var(--blue)"></span>POSITION LIQUIDITÉ</div>
-  <div class="tab" data-page="p2"><span class="tdot" style="background:#4A90D9"></span>COMPTES CORRESP.</div>
-  <div class="tab" data-page="p3"><span class="tdot" style="background:var(--green)"></span>PLACEMENTS</div>
-  <div class="tab" data-page="p4"><span class="tdot" style="background:var(--red)"></span>EMPRUNTS</div>
-  <div class="tab" data-page="p5"><span class="tdot" style="background:var(--orange)"></span>CPs / T-BILLS</div>
-  <div class="tab" data-page="p6"><span class="tdot" style="background:var(--purple)"></span>GESTION DÉLÉGUÉE</div>
-  <div class="tab" data-page="p7"><span class="tdot" style="background:var(--gold)"></span>P&L</div>
+<!-- TABS / NAV ANCRES -->
+<div class="tabs" id="main-nav">
+  <a class="tab" href="#p1"><span class="tdot" style="background:var(--blue)"></span>POSITION LIQUIDITÉ</a>
+  <a class="tab" href="#p2"><span class="tdot" style="background:#4A90D9"></span>COMPTES CORRESP.</a>
+  <a class="tab" href="#p3"><span class="tdot" style="background:var(--green)"></span>PLACEMENTS</a>
+  <a class="tab" href="#p4"><span class="tdot" style="background:var(--red)"></span>EMPRUNTS</a>
+  <a class="tab" href="#p5"><span class="tdot" style="background:var(--orange)"></span>CPs / T-BILLS</a>
+  <a class="tab" href="#p6"><span class="tdot" style="background:var(--purple)"></span>GESTION DÉLÉGUÉE</a>
+  <a class="tab" href="#p7"><span class="tdot" style="background:var(--gold)"></span>P&L</a>
 </div>
 
-<!-- ═══ VOLET 1 — POSITION LIQUIDITÉ GLOBALE ═══ -->
-<div class="page on" id="p1">
+<!-- ═══ SECTION 1 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--blue)"></span>
+  <span class="sec-hdr-title">01 — Position Liquidité Globale</span>
+  <span class="sec-hdr-badge">Cash + Placements + CPs/T-Bills</span>
+</div>
+<div class="page" id="p1">
   <div class="krow k4">
     <div class="kcard dark">
       <div class="kl">Position Liquidité Globale</div>
@@ -393,7 +405,12 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- ═══ VOLET 2 — COMPTES CORRESPONDANTS ═══ -->
+<!-- ═══ SECTION 2 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:#4A90D9"></span>
+  <span class="sec-hdr-title">02 — Comptes Correspondants</span>
+  <span class="sec-hdr-badge">Pivot Principal + Secondaire + Annexes</span>
+</div>
 <div class="page" id="p2">
   <div class="krow k5">
     <div class="kcard dark"><div class="kl">Total CV MAD</div><div class="kv">7.49 Mrd</div><div class="ks"><span class="dp">▲ +94 M</span> vs hier &nbsp;|&nbsp; <span class="dp">+4.1%</span> YTD N-1</div></div>
@@ -455,7 +472,12 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- ═══ VOLET 3 — PLACEMENTS ═══ -->
+<!-- ═══ SECTION 3 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--green)"></span>
+  <span class="sec-hdr-title">03 — Placements</span>
+  <span class="sec-hdr-badge">BL · BE · Filiales · TMP · Spreads</span>
+</div>
 <div class="page" id="p3">
   <div class="krow k5">
     <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">18.4 Mrd</div><div class="ks"><span class="dp">▲ +320 M</span> YTD &nbsp;|&nbsp; <span class="dp">+4.1%</span> vs N-1</div></div>
@@ -587,7 +609,12 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- ═══ VOLET 4 — EMPRUNTS ═══ -->
+<!-- ═══ SECTION 4 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--red)"></span>
+  <span class="sec-hdr-title">04 — Emprunts</span>
+  <span class="sec-hdr-badge">Coût · NIM · Levier · Spreads</span>
+</div>
 <div class="page" id="p4">
   <div class="krow k5">
     <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">14.2 Mrd</div><div class="ks"><span class="dn">▼ −180 M</span> YTD &nbsp;|&nbsp; <span class="dn">−1.2%</span> vs N-1</div></div>
@@ -720,7 +747,12 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- ═══ VOLET 5 — CPs / T-BILLS ═══ -->
+<!-- ═══ SECTION 5 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--orange)"></span>
+  <span class="sec-hdr-title">05 — CPs / T-Bills</span>
+  <span class="sec-hdr-badge">Limites · Tombées · TMP · Alertes</span>
+</div>
 <div class="page" id="p5">
   <div class="krow k5">
     <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">8.6 Mrd</div><div class="ks"><span class="dp">▲ +210 M</span> YTD &nbsp;|&nbsp; <span class="dp">+2.5%</span> vs N-1</div></div>
@@ -789,7 +821,12 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- ═══ VOLET 6 — GESTION DÉLÉGUÉE ═══ -->
+<!-- ═══ SECTION 6 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--purple)"></span>
+  <span class="sec-hdr-title">06 — Gestion Déléguée</span>
+  <span class="sec-hdr-badge">Spreads gagnés · Filiales · CV MAD</span>
+</div>
 <div class="page" id="p6">
   <div class="krow k4">
     <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">6.1 Mrd</div><div class="ks"><span class="dp">▲ +85 M</span> YTD &nbsp;|&nbsp; <span class="dp">+1.4%</span> vs N-1</div></div>
@@ -858,7 +895,12 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
   </div>
 </div>
 
-<!-- ═══ VOLET 7 — P&L ═══ -->
+<!-- ═══ SECTION 7 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--gold)"></span>
+  <span class="sec-hdr-title">07 — P&amp;L TRD</span>
+  <span class="sec-hdr-badge">TRO · Objectif 2026 · Par compartiment</span>
+</div>
 <div class="page" id="p7">
   <div class="krow k4">
     <div class="kcard dark"><div class="kl">PL TRD YTD 2026</div><div class="kv">54.2 M MAD</div><div class="ks"><span class="dp">▲ +6.2 M</span> vs YTD 2025 &nbsp;|&nbsp; <span class="dp">+12.9%</span></div></div>
@@ -923,15 +965,29 @@ tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:
 </div>
 
 <script>
-// ── NAVIGATION ONGLETS ────────────────────────────────────────────
-document.querySelectorAll('.tab').forEach(t=>{
-  t.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
-    t.classList.add('on');
-    document.getElementById(t.dataset.page).classList.add('on');
-  });
+// ── SCROLL-SPY : met en surbrillance l'onglet de la section visible ──
+const sections = ['p1','p2','p3','p4','p5','p6','p7'];
+const navLinks  = {};
+document.querySelectorAll('.tab').forEach(a=>{
+  const id = a.getAttribute('href').replace('#','');
+  navLinks[id] = a;
 });
+
+function updateActiveTab(){
+  let active = sections[0];
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){
+      const hdr = el.previousElementSibling; // sec-hdr just before
+      const top = (hdr||el).getBoundingClientRect().top;
+      if(top <= 175) active = id;
+    }
+  });
+  Object.values(navLinks).forEach(a=>a.classList.remove('on'));
+  if(navLinks[active]) navLinks[active].classList.add('on');
+}
+window.addEventListener('scroll', updateActiveTab, {passive:true});
+updateActiveTab();
 
 // ── FILTRES SIMPLES ───────────────────────────────────────────────
 ['year','devise','mois','quarter'].forEach(group=>{
