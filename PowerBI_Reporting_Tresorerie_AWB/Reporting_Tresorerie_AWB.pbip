@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "artifacts": [
+    {
+      "report": {
+        "path": "Reporting_Tresorerie_AWB.Report"
+      }
+    }
+  ],
+  "settings": {
+    "enableTmdlWorkspace": true,
+    "enableDeveloperMode": false
+  }
+}

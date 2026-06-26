@@ -1,0 +1,5 @@
+expression CheminFichierExcel
+    lineageTag: aa000001-0000-0000-0000-000000000001
+    kind: m
+    = "Reporting_Tresorerie_AWB.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+

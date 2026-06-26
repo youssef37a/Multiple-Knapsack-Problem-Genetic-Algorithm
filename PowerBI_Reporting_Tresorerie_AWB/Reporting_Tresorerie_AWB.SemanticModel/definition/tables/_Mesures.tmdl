@@ -1,0 +1,743 @@
+table _Mesures
+    lineageTag: mm000001-0000-0000-0000-000000000001
+    isHidden
+
+    partition _Mesures-partition = m
+        mode: import
+        source
+            ```
+            #table({"Colonne"}, {{"Mesures DAX — Reporting Trésorerie AWB"}})
+            ```
+
+    // ═══════════════════════════════════════════════════════════
+    // HELPERS INTERNES
+    // ═══════════════════════════════════════════════════════════
+
+    measure '_Vue Sélectionnée' =
+        SELECTEDVALUE(SlicerVue[NomVue], "Mensuel")
+        lineageTag: mm000001-0000-0000-0001-000000000001
+        isHidden
+
+    measure '_Devise Sélectionnée' =
+        SELECTEDVALUE(SlicerDevise[Devise], "Toutes")
+        lineageTag: mm000001-0000-0000-0001-000000000002
+        isHidden
+
+    measure '_EUR/MAD Dernier' =
+        CALCULATE(
+            LASTNONBLANK(Marche[EURMAD], COUNTROWS(Marche)),
+            REMOVEFILTERS(DimDate)
+        )
+        lineageTag: mm000001-0000-0000-0001-000000000003
+        isHidden
+        formatString: #,##0.0000
+
+    measure '_USD/MAD Dernier' =
+        CALCULATE(
+            LASTNONBLANK(Marche[USDMAD], COUNTROWS(Marche)),
+            REMOVEFILTERS(DimDate)
+        )
+        lineageTag: mm000001-0000-0000-0001-000000000004
+        isHidden
+        formatString: #,##0.0000
+
+    measure '_€STR Dernier' =
+        CALCULATE(
+            LASTNONBLANK(Marche[ESTR], COUNTROWS(Marche)),
+            REMOVEFILTERS(DimDate)
+        )
+        lineageTag: mm000001-0000-0000-0001-000000000005
+        isHidden
+        formatString: 0.00%
+
+    measure '_SOFR Dernier' =
+        CALCULATE(
+            LASTNONBLANK(Marche[SOFR], COUNTROWS(Marche)),
+            REMOVEFILTERS(DimDate)
+        )
+        lineageTag: mm000001-0000-0000-0001-000000000006
+        isHidden
+        formatString: 0.00%
+
+    // ═══════════════════════════════════════════════════════════
+    // MARCHÉ — Barre de taux
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'Marché — EUR/MAD' =
+        VAR Taux = [_EUR/MAD Dernier]
+        RETURN IF(ISBLANK(Taux), BLANK(), Taux)
+        lineageTag: mm000001-0001-0001-0001-000000000001
+        formatString: #,##0.0000
+
+    measure 'Marché — USD/MAD' =
+        VAR Taux = [_USD/MAD Dernier]
+        RETURN IF(ISBLANK(Taux), BLANK(), Taux)
+        lineageTag: mm000001-0001-0001-0001-000000000002
+        formatString: #,##0.0000
+
+    measure 'Marché — €STR' =
+        VAR Taux = [_€STR Dernier]
+        RETURN IF(ISBLANK(Taux), BLANK(), Taux * 100)
+        lineageTag: mm000001-0001-0001-0001-000000000003
+        formatString: 0.00"%"
+
+    measure 'Marché — SOFR' =
+        VAR Taux = [_SOFR Dernier]
+        RETURN IF(ISBLANK(Taux), BLANK(), Taux * 100)
+        lineageTag: mm000001-0001-0001-0001-000000000004
+        formatString: 0.00"%"
+
+    // ═══════════════════════════════════════════════════════════
+    // POSITION LIQUIDITÉ GLOBALE
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'Cash — Total CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Cash_Correspondants[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Cash_Correspondants[Total_CVMAD], 1),
+            Cash_Correspondants[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0002-0002-0001-000000000001
+        formatString: #,##0.00
+
+    measure 'Cash — Pivot Principal CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Cash_Correspondants[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Cash_Correspondants[PivotPrincipal_CVMAD], 1),
+            Cash_Correspondants[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0002-0002-0001-000000000002
+        formatString: #,##0.00
+
+    measure 'Cash — Pivot Secondaire CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Cash_Correspondants[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Cash_Correspondants[PivotSecondaire_CVMAD], 1),
+            Cash_Correspondants[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0002-0002-0001-000000000003
+        formatString: #,##0.00
+
+    measure 'Cash — Annexes CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Cash_Correspondants[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Cash_Correspondants[Annexes_CVMAD], 1),
+            Cash_Correspondants[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0002-0002-0001-000000000004
+        formatString: #,##0.00
+
+    measure 'Cash — Variation vs J-1 (M)' =
+        VAR DateMax = CALCULATE(MAX(Cash_Correspondants[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Cash_Correspondants[Variation_MAD], 1),
+            Cash_Correspondants[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0002-0002-0001-000000000005
+        formatString: "+#,##0.00;-#,##0.00;0"
+
+    measure 'Cash — Jours Négatifs YTD Pivot Principal' =
+        VAR AnneeSelectionnee = IF(
+            ISFILTERED(DimDate[Annee]),
+            MAX(DimDate[Annee]),
+            YEAR(TODAY())
+        )
+        RETURN
+        CALCULATE(
+            COUNTROWS(FILTER(Cash_Correspondants, Cash_Correspondants[PivotPrincipal_CVMAD] < 0)),
+            DimDate[Annee] = AnneeSelectionnee
+        )
+        lineageTag: mm000001-0002-0002-0001-000000000006
+        formatString: #,##0
+
+    measure 'Cash — Jours Négatifs YTD Pivot Secondaire' =
+        VAR AnneeSelectionnee = IF(
+            ISFILTERED(DimDate[Annee]),
+            MAX(DimDate[Annee]),
+            YEAR(TODAY())
+        )
+        RETURN
+        CALCULATE(
+            COUNTROWS(FILTER(Cash_Correspondants, Cash_Correspondants[PivotSecondaire_CVMAD] < 0)),
+            DimDate[Annee] = AnneeSelectionnee
+        )
+        lineageTag: mm000001-0002-0002-0001-000000000007
+        formatString: #,##0
+
+    measure 'Cash — Jours Négatifs YTD Annexes' =
+        VAR AnneeSelectionnee = IF(
+            ISFILTERED(DimDate[Annee]),
+            MAX(DimDate[Annee]),
+            YEAR(TODAY())
+        )
+        RETURN
+        CALCULATE(
+            COUNTROWS(FILTER(Cash_Correspondants, Cash_Correspondants[Annexes_CVMAD] < 0)),
+            DimDate[Annee] = AnneeSelectionnee
+        )
+        lineageTag: mm000001-0002-0002-0001-000000000008
+        formatString: #,##0
+
+    measure 'Cash — Évolution (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        VAR DateMax = CALCULATE(MAX(Cash_Correspondants[Date]), ALLSELECTED(DimDate))
+        RETURN
+        SWITCH(TRUE(),
+            Vue = "Mensuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreMois]),
+                    CALCULATE(LASTNONBLANK(Cash_Correspondants[Total_CVMAD], 1))
+                )
+            ) / 1000000,
+            Vue = "Trimestriel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreTrimestre]),
+                    CALCULATE(LASTNONBLANK(Cash_Correspondants[Total_CVMAD], 1))
+                )
+            ) / 1000000,
+            Vue = "Annuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[Annee]),
+                    CALCULATE(LASTNONBLANK(Cash_Correspondants[Total_CVMAD], 1))
+                )
+            ) / 1000000,
+            CALCULATE(LASTNONBLANK(Cash_Correspondants[Total_CVMAD], 1)) / 1000000
+        )
+        lineageTag: mm000001-0002-0002-0001-000000000009
+        formatString: #,##0.00
+
+    // ═══════════════════════════════════════════════════════════
+    // PLACEMENTS
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'Plac — Total CV MAD (Mrd)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[Total_CVMAD], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000000)
+        lineageTag: mm000001-0003-0003-0001-000000000001
+        formatString: #,##0.00
+
+    measure 'Plac — Banques Locales CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[BL_CVMAD], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0003-0003-0001-000000000002
+        formatString: #,##0.00
+
+    measure 'Plac — Filiale X CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[FilX_CVMAD], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0003-0003-0001-000000000003
+        formatString: #,##0.00
+
+    measure 'Plac — Filiale Z CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[FilZ_CVMAD], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0003-0003-0001-000000000004
+        formatString: #,##0.00
+
+    measure 'Plac — Banques Étrangères CV MAD (M)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[BE_CVMAD], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000)
+        lineageTag: mm000001-0003-0003-0001-000000000005
+        formatString: #,##0.00
+
+    measure 'Plac — TMP EUR Global' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[TMP_Global_EUR], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0003-0003-0001-000000000006
+        formatString: 0.00"%"
+
+    measure 'Plac — TMP USD Global' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[TMP_Global_USD], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0003-0003-0001-000000000007
+        formatString: 0.00"%"
+
+    measure 'Plac — Spread EUR vs €STR (bps)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[Spread_EUR_bps], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0003-0003-0001-000000000008
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'Plac — Spread USD vs SOFR (bps)' =
+        VAR DateMax = CALCULATE(MAX(Placements[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Placements[Spread_USD_bps], 1),
+            Placements[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0003-0003-0001-000000000009
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'Plac — Évolution (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(TRUE(),
+            Vue = "Mensuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreMois]),
+                    CALCULATE(LASTNONBLANK(Placements[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Trimestriel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreTrimestre]),
+                    CALCULATE(LASTNONBLANK(Placements[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Annuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[Annee]),
+                    CALCULATE(LASTNONBLANK(Placements[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            CALCULATE(LASTNONBLANK(Placements[Total_CVMAD], 1)) / 1000000000
+        )
+        lineageTag: mm000001-0003-0003-0001-00000000000a
+        formatString: #,##0.00
+
+    // ═══════════════════════════════════════════════════════════
+    // EMPRUNTS
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'Emp — Total CV MAD (Mrd)' =
+        VAR DateMax = CALCULATE(MAX(Emprunts[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Emprunts[Total_CVMAD], 1),
+            Emprunts[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000000)
+        lineageTag: mm000001-0004-0004-0001-000000000001
+        formatString: #,##0.00
+
+    measure 'Emp — Coût EUR Global' =
+        VAR DateMax = CALCULATE(MAX(Emprunts[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Emprunts[Cout_Global_EUR], 1),
+            Emprunts[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0004-0004-0001-000000000002
+        formatString: 0.00"%"
+
+    measure 'Emp — Coût USD Global' =
+        VAR DateMax = CALCULATE(MAX(Emprunts[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Emprunts[Cout_Global_USD], 1),
+            Emprunts[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0004-0004-0001-000000000003
+        formatString: 0.00"%"
+
+    measure 'Emp — Spread EUR vs €STR (bps)' =
+        VAR DateMax = CALCULATE(MAX(Emprunts[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Emprunts[Spread_EUR_bps], 1),
+            Emprunts[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0004-0004-0001-000000000004
+        formatString: "#,##0.0 bps"
+
+    measure 'Emp — Spread USD vs SOFR (bps)' =
+        VAR DateMax = CALCULATE(MAX(Emprunts[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Emprunts[Spread_USD_bps], 1),
+            Emprunts[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0004-0004-0001-000000000005
+        formatString: "#,##0.0 bps"
+
+    measure 'Emp — NIM Global (bps)' =
+        VAR TMP_Plac_EUR = [Plac — TMP EUR Global] * 100
+        VAR TMP_Plac_USD = [Plac — TMP USD Global] * 100
+        VAR Cout_Emp_EUR = [Emp — Coût EUR Global] * 100
+        VAR Cout_Emp_USD = [Emp — Coût USD Global] * 100
+        RETURN
+            AVERAGEX(
+                {("EUR", TMP_Plac_EUR - Cout_Emp_EUR), ("USD", TMP_Plac_USD - Cout_Emp_USD)},
+                [Value2]
+            )
+        lineageTag: mm000001-0004-0004-0001-000000000006
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'Emp — Levier (Emp/Plac)' =
+        VAR TotalEmp = [Emp — Total CV MAD (Mrd)]
+        VAR TotalPlac = [Plac — Total CV MAD (Mrd)]
+        RETURN DIVIDE(TotalEmp, TotalPlac)
+        lineageTag: mm000001-0004-0004-0001-000000000007
+        formatString: 0.00"x"
+
+    measure 'Emp — Évolution (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(TRUE(),
+            Vue = "Mensuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreMois]),
+                    CALCULATE(LASTNONBLANK(Emprunts[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Trimestriel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreTrimestre]),
+                    CALCULATE(LASTNONBLANK(Emprunts[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Annuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[Annee]),
+                    CALCULATE(LASTNONBLANK(Emprunts[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            CALCULATE(LASTNONBLANK(Emprunts[Total_CVMAD], 1)) / 1000000000
+        )
+        lineageTag: mm000001-0004-0004-0001-000000000008
+        formatString: #,##0.00
+
+    // ═══════════════════════════════════════════════════════════
+    // CPs / T-BILLS
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'CPs — Total CV MAD (Mrd)' =
+        VAR DateMax = CALCULATE(MAX(CPs_Historique[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(CPs_Historique[Total_CVMAD], 1),
+            CPs_Historique[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000000)
+        lineageTag: mm000001-0005-0005-0001-000000000001
+        formatString: #,##0.00
+
+    measure 'CPs — TMP EUR' =
+        VAR DateMax = CALCULATE(MAX(CPs_Historique[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(CPs_Historique[TMP_EUR], 1),
+            CPs_Historique[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0005-0005-0001-000000000002
+        formatString: 0.00"%"
+
+    measure 'CPs — TMP USD' =
+        VAR DateMax = CALCULATE(MAX(CPs_Historique[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(CPs_Historique[TMP_USD], 1),
+            CPs_Historique[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0005-0005-0001-000000000003
+        formatString: 0.00"%"
+
+    measure 'CPs — Spread EUR vs €STR (bps)' =
+        VAR DateMax = CALCULATE(MAX(CPs_Historique[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(CPs_Historique[Spread_EUR_bps], 1),
+            CPs_Historique[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0005-0005-0001-000000000004
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'CPs — Spread USD vs SOFR (bps)' =
+        VAR DateMax = CALCULATE(MAX(CPs_Historique[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(CPs_Historique[Spread_USD_bps], 1),
+            CPs_Historique[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0005-0005-0001-000000000005
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'CPs — Durée Moy. Pondérée (j)' =
+        VAR EURMAD = [_EUR/MAD Dernier]
+        VAR USDMAD = [_USD/MAD Dernier]
+        VAR PoidsTotal = SUMX(CPs_TBills,
+            IF(CPs_TBills[Devise] = "EUR",
+                CPs_TBills[Montant] * EURMAD,
+                CPs_TBills[Montant] * USDMAD
+            )
+        )
+        VAR PoidsDuree = SUMX(CPs_TBills,
+            IF(CPs_TBills[Devise] = "EUR",
+                CPs_TBills[Montant] * EURMAD * CPs_TBills[Duree_j],
+                CPs_TBills[Montant] * USDMAD * CPs_TBills[Duree_j]
+            )
+        )
+        RETURN DIVIDE(PoidsDuree, PoidsTotal)
+        lineageTag: mm000001-0005-0005-0001-000000000006
+        formatString: #,##0" j"
+
+    measure 'CPs — Nombre Alertes Critiques' =
+        CALCULATE(COUNTROWS(CPs_TBills), CPs_TBills[Statut] = "🔴 CRITIQUE")
+        lineageTag: mm000001-0005-0005-0001-000000000007
+        formatString: #,##0
+
+    measure 'CPs — Nombre Alertes Vigilance' =
+        CALCULATE(COUNTROWS(CPs_TBills), CPs_TBills[Statut] = "🟡 VIGILANCE")
+        lineageTag: mm000001-0005-0005-0001-000000000008
+        formatString: #,##0
+
+    measure 'CPs — Évolution (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(TRUE(),
+            Vue = "Mensuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreMois]),
+                    CALCULATE(LASTNONBLANK(CPs_Historique[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Trimestriel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreTrimestre]),
+                    CALCULATE(LASTNONBLANK(CPs_Historique[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Annuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[Annee]),
+                    CALCULATE(LASTNONBLANK(CPs_Historique[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            CALCULATE(LASTNONBLANK(CPs_Historique[Total_CVMAD], 1)) / 1000000000
+        )
+        lineageTag: mm000001-0005-0005-0001-000000000009
+        formatString: #,##0.00
+
+    // ═══════════════════════════════════════════════════════════
+    // LIQUIDITÉ GLOBALE (agrégat des 3 compartiments)
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'Liq — Globale CV MAD (Mrd)' =
+        VAR Cash = [Cash — Total CV MAD (M)]
+        VAR Plac = [Plac — Total CV MAD (Mrd)] * 1000
+        VAR CPs = [CPs — Total CV MAD (Mrd)] * 1000
+        RETURN DIVIDE(Cash + Plac + CPs, 1000)
+        lineageTag: mm000001-0006-0006-0001-000000000001
+        formatString: #,##0.00" Mrd MAD"
+
+    measure 'Liq — % Cash' =
+        DIVIDE([Cash — Total CV MAD (M)], [Liq — Globale CV MAD (Mrd)] * 1000)
+        lineageTag: mm000001-0006-0006-0001-000000000002
+        formatString: 0.0"%"
+
+    measure 'Liq — % Placements' =
+        DIVIDE([Plac — Total CV MAD (Mrd)], [Liq — Globale CV MAD (Mrd)])
+        lineageTag: mm000001-0006-0006-0001-000000000003
+        formatString: 0.0"%"
+
+    measure 'Liq — % CPs' =
+        DIVIDE([CPs — Total CV MAD (Mrd)], [Liq — Globale CV MAD (Mrd)])
+        lineageTag: mm000001-0006-0006-0001-000000000004
+        formatString: 0.0"%"
+
+    measure 'Liq — Évolution Totale (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN [Cash — Évolution (selon Vue)] / 1000 + [Plac — Évolution (selon Vue)] + [CPs — Évolution (selon Vue)]
+        lineageTag: mm000001-0006-0006-0001-000000000005
+        formatString: #,##0.00
+
+    // ═══════════════════════════════════════════════════════════
+    // GESTION DÉLÉGUÉE
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'GD — Total CV MAD (Mrd)' =
+        VAR DateMax = CALCULATE(MAX(Gestion_Deleguee[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Gestion_Deleguee[Total_CVMAD], 1),
+            Gestion_Deleguee[Date] = DateMax
+        )
+        RETURN DIVIDE(Valeur, 1000000000)
+        lineageTag: mm000001-0007-0007-0001-000000000001
+        formatString: #,##0.00
+
+    measure 'GD — Spread EUR vs €STR (bps)' =
+        VAR DateMax = CALCULATE(MAX(Gestion_Deleguee[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Gestion_Deleguee[Spread_EUR_bps], 1),
+            Gestion_Deleguee[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0007-0007-0001-000000000002
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'GD — Spread USD vs SOFR (bps)' =
+        VAR DateMax = CALCULATE(MAX(Gestion_Deleguee[Date]), ALLSELECTED(DimDate))
+        VAR Valeur = CALCULATE(
+            LASTNONBLANK(Gestion_Deleguee[Spread_USD_bps], 1),
+            Gestion_Deleguee[Date] = DateMax
+        )
+        RETURN Valeur
+        lineageTag: mm000001-0007-0007-0001-000000000003
+        formatString: "+#,##0.0 bps;-#,##0.0 bps;0 bps"
+
+    measure 'GD — Évolution (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(TRUE(),
+            Vue = "Mensuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreMois]),
+                    CALCULATE(LASTNONBLANK(Gestion_Deleguee[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Trimestriel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[OrdreTrimestre]),
+                    CALCULATE(LASTNONBLANK(Gestion_Deleguee[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            Vue = "Annuel",
+            CALCULATE(
+                AVERAGEX(VALUES(DimDate[Annee]),
+                    CALCULATE(LASTNONBLANK(Gestion_Deleguee[Total_CVMAD], 1))
+                )
+            ) / 1000000000,
+            CALCULATE(LASTNONBLANK(Gestion_Deleguee[Total_CVMAD], 1)) / 1000000000
+        )
+        lineageTag: mm000001-0007-0007-0001-000000000004
+        formatString: #,##0.00
+
+    // ═══════════════════════════════════════════════════════════
+    // P&L
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'PL — Total YTD N (K MAD)' =
+        VAR AnneeMax = CALCULATE(MAX(DimDate[Annee]), ALLSELECTED(DimDate))
+        RETURN
+        CALCULATE(
+            SUM(PL[PL_YTD_N]),
+            DimDate[Annee] = AnneeMax,
+            PL[Compartiment] <> "PL TRD"
+        ) / 1000
+        lineageTag: mm000001-0008-0008-0001-000000000001
+        formatString: #,##0" K MAD"
+
+    measure 'PL — Total YTD N-1 (K MAD)' =
+        VAR AnneeMax = CALCULATE(MAX(DimDate[Annee]), ALLSELECTED(DimDate))
+        RETURN
+        CALCULATE(
+            SUM(PL[PL_YTD_N1]),
+            DimDate[Annee] = AnneeMax,
+            PL[Compartiment] <> "PL TRD"
+        ) / 1000
+        lineageTag: mm000001-0008-0008-0001-000000000002
+        formatString: #,##0" K MAD"
+
+    measure 'PL — Objectif Total (K MAD)' =
+        CALCULATE(
+            MAXX(PL, PL[Objectif]) * DISTINCTCOUNT(PL[Compartiment]),
+            REMOVEFILTERS(DimDate)
+        ) / 1000
+        lineageTag: mm000001-0008-0008-0001-000000000003
+        formatString: #,##0" K MAD"
+
+    measure 'PL — Objectif Agrégé' =
+        CALCULATE(
+            SUMX(
+                VALUES(PL[Compartiment]),
+                CALCULATE(MAX(PL[Objectif]))
+            ),
+            REMOVEFILTERS(DimDate)
+        )
+        lineageTag: mm000001-0008-0008-0001-000000000004
+        isHidden
+
+    measure 'PL — TRO Global' =
+        VAR YTD = [PL — Total YTD N (K MAD)]
+        VAR Obj = [PL — Objectif Agrégé] / 1000
+        RETURN DIVIDE(YTD, Obj)
+        lineageTag: mm000001-0008-0008-0001-000000000005
+        formatString: 0.0"%"
+
+    measure 'PL — Variation YTD vs N-1' =
+        [PL — Total YTD N (K MAD)] - [PL — Total YTD N-1 (K MAD)]
+        lineageTag: mm000001-0008-0008-0001-000000000006
+        formatString: "+#,##0 K MAD;-#,##0 K MAD;0 K MAD"
+
+    measure 'PL — TRO par Compartiment' =
+        DIVIDE(
+            CALCULATE(SUM(PL[PL_YTD_N]), ALLSELECTED(DimDate)),
+            CALCULATE(MAX(PL[Objectif]), ALLSELECTED(DimDate))
+        )
+        lineageTag: mm000001-0008-0008-0001-000000000007
+        formatString: 0.0"%"
+
+    measure 'PL — Évolution (selon Vue)' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(TRUE(),
+            Vue = "Mensuel", SUM(PL[PL_N]) / 1000,
+            Vue = "Trimestriel", CALCULATE(SUM(PL[PL_N]), ALLSELECTED(DimDate[NomTrimestre])) / 1000,
+            Vue = "Annuel", CALCULATE(SUM(PL[PL_N]), ALLSELECTED(DimDate[Annee])) / 1000,
+            SUM(PL[PL_N]) / 1000
+        )
+        lineageTag: mm000001-0008-0008-0001-000000000008
+        formatString: #,##0
+
+    // ═══════════════════════════════════════════════════════════
+    // AXE X DYNAMIQUE (selon Vue)
+    // ═══════════════════════════════════════════════════════════
+
+    measure 'Axe X — Label Période' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(Vue,
+            "Mensuel", MAX(DimDate[LabelMoisAnnee]),
+            "Trimestriel", MAX(DimDate[LabelTrimestreAnnee]),
+            "Annuel", FORMAT(MAX(DimDate[Annee]), "0"),
+            MAX(DimDate[LabelMoisAnnee])
+        )
+        lineageTag: mm000001-0009-0009-0001-000000000001
+
+    measure 'Axe X — Ordre Période' =
+        VAR Vue = [_Vue Sélectionnée]
+        RETURN
+        SWITCH(Vue,
+            "Mensuel", MAX(DimDate[OrdreMois]),
+            "Trimestriel", MAX(DimDate[OrdreTrimestre]),
+            "Annuel", MAX(DimDate[Annee]),
+            MAX(DimDate[OrdreMois])
+        )
+        lineageTag: mm000001-0009-0009-0001-000000000002
+        isHidden
+

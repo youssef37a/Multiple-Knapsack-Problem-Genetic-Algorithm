@@ -1,0 +1,1156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "id": "00000000-0000-0000-0000-000000000021",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY23SU08",
+      "version": "5.77",
+      "type": "SharedResources"
+    }
+  },
+  "settings": {
+    "useNewFilterPaneExperience": true,
+    "allowChangeFilterTypes": false,
+    "defaultFilterActionType": "filter",
+    "filterPaneEnabled": false,
+    "isPaginatedReportWebImage": false
+  },
+  "filterConfig": {
+    "filters": []
+  },
+  "customTheme": {
+    "name": "AWB Treasury Theme",
+    "dataColors": [
+      "#0D1B2A",
+      "#C9A84C",
+      "#2E6DA4",
+      "#1A7A4A",
+      "#B22222",
+      "#E07B00",
+      "#6C3483",
+      "#0E6655",
+      "#4A90D9",
+      "#94A3B8"
+    ],
+    "background": "#F0F3F7",
+    "foreground": "#1C2B3A",
+    "tableAccent": "#C9A84C",
+    "visualStyles": {
+      "*": {
+        "*": {
+          "fontFamily": [
+            {
+              "value": "Inter"
+            }
+          ],
+          "fontSize": [
+            {
+              "value": 10
+            }
+          ]
+        }
+      }
+    }
+  },
+  "bookmarks": [
+    {
+      "name": "bm01s1",
+      "displayName": "POSITION LIQUIDITÉ",
+      "order": 0,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": true
+              },
+              "s1-k2": {
+                "isVisible": true
+              },
+              "s1-k3": {
+                "isVisible": true
+              },
+              "s1-k4": {
+                "isVisible": true
+              },
+              "s1-ch-liq": {
+                "isVisible": true
+              },
+              "s1-mc-repartition": {
+                "isVisible": true
+              },
+              "s1-mc-marche": {
+                "isVisible": true
+              },
+              "s2-k1": {
+                "isVisible": false
+              },
+              "s2-k2": {
+                "isVisible": false
+              },
+              "s2-k3": {
+                "isVisible": false
+              },
+              "s2-k4": {
+                "isVisible": false
+              },
+              "s2-k5": {
+                "isVisible": false
+              },
+              "s2-ch-cash": {
+                "isVisible": false
+              },
+              "s2-mc-neg": {
+                "isVisible": false
+              },
+              "s3-k1": {
+                "isVisible": false
+              },
+              "s3-k2": {
+                "isVisible": false
+              },
+              "s3-k3": {
+                "isVisible": false
+              },
+              "s3-k4": {
+                "isVisible": false
+              },
+              "s3-k5": {
+                "isVisible": false
+              },
+              "s3-ch-plac": {
+                "isVisible": false
+              },
+              "s3-ch-breakdown": {
+                "isVisible": false
+              },
+              "s4-k1": {
+                "isVisible": false
+              },
+              "s4-k2": {
+                "isVisible": false
+              },
+              "s4-k3": {
+                "isVisible": false
+              },
+              "s4-k4": {
+                "isVisible": false
+              },
+              "s4-k5": {
+                "isVisible": false
+              },
+              "s4-ch-emp": {
+                "isVisible": false
+              },
+              "s4-mc-nim": {
+                "isVisible": false
+              },
+              "s5-k1": {
+                "isVisible": false
+              },
+              "s5-k2": {
+                "isVisible": false
+              },
+              "s5-k3": {
+                "isVisible": false
+              },
+              "s5-k4": {
+                "isVisible": false
+              },
+              "s5-k5": {
+                "isVisible": false
+              },
+              "s5-tbl-limites": {
+                "isVisible": false
+              },
+              "s5-tbl-tickets": {
+                "isVisible": false
+              },
+              "s6-k1": {
+                "isVisible": false
+              },
+              "s6-k2": {
+                "isVisible": false
+              },
+              "s6-k3": {
+                "isVisible": false
+              },
+              "s6-k4": {
+                "isVisible": false
+              },
+              "s6-ch-gd": {
+                "isVisible": false
+              },
+              "s6-ch-spread": {
+                "isVisible": false
+              },
+              "s7-k1": {
+                "isVisible": false
+              },
+              "s7-k2": {
+                "isVisible": false
+              },
+              "s7-k3": {
+                "isVisible": false
+              },
+              "s7-k4": {
+                "isVisible": false
+              },
+              "s7-ch-pl": {
+                "isVisible": false
+              },
+              "s7-ch-tro": {
+                "isVisible": false
+              },
+              "s7-tbl-pl": {
+                "isVisible": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bm02s2",
+      "displayName": "COMPTES CORRESP.",
+      "order": 1,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": false
+              },
+              "s1-k2": {
+                "isVisible": false
+              },
+              "s1-k3": {
+                "isVisible": false
+              },
+              "s1-k4": {
+                "isVisible": false
+              },
+              "s1-ch-liq": {
+                "isVisible": false
+              },
+              "s1-mc-repartition": {
+                "isVisible": false
+              },
+              "s1-mc-marche": {
+                "isVisible": false
+              },
+              "s2-k1": {
+                "isVisible": true
+              },
+              "s2-k2": {
+                "isVisible": true
+              },
+              "s2-k3": {
+                "isVisible": true
+              },
+              "s2-k4": {
+                "isVisible": true
+              },
+              "s2-k5": {
+                "isVisible": true
+              },
+              "s2-ch-cash": {
+                "isVisible": true
+              },
+              "s2-mc-neg": {
+                "isVisible": true
+              },
+              "s3-k1": {
+                "isVisible": false
+              },
+              "s3-k2": {
+                "isVisible": false
+              },
+              "s3-k3": {
+                "isVisible": false
+              },
+              "s3-k4": {
+                "isVisible": false
+              },
+              "s3-k5": {
+                "isVisible": false
+              },
+              "s3-ch-plac": {
+                "isVisible": false
+              },
+              "s3-ch-breakdown": {
+                "isVisible": false
+              },
+              "s4-k1": {
+                "isVisible": false
+              },
+              "s4-k2": {
+                "isVisible": false
+              },
+              "s4-k3": {
+                "isVisible": false
+              },
+              "s4-k4": {
+                "isVisible": false
+              },
+              "s4-k5": {
+                "isVisible": false
+              },
+              "s4-ch-emp": {
+                "isVisible": false
+              },
+              "s4-mc-nim": {
+                "isVisible": false
+              },
+              "s5-k1": {
+                "isVisible": false
+              },
+              "s5-k2": {
+                "isVisible": false
+              },
+              "s5-k3": {
+                "isVisible": false
+              },
+              "s5-k4": {
+                "isVisible": false
+              },
+              "s5-k5": {
+                "isVisible": false
+              },
+              "s5-tbl-limites": {
+                "isVisible": false
+              },
+              "s5-tbl-tickets": {
+                "isVisible": false
+              },
+              "s6-k1": {
+                "isVisible": false
+              },
+              "s6-k2": {
+                "isVisible": false
+              },
+              "s6-k3": {
+                "isVisible": false
+              },
+              "s6-k4": {
+                "isVisible": false
+              },
+              "s6-ch-gd": {
+                "isVisible": false
+              },
+              "s6-ch-spread": {
+                "isVisible": false
+              },
+              "s7-k1": {
+                "isVisible": false
+              },
+              "s7-k2": {
+                "isVisible": false
+              },
+              "s7-k3": {
+                "isVisible": false
+              },
+              "s7-k4": {
+                "isVisible": false
+              },
+              "s7-ch-pl": {
+                "isVisible": false
+              },
+              "s7-ch-tro": {
+                "isVisible": false
+              },
+              "s7-tbl-pl": {
+                "isVisible": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bm03s3",
+      "displayName": "PLACEMENTS",
+      "order": 2,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": false
+              },
+              "s1-k2": {
+                "isVisible": false
+              },
+              "s1-k3": {
+                "isVisible": false
+              },
+              "s1-k4": {
+                "isVisible": false
+              },
+              "s1-ch-liq": {
+                "isVisible": false
+              },
+              "s1-mc-repartition": {
+                "isVisible": false
+              },
+              "s1-mc-marche": {
+                "isVisible": false
+              },
+              "s2-k1": {
+                "isVisible": false
+              },
+              "s2-k2": {
+                "isVisible": false
+              },
+              "s2-k3": {
+                "isVisible": false
+              },
+              "s2-k4": {
+                "isVisible": false
+              },
+              "s2-k5": {
+                "isVisible": false
+              },
+              "s2-ch-cash": {
+                "isVisible": false
+              },
+              "s2-mc-neg": {
+                "isVisible": false
+              },
+              "s3-k1": {
+                "isVisible": true
+              },
+              "s3-k2": {
+                "isVisible": true
+              },
+              "s3-k3": {
+                "isVisible": true
+              },
+              "s3-k4": {
+                "isVisible": true
+              },
+              "s3-k5": {
+                "isVisible": true
+              },
+              "s3-ch-plac": {
+                "isVisible": true
+              },
+              "s3-ch-breakdown": {
+                "isVisible": true
+              },
+              "s4-k1": {
+                "isVisible": false
+              },
+              "s4-k2": {
+                "isVisible": false
+              },
+              "s4-k3": {
+                "isVisible": false
+              },
+              "s4-k4": {
+                "isVisible": false
+              },
+              "s4-k5": {
+                "isVisible": false
+              },
+              "s4-ch-emp": {
+                "isVisible": false
+              },
+              "s4-mc-nim": {
+                "isVisible": false
+              },
+              "s5-k1": {
+                "isVisible": false
+              },
+              "s5-k2": {
+                "isVisible": false
+              },
+              "s5-k3": {
+                "isVisible": false
+              },
+              "s5-k4": {
+                "isVisible": false
+              },
+              "s5-k5": {
+                "isVisible": false
+              },
+              "s5-tbl-limites": {
+                "isVisible": false
+              },
+              "s5-tbl-tickets": {
+                "isVisible": false
+              },
+              "s6-k1": {
+                "isVisible": false
+              },
+              "s6-k2": {
+                "isVisible": false
+              },
+              "s6-k3": {
+                "isVisible": false
+              },
+              "s6-k4": {
+                "isVisible": false
+              },
+              "s6-ch-gd": {
+                "isVisible": false
+              },
+              "s6-ch-spread": {
+                "isVisible": false
+              },
+              "s7-k1": {
+                "isVisible": false
+              },
+              "s7-k2": {
+                "isVisible": false
+              },
+              "s7-k3": {
+                "isVisible": false
+              },
+              "s7-k4": {
+                "isVisible": false
+              },
+              "s7-ch-pl": {
+                "isVisible": false
+              },
+              "s7-ch-tro": {
+                "isVisible": false
+              },
+              "s7-tbl-pl": {
+                "isVisible": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bm04s4",
+      "displayName": "EMPRUNTS",
+      "order": 3,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": false
+              },
+              "s1-k2": {
+                "isVisible": false
+              },
+              "s1-k3": {
+                "isVisible": false
+              },
+              "s1-k4": {
+                "isVisible": false
+              },
+              "s1-ch-liq": {
+                "isVisible": false
+              },
+              "s1-mc-repartition": {
+                "isVisible": false
+              },
+              "s1-mc-marche": {
+                "isVisible": false
+              },
+              "s2-k1": {
+                "isVisible": false
+              },
+              "s2-k2": {
+                "isVisible": false
+              },
+              "s2-k3": {
+                "isVisible": false
+              },
+              "s2-k4": {
+                "isVisible": false
+              },
+              "s2-k5": {
+                "isVisible": false
+              },
+              "s2-ch-cash": {
+                "isVisible": false
+              },
+              "s2-mc-neg": {
+                "isVisible": false
+              },
+              "s3-k1": {
+                "isVisible": false
+              },
+              "s3-k2": {
+                "isVisible": false
+              },
+              "s3-k3": {
+                "isVisible": false
+              },
+              "s3-k4": {
+                "isVisible": false
+              },
+              "s3-k5": {
+                "isVisible": false
+              },
+              "s3-ch-plac": {
+                "isVisible": false
+              },
+              "s3-ch-breakdown": {
+                "isVisible": false
+              },
+              "s4-k1": {
+                "isVisible": true
+              },
+              "s4-k2": {
+                "isVisible": true
+              },
+              "s4-k3": {
+                "isVisible": true
+              },
+              "s4-k4": {
+                "isVisible": true
+              },
+              "s4-k5": {
+                "isVisible": true
+              },
+              "s4-ch-emp": {
+                "isVisible": true
+              },
+              "s4-mc-nim": {
+                "isVisible": true
+              },
+              "s5-k1": {
+                "isVisible": false
+              },
+              "s5-k2": {
+                "isVisible": false
+              },
+              "s5-k3": {
+                "isVisible": false
+              },
+              "s5-k4": {
+                "isVisible": false
+              },
+              "s5-k5": {
+                "isVisible": false
+              },
+              "s5-tbl-limites": {
+                "isVisible": false
+              },
+              "s5-tbl-tickets": {
+                "isVisible": false
+              },
+              "s6-k1": {
+                "isVisible": false
+              },
+              "s6-k2": {
+                "isVisible": false
+              },
+              "s6-k3": {
+                "isVisible": false
+              },
+              "s6-k4": {
+                "isVisible": false
+              },
+              "s6-ch-gd": {
+                "isVisible": false
+              },
+              "s6-ch-spread": {
+                "isVisible": false
+              },
+              "s7-k1": {
+                "isVisible": false
+              },
+              "s7-k2": {
+                "isVisible": false
+              },
+              "s7-k3": {
+                "isVisible": false
+              },
+              "s7-k4": {
+                "isVisible": false
+              },
+              "s7-ch-pl": {
+                "isVisible": false
+              },
+              "s7-ch-tro": {
+                "isVisible": false
+              },
+              "s7-tbl-pl": {
+                "isVisible": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bm05s5",
+      "displayName": "CPs / T-BILLS",
+      "order": 4,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": false
+              },
+              "s1-k2": {
+                "isVisible": false
+              },
+              "s1-k3": {
+                "isVisible": false
+              },
+              "s1-k4": {
+                "isVisible": false
+              },
+              "s1-ch-liq": {
+                "isVisible": false
+              },
+              "s1-mc-repartition": {
+                "isVisible": false
+              },
+              "s1-mc-marche": {
+                "isVisible": false
+              },
+              "s2-k1": {
+                "isVisible": false
+              },
+              "s2-k2": {
+                "isVisible": false
+              },
+              "s2-k3": {
+                "isVisible": false
+              },
+              "s2-k4": {
+                "isVisible": false
+              },
+              "s2-k5": {
+                "isVisible": false
+              },
+              "s2-ch-cash": {
+                "isVisible": false
+              },
+              "s2-mc-neg": {
+                "isVisible": false
+              },
+              "s3-k1": {
+                "isVisible": false
+              },
+              "s3-k2": {
+                "isVisible": false
+              },
+              "s3-k3": {
+                "isVisible": false
+              },
+              "s3-k4": {
+                "isVisible": false
+              },
+              "s3-k5": {
+                "isVisible": false
+              },
+              "s3-ch-plac": {
+                "isVisible": false
+              },
+              "s3-ch-breakdown": {
+                "isVisible": false
+              },
+              "s4-k1": {
+                "isVisible": false
+              },
+              "s4-k2": {
+                "isVisible": false
+              },
+              "s4-k3": {
+                "isVisible": false
+              },
+              "s4-k4": {
+                "isVisible": false
+              },
+              "s4-k5": {
+                "isVisible": false
+              },
+              "s4-ch-emp": {
+                "isVisible": false
+              },
+              "s4-mc-nim": {
+                "isVisible": false
+              },
+              "s5-k1": {
+                "isVisible": true
+              },
+              "s5-k2": {
+                "isVisible": true
+              },
+              "s5-k3": {
+                "isVisible": true
+              },
+              "s5-k4": {
+                "isVisible": true
+              },
+              "s5-k5": {
+                "isVisible": true
+              },
+              "s5-tbl-limites": {
+                "isVisible": true
+              },
+              "s5-tbl-tickets": {
+                "isVisible": true
+              },
+              "s6-k1": {
+                "isVisible": false
+              },
+              "s6-k2": {
+                "isVisible": false
+              },
+              "s6-k3": {
+                "isVisible": false
+              },
+              "s6-k4": {
+                "isVisible": false
+              },
+              "s6-ch-gd": {
+                "isVisible": false
+              },
+              "s6-ch-spread": {
+                "isVisible": false
+              },
+              "s7-k1": {
+                "isVisible": false
+              },
+              "s7-k2": {
+                "isVisible": false
+              },
+              "s7-k3": {
+                "isVisible": false
+              },
+              "s7-k4": {
+                "isVisible": false
+              },
+              "s7-ch-pl": {
+                "isVisible": false
+              },
+              "s7-ch-tro": {
+                "isVisible": false
+              },
+              "s7-tbl-pl": {
+                "isVisible": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bm06s6",
+      "displayName": "GESTION DÉLÉGUÉE",
+      "order": 5,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": false
+              },
+              "s1-k2": {
+                "isVisible": false
+              },
+              "s1-k3": {
+                "isVisible": false
+              },
+              "s1-k4": {
+                "isVisible": false
+              },
+              "s1-ch-liq": {
+                "isVisible": false
+              },
+              "s1-mc-repartition": {
+                "isVisible": false
+              },
+              "s1-mc-marche": {
+                "isVisible": false
+              },
+              "s2-k1": {
+                "isVisible": false
+              },
+              "s2-k2": {
+                "isVisible": false
+              },
+              "s2-k3": {
+                "isVisible": false
+              },
+              "s2-k4": {
+                "isVisible": false
+              },
+              "s2-k5": {
+                "isVisible": false
+              },
+              "s2-ch-cash": {
+                "isVisible": false
+              },
+              "s2-mc-neg": {
+                "isVisible": false
+              },
+              "s3-k1": {
+                "isVisible": false
+              },
+              "s3-k2": {
+                "isVisible": false
+              },
+              "s3-k3": {
+                "isVisible": false
+              },
+              "s3-k4": {
+                "isVisible": false
+              },
+              "s3-k5": {
+                "isVisible": false
+              },
+              "s3-ch-plac": {
+                "isVisible": false
+              },
+              "s3-ch-breakdown": {
+                "isVisible": false
+              },
+              "s4-k1": {
+                "isVisible": false
+              },
+              "s4-k2": {
+                "isVisible": false
+              },
+              "s4-k3": {
+                "isVisible": false
+              },
+              "s4-k4": {
+                "isVisible": false
+              },
+              "s4-k5": {
+                "isVisible": false
+              },
+              "s4-ch-emp": {
+                "isVisible": false
+              },
+              "s4-mc-nim": {
+                "isVisible": false
+              },
+              "s5-k1": {
+                "isVisible": false
+              },
+              "s5-k2": {
+                "isVisible": false
+              },
+              "s5-k3": {
+                "isVisible": false
+              },
+              "s5-k4": {
+                "isVisible": false
+              },
+              "s5-k5": {
+                "isVisible": false
+              },
+              "s5-tbl-limites": {
+                "isVisible": false
+              },
+              "s5-tbl-tickets": {
+                "isVisible": false
+              },
+              "s6-k1": {
+                "isVisible": true
+              },
+              "s6-k2": {
+                "isVisible": true
+              },
+              "s6-k3": {
+                "isVisible": true
+              },
+              "s6-k4": {
+                "isVisible": true
+              },
+              "s6-ch-gd": {
+                "isVisible": true
+              },
+              "s6-ch-spread": {
+                "isVisible": true
+              },
+              "s7-k1": {
+                "isVisible": false
+              },
+              "s7-k2": {
+                "isVisible": false
+              },
+              "s7-k3": {
+                "isVisible": false
+              },
+              "s7-k4": {
+                "isVisible": false
+              },
+              "s7-ch-pl": {
+                "isVisible": false
+              },
+              "s7-ch-tro": {
+                "isVisible": false
+              },
+              "s7-tbl-pl": {
+                "isVisible": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bm07s7",
+      "displayName": "P&L",
+      "order": 6,
+      "state": {
+        "pages": {
+          "MainDashboard": {
+            "visuals": {
+              "s1-k1": {
+                "isVisible": false
+              },
+              "s1-k2": {
+                "isVisible": false
+              },
+              "s1-k3": {
+                "isVisible": false
+              },
+              "s1-k4": {
+                "isVisible": false
+              },
+              "s1-ch-liq": {
+                "isVisible": false
+              },
+              "s1-mc-repartition": {
+                "isVisible": false
+              },
+              "s1-mc-marche": {
+                "isVisible": false
+              },
+              "s2-k1": {
+                "isVisible": false
+              },
+              "s2-k2": {
+                "isVisible": false
+              },
+              "s2-k3": {
+                "isVisible": false
+              },
+              "s2-k4": {
+                "isVisible": false
+              },
+              "s2-k5": {
+                "isVisible": false
+              },
+              "s2-ch-cash": {
+                "isVisible": false
+              },
+              "s2-mc-neg": {
+                "isVisible": false
+              },
+              "s3-k1": {
+                "isVisible": false
+              },
+              "s3-k2": {
+                "isVisible": false
+              },
+              "s3-k3": {
+                "isVisible": false
+              },
+              "s3-k4": {
+                "isVisible": false
+              },
+              "s3-k5": {
+                "isVisible": false
+              },
+              "s3-ch-plac": {
+                "isVisible": false
+              },
+              "s3-ch-breakdown": {
+                "isVisible": false
+              },
+              "s4-k1": {
+                "isVisible": false
+              },
+              "s4-k2": {
+                "isVisible": false
+              },
+              "s4-k3": {
+                "isVisible": false
+              },
+              "s4-k4": {
+                "isVisible": false
+              },
+              "s4-k5": {
+                "isVisible": false
+              },
+              "s4-ch-emp": {
+                "isVisible": false
+              },
+              "s4-mc-nim": {
+                "isVisible": false
+              },
+              "s5-k1": {
+                "isVisible": false
+              },
+              "s5-k2": {
+                "isVisible": false
+              },
+              "s5-k3": {
+                "isVisible": false
+              },
+              "s5-k4": {
+                "isVisible": false
+              },
+              "s5-k5": {
+                "isVisible": false
+              },
+              "s5-tbl-limites": {
+                "isVisible": false
+              },
+              "s5-tbl-tickets": {
+                "isVisible": false
+              },
+              "s6-k1": {
+                "isVisible": false
+              },
+              "s6-k2": {
+                "isVisible": false
+              },
+              "s6-k3": {
+                "isVisible": false
+              },
+              "s6-k4": {
+                "isVisible": false
+              },
+              "s6-ch-gd": {
+                "isVisible": false
+              },
+              "s6-ch-spread": {
+                "isVisible": false
+              },
+              "s7-k1": {
+                "isVisible": true
+              },
+              "s7-k2": {
+                "isVisible": true
+              },
+              "s7-k3": {
+                "isVisible": true
+              },
+              "s7-k4": {
+                "isVisible": true
+              },
+              "s7-ch-pl": {
+                "isVisible": true
+              },
+              "s7-ch-tro": {
+                "isVisible": true
+              },
+              "s7-tbl-pl": {
+                "isVisible": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

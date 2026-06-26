@@ -1,0 +1,167 @@
+table Emprunts
+    lineageTag: f6a7b8c9-0006-0006-0006-000000000001
+
+    column Date
+        dataType: dateTime
+        isKey
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000002
+        summarizeBy: none
+        sourceColumn: Date
+        formatString: dd/MM/yyyy
+
+    column EURMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000003
+        summarizeBy: none
+        sourceColumn: EURMAD
+        isHidden
+
+    column USDMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000004
+        summarizeBy: none
+        sourceColumn: USDMAD
+        isHidden
+
+    column ESTR
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000005
+        summarizeBy: none
+        sourceColumn: ESTR
+        isHidden
+
+    column SOFR
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000006
+        summarizeBy: none
+        sourceColumn: SOFR
+        isHidden
+
+    column FilX_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000007
+        summarizeBy: none
+        sourceColumn: FilX_CVMAD
+        formatString: #,##0
+
+    column FilY_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000008
+        summarizeBy: none
+        sourceColumn: FilY_CVMAD
+        formatString: #,##0
+
+    column FilZ_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000009
+        summarizeBy: none
+        sourceColumn: FilZ_CVMAD
+        formatString: #,##0
+
+    column TradesLoan_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-00000000000a
+        summarizeBy: none
+        sourceColumn: TradesLoan_CVMAD
+        formatString: #,##0
+
+    column BE_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-00000000000b
+        summarizeBy: none
+        sourceColumn: BE_CVMAD
+        formatString: #,##0
+
+    column BL_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-00000000000c
+        summarizeBy: none
+        sourceColumn: BL_CVMAD
+        formatString: #,##0
+
+    column DAT_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-00000000000d
+        summarizeBy: none
+        sourceColumn: DAT_CVMAD
+        formatString: #,##0
+
+    column Cout_Global_EUR
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-00000000000e
+        summarizeBy: none
+        sourceColumn: Cout_Global_EUR
+        formatString: 0.00%
+
+    column Spread_EUR_bps
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-00000000000f
+        summarizeBy: none
+        sourceColumn: Spread_EUR_bps
+        formatString: #,##0.0
+
+    column Cout_Global_USD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000010
+        summarizeBy: none
+        sourceColumn: Cout_Global_USD
+        formatString: 0.00%
+
+    column Spread_USD_bps
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000011
+        summarizeBy: none
+        sourceColumn: Spread_USD_bps
+        formatString: #,##0.0
+
+    column Total_CVMAD
+        dataType: double
+        lineageTag: f6a7b8c9-0006-0006-0006-000000000012
+        summarizeBy: none
+        sourceColumn: Total_CVMAD
+        formatString: #,##0
+
+    partition Emprunts-partition = m
+        mode: import
+        source
+            ```
+            let
+                CheminFichier = CheminFichierExcel,
+                Source = Excel.Workbook(File.Contents(CheminFichier), null, null),
+                Sheet = Source{[Item="Emprunts", Kind="Sheet"]}[Data],
+                Skip4 = Table.Skip(Sheet, 4),
+                PromoteHeaders = Table.PromoteHeaders(Skip4, [PromoteAllScalars=true]),
+                Filtered = Table.SelectRows(PromoteHeaders, each [Date] <> null and [Date] is not text),
+                Typed = Table.TransformColumnTypes(Filtered, {{"Date", type date}}),
+                // Colonnes: Date, EUR/MAD, USD/MAD, €STR, SOFR,
+                // FilX (EUR, TMP EUR, USD, TMP USD, CVMAD, TMP Pond.),
+                // FilY (idem), FilZ (idem), TradesLoan (idem), BE (idem), BL (idem), DAT (idem),
+                // Cout Global EUR, Spread EUR bps, Cout Global USD, Spread USD bps, CV MAD TOTAL, Cout Moy Global
+                Renamed = Table.RenameColumns(Typed, {
+                    {"EUR/MAD", "EURMAD"},
+                    {"USD/MAD", "USDMAD"},
+                    {"€STR", "ESTR"},
+                    {"CV MAD", "FilX_CVMAD"},
+                    {"CV MAD.1", "FilY_CVMAD"},
+                    {"CV MAD.2", "FilZ_CVMAD"},
+                    {"CV MAD.3", "TradesLoan_CVMAD"},
+                    {"CV MAD.4", "BE_CVMAD"},
+                    {"CV MAD.5", "BL_CVMAD"},
+                    {"CV MAD.6", "DAT_CVMAD"},
+                    {"TMP Global\nEUR", "Cout_Global_EUR"},
+                    {"Spread EUR\nvs €STR (bps)", "Spread_EUR_bps"},
+                    {"TMP Global\nUSD", "Cout_Global_USD"},
+                    {"Spread USD\nvs SOFR (bps)", "Spread_USD_bps"},
+                    {"CV MAD\nTOTAL", "Total_CVMAD"}
+                }, MissingField.Ignore),
+                FinalCols = Table.SelectColumns(Renamed, {
+                    "Date", "EURMAD", "USDMAD", "ESTR", "SOFR",
+                    "FilX_CVMAD", "FilY_CVMAD", "FilZ_CVMAD", "TradesLoan_CVMAD",
+                    "BE_CVMAD", "BL_CVMAD", "DAT_CVMAD",
+                    "Cout_Global_EUR", "Spread_EUR_bps",
+                    "Cout_Global_USD", "Spread_USD_bps", "Total_CVMAD"
+                }, MissingField.Ignore)
+            in
+                FinalCols
+            ```
+

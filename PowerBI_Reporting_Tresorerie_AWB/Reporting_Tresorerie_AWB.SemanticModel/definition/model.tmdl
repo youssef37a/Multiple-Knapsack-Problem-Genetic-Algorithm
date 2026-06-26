@@ -1,0 +1,9 @@
+model
+    culture: fr-FR
+    dataAccessOptions
+        legacyRedirects: true
+        returnErrorValuesAsNull: true
+    defaultPowerBIDataSourceVersion: powerBI_V3
+    discourageImplicitMeasures
+    sourceQueryCulture: fr-FR
+

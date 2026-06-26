@@ -1,0 +1,33 @@
+table SlicerDevise
+    lineageTag: e1f2a3b4-0011-0011-0011-000000000001
+
+    column Devise
+        dataType: text
+        lineageTag: e1f2a3b4-0011-0011-0011-000000000002
+        summarizeBy: none
+        sourceColumn: Devise
+
+    column OrdreDevise
+        dataType: int64
+        lineageTag: e1f2a3b4-0011-0011-0011-000000000003
+        summarizeBy: none
+        sourceColumn: OrdreDevise
+        isHidden
+        sortByColumn: OrdreDevise
+
+    partition SlicerDevise-partition = dax
+        mode: import
+        source
+            ```
+            DATATABLE(
+                "Devise", STRING,
+                "OrdreDevise", INTEGER,
+                {
+                    {"Toutes", 1},
+                    {"EUR", 2},
+                    {"USD", 3},
+                    {"CV MAD", 4}
+                }
+            )
+            ```
+

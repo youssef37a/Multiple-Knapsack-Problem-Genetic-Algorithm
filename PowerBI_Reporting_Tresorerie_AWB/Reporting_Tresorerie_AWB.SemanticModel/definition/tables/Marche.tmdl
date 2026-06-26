@@ -1,0 +1,99 @@
+table Marche
+    lineageTag: c3d4e5f6-0003-0003-0003-000000000001
+
+    column Date
+        dataType: dateTime
+        isKey
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000002
+        summarizeBy: none
+        sourceColumn: Date
+        formatString: dd/MM/yyyy
+
+    column EURMAD
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000003
+        summarizeBy: none
+        sourceColumn: EURMAD
+        formatString: #,##0.0000
+
+    column USDMAD
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000004
+        summarizeBy: none
+        sourceColumn: USDMAD
+        formatString: #,##0.0000
+
+    column ESTR
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000005
+        summarizeBy: none
+        sourceColumn: ESTR
+        formatString: 0.00%
+
+    column SOFR
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000006
+        summarizeBy: none
+        sourceColumn: SOFR
+        formatString: 0.00%
+
+    column Delta_EURMAD
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000007
+        summarizeBy: none
+        sourceColumn: Delta_EURMAD
+        isHidden
+
+    column Delta_USDMAD
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000008
+        summarizeBy: none
+        sourceColumn: Delta_USDMAD
+        isHidden
+
+    column Delta_ESTR_bps
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-000000000009
+        summarizeBy: none
+        sourceColumn: Delta_ESTR_bps
+        isHidden
+
+    column Delta_SOFR_bps
+        dataType: double
+        lineageTag: c3d4e5f6-0003-0003-0003-00000000000a
+        summarizeBy: none
+        sourceColumn: Delta_SOFR_bps
+        isHidden
+
+    partition Marche-partition = m
+        mode: import
+        source
+            ```
+            let
+                // ⚠️ Modifier le chemin vers le fichier Excel si nécessaire
+                CheminFichier = CheminFichierExcel,
+                Source = Excel.Workbook(File.Contents(CheminFichier), null, null),
+                Sheet = Source{[Item="Marche", Kind="Sheet"]}[Data],
+                // Skip: titre (1) + légende (2) + vide (3) + en-têtes groupe (4)
+                Skip4 = Table.Skip(Sheet, 4),
+                PromoteHeaders = Table.PromoteHeaders(Skip4, [PromoteAllScalars=true]),
+                Filtered = Table.SelectRows(PromoteHeaders, each [Date] <> null and [Date] is not text),
+                Typed = Table.TransformColumnTypes(Filtered, {
+                    {"Date", type date},
+                    {"EUR / MAD", type number},
+                    {"USD / MAD", type number},
+                    {"€STR", type number},
+                    {"SOFR", type number}
+                }),
+                // Rename to clean column names (delta cols may be formulas — skip errors)
+                Renamed = Table.RenameColumns(Typed, {
+                    {"EUR / MAD", "EURMAD"},
+                    {"USD / MAD", "USDMAD"},
+                    {"€STR", "ESTR"},
+                    {"SOFR", "SOFR"}
+                }, MissingField.Ignore),
+                Selected = try Table.SelectColumns(Renamed, {"Date", "EURMAD", "USDMAD", "ESTR", "SOFR"}) otherwise Renamed
+            in
+                Selected
+            ```
+

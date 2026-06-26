@@ -1,0 +1,107 @@
+table PL
+    lineageTag: f2a3b4c5-0012-0012-0012-000000000001
+
+    column Date
+        dataType: dateTime
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000002
+        summarizeBy: none
+        sourceColumn: Date
+        formatString: dd/MM/yyyy
+
+    column Compartiment
+        dataType: text
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000003
+        summarizeBy: none
+        sourceColumn: Compartiment
+
+    column PL_N1
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000004
+        summarizeBy: sum
+        sourceColumn: PL_N1
+        formatString: #,##0
+
+    column PL_N
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000005
+        summarizeBy: sum
+        sourceColumn: PL_N
+        formatString: #,##0
+
+    column Variation
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000006
+        summarizeBy: sum
+        sourceColumn: Variation
+        formatString: #,##0
+
+    column PL_YTD_N
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000007
+        summarizeBy: sum
+        sourceColumn: PL_YTD_N
+        formatString: #,##0
+
+    column PL_YTD_N1
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000008
+        summarizeBy: sum
+        sourceColumn: PL_YTD_N1
+        formatString: #,##0
+
+    column Variation_YTD
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-000000000009
+        summarizeBy: sum
+        sourceColumn: Variation_YTD
+        formatString: #,##0
+
+    column Objectif
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-00000000000a
+        summarizeBy: sum
+        sourceColumn: Objectif
+        formatString: #,##0
+
+    column TRO
+        dataType: double
+        lineageTag: f2a3b4c5-0012-0012-0012-00000000000b
+        summarizeBy: none
+        sourceColumn: TRO
+        formatString: 0.00%
+
+    partition PL-partition = m
+        mode: import
+        source
+            ```
+            let
+                CheminFichier = CheminFichierExcel,
+                Source = Excel.Workbook(File.Contents(CheminFichier), null, null),
+                Sheet = Source{[Item="PL", Kind="Sheet"]}[Data],
+                Skip3 = Table.Skip(Sheet, 3),
+                PromoteHeaders = Table.PromoteHeaders(Skip3, [PromoteAllScalars=true]),
+                Filtered = Table.SelectRows(PromoteHeaders, each [Date] <> null and [Date] is not text and [Compartiment] <> "PL TRD"),
+                Typed = Table.TransformColumnTypes(Filtered, {{"Date", type date}}),
+                Renamed = Table.RenameColumns(Typed, {
+                    {"PL N-1", "PL_N1"},
+                    {"PL N", "PL_N"},
+                    {"Variation", "Variation"},
+                    {"PL YTD N", "PL_YTD_N"},
+                    {"PL YTD N-1", "PL_YTD_N1"},
+                    {"Variation YTD", "Variation_YTD"},
+                    {"Objectif", "Objectif"},
+                    {"TRO", "TRO"}
+                }, MissingField.Ignore),
+                FinalCols = Table.SelectColumns(Renamed, {
+                    "Date", "Compartiment", "PL_N1", "PL_N", "Variation",
+                    "PL_YTD_N", "PL_YTD_N1", "Variation_YTD", "Objectif", "TRO"
+                }, MissingField.Ignore),
+                ToNumbers = Table.TransformColumnTypes(FinalCols, {
+                    {"PL_N1", type number}, {"PL_N", type number}, {"Variation", type number},
+                    {"PL_YTD_N", type number}, {"PL_YTD_N1", type number},
+                    {"Variation_YTD", type number}, {"Objectif", type number}, {"TRO", type number}
+                })
+            in
+                ToNumbers
+            ```
+

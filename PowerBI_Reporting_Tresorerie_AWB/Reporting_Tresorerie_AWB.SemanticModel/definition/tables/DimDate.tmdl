@@ -1,0 +1,128 @@
+table DimDate
+    lineageTag: a1b2c3d4-0001-0001-0001-000000000001
+    isHidden
+
+    column Date
+        dataType: dateTime
+        isKey
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000002
+        summarizeBy: none
+        sourceColumn: [Date]
+        formatString: dd/MM/yyyy
+        isAvailableInMdx: false
+
+    column Annee
+        dataType: int64
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000003
+        summarizeBy: none
+        sourceColumn: Annee
+        isAvailableInMdx: false
+
+    column NumMois
+        dataType: int64
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000004
+        summarizeBy: none
+        sourceColumn: NumMois
+        isHidden
+        isAvailableInMdx: false
+
+    column NomMois
+        dataType: text
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000005
+        summarizeBy: none
+        sourceColumn: NomMois
+        sortByColumn: NumMois
+        isAvailableInMdx: false
+
+    column AbrevMois
+        dataType: text
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000006
+        summarizeBy: none
+        sourceColumn: AbrevMois
+        sortByColumn: NumMois
+        isAvailableInMdx: false
+
+    column Trimestre
+        dataType: int64
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000007
+        summarizeBy: none
+        sourceColumn: Trimestre
+        isAvailableInMdx: false
+
+    column NomTrimestre
+        dataType: text
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000008
+        summarizeBy: none
+        sourceColumn: NomTrimestre
+        sortByColumn: Trimestre
+        isAvailableInMdx: false
+
+    column LabelTrimestreAnnee
+        dataType: text
+        lineageTag: a1b2c3d4-0001-0001-0001-000000000009
+        summarizeBy: none
+        sourceColumn: LabelTrimestreAnnee
+        isAvailableInMdx: false
+
+    column LabelMoisAnnee
+        dataType: text
+        lineageTag: a1b2c3d4-0001-0001-0001-00000000000a
+        summarizeBy: none
+        sourceColumn: LabelMoisAnnee
+        sortByColumn: OrdreMois
+        isAvailableInMdx: false
+
+    column OrdreMois
+        dataType: int64
+        lineageTag: a1b2c3d4-0001-0001-0001-00000000000b
+        summarizeBy: none
+        sourceColumn: OrdreMois
+        isHidden
+        isAvailableInMdx: false
+
+    column OrdreTrimestre
+        dataType: int64
+        lineageTag: a1b2c3d4-0001-0001-0001-00000000000c
+        summarizeBy: none
+        sourceColumn: OrdreTrimestre
+        isHidden
+        isAvailableInMdx: false
+
+    hierarchy 'Hiérarchie Date'
+        lineageTag: a1b2c3d4-0001-0001-0001-00000000000d
+
+        level Annee
+            lineageTag: a1b2c3d4-0001-0001-0001-00000000000e
+            column: Annee
+
+        level Trimestre
+            lineageTag: a1b2c3d4-0001-0001-0001-00000000000f
+            column: NomTrimestre
+
+        level Mois
+            lineageTag: a1b2c3d4-0001-0001-0001-000000000010
+            column: NomMois
+
+        level Jour
+            lineageTag: a1b2c3d4-0001-0001-0001-000000000011
+            column: Date
+
+    partition DimDate-partition = dax
+        mode: import
+        source
+            ```
+            ADDCOLUMNS(
+                CALENDAR(DATE(2024, 1, 1), DATE(2026, 12, 31)),
+                "Annee", YEAR([Date]),
+                "NumMois", MONTH([Date]),
+                "NomMois", FORMAT([Date], "MMMM"),
+                "AbrevMois", FORMAT([Date], "MMM"),
+                "Trimestre", QUARTER([Date]),
+                "NomTrimestre", "T" & QUARTER([Date]),
+                "LabelTrimestreAnnee", "T" & QUARTER([Date]) & " " & YEAR([Date]),
+                "LabelMoisAnnee", FORMAT([Date], "MMM yyyy"),
+                "OrdreMois", YEAR([Date]) * 100 + MONTH([Date]),
+                "OrdreTrimestre", YEAR([Date]) * 10 + QUARTER([Date])
+            )
+            ```
+

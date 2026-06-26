@@ -1,0 +1,49 @@
+relationship DimDate_Cash
+    fromTable: Cash_Correspondants
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000001-0000-0000-0000-000000000001
+
+relationship DimDate_Placements
+    fromTable: Placements
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000002-0000-0000-0000-000000000002
+
+relationship DimDate_Emprunts
+    fromTable: Emprunts
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000003-0000-0000-0000-000000000003
+
+relationship DimDate_CPs_Historique
+    fromTable: CPs_Historique
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000004-0000-0000-0000-000000000004
+
+relationship DimDate_Gestion_Deleguee
+    fromTable: Gestion_Deleguee
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000005-0000-0000-0000-000000000005
+
+relationship DimDate_Marche
+    fromTable: Marche
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000006-0000-0000-0000-000000000006
+
+relationship DimDate_PL
+    fromTable: PL
+    fromColumn: Date
+    toTable: DimDate
+    toColumn: Date
+    lineageTag: rr000007-0000-0000-0000-000000000007
+

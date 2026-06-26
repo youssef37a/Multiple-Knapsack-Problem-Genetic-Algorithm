@@ -1,0 +1,6778 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "MainDashboard",
+  "displayName": "Reporting Trésorerie AWB",
+  "displayOption": "FitToWidth",
+  "height": 720,
+  "width": 1280,
+  "background": {
+    "color": "#F0F3F7",
+    "transparency": 0
+  },
+  "filterConfig": {
+    "filters": []
+  },
+  "visuals": [
+    {
+      "name": "gbl-topbar",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46,
+        "tabOrder": 0
+      },
+      "visual": {
+        "visualType": "shape",
+        "objects": {
+          "line": [
+            {
+              "properties": {
+                "lineColor": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "fillColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "general": [
+            {
+              "properties": {
+                "shapeType": {
+                  "value": "rectangle"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-filterbar",
+      "position": {
+        "x": 0,
+        "y": 46,
+        "width": 1280,
+        "height": 44,
+        "tabOrder": 1
+      },
+      "visual": {
+        "visualType": "shape",
+        "objects": {
+          "line": [
+            {
+              "properties": {
+                "lineColor": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "general": [
+            {
+              "properties": {
+                "shapeType": {
+                  "value": "rectangle"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tabbar",
+      "position": {
+        "x": 0,
+        "y": 90,
+        "width": 1280,
+        "height": 36,
+        "tabOrder": 2
+      },
+      "visual": {
+        "visualType": "shape",
+        "objects": {
+          "line": [
+            {
+              "properties": {
+                "lineColor": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "general": [
+            {
+              "properties": {
+                "shapeType": {
+                  "value": "rectangle"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-content-bg",
+      "position": {
+        "x": 0,
+        "y": 126,
+        "width": 1280,
+        "height": 594,
+        "tabOrder": 3
+      },
+      "visual": {
+        "visualType": "shape",
+        "objects": {
+          "line": [
+            {
+              "properties": {
+                "lineColor": {
+                  "solid": {
+                    "color": "#F0F3F7"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "fillColor": {
+                  "solid": {
+                    "color": "#F0F3F7"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "general": [
+            {
+              "properties": {
+                "shapeType": {
+                  "value": "rectangle"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-sl-annee",
+      "position": {
+        "x": 15,
+        "y": 50,
+        "width": 150,
+        "height": 36,
+        "tabOrder": 4
+      },
+      "visual": {
+        "visualType": "slicer",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "Annee"
+                    }
+                  },
+                  "queryRef": "DimDate.Annee"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "orientation": {
+                  "value": "Horizontal"
+                }
+              }
+            }
+          ],
+          "data": [
+            {
+              "properties": {
+                "mode": {
+                  "value": "Tile"
+                }
+              }
+            }
+          ],
+          "header": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ANNÉE"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "items": [
+            {
+              "properties": {
+                "fontColor": {
+                  "solid": {
+                    "color": "#1C2B3A"
+                  }
+                },
+                "background": {
+                  "solid": {
+                    "color": "#F0F3F7"
+                  }
+                },
+                "selectedColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "selectedFontColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "fontSize": {
+                  "value": 10
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-sl-mois",
+      "position": {
+        "x": 170,
+        "y": 50,
+        "width": 400,
+        "height": 36,
+        "tabOrder": 5
+      },
+      "visual": {
+        "visualType": "slicer",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "AbrevMois"
+                    }
+                  },
+                  "queryRef": "DimDate.AbrevMois"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "orientation": {
+                  "value": "Horizontal"
+                }
+              }
+            }
+          ],
+          "data": [
+            {
+              "properties": {
+                "mode": {
+                  "value": "Tile"
+                }
+              }
+            }
+          ],
+          "header": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "MOIS"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "items": [
+            {
+              "properties": {
+                "fontColor": {
+                  "solid": {
+                    "color": "#1C2B3A"
+                  }
+                },
+                "background": {
+                  "solid": {
+                    "color": "#F0F3F7"
+                  }
+                },
+                "selectedColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "selectedFontColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "fontSize": {
+                  "value": 10
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-sl-devise",
+      "position": {
+        "x": 575,
+        "y": 50,
+        "width": 230,
+        "height": 36,
+        "tabOrder": 6
+      },
+      "visual": {
+        "visualType": "slicer",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "SlicerDevise"
+                        }
+                      },
+                      "Property": "Devise"
+                    }
+                  },
+                  "queryRef": "SlicerDevise.Devise"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "orientation": {
+                  "value": "Horizontal"
+                }
+              }
+            }
+          ],
+          "data": [
+            {
+              "properties": {
+                "mode": {
+                  "value": "Tile"
+                }
+              }
+            }
+          ],
+          "header": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "DEVISE"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "items": [
+            {
+              "properties": {
+                "fontColor": {
+                  "solid": {
+                    "color": "#1C2B3A"
+                  }
+                },
+                "background": {
+                  "solid": {
+                    "color": "#F0F3F7"
+                  }
+                },
+                "selectedColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "selectedFontColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "fontSize": {
+                  "value": 10
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-sl-vue",
+      "position": {
+        "x": 810,
+        "y": 50,
+        "width": 265,
+        "height": 36,
+        "tabOrder": 7
+      },
+      "visual": {
+        "visualType": "slicer",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "SlicerVue"
+                        }
+                      },
+                      "Property": "NomVue"
+                    }
+                  },
+                  "queryRef": "SlicerVue.NomVue"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "orientation": {
+                  "value": "Horizontal"
+                }
+              }
+            }
+          ],
+          "data": [
+            {
+              "properties": {
+                "mode": {
+                  "value": "Tile"
+                }
+              }
+            }
+          ],
+          "header": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "VUE"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "items": [
+            {
+              "properties": {
+                "fontColor": {
+                  "solid": {
+                    "color": "#1C2B3A"
+                  }
+                },
+                "background": {
+                  "solid": {
+                    "color": "#F0F3F7"
+                  }
+                },
+                "selectedColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "selectedFontColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "fontSize": {
+                  "value": 10
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s1",
+      "position": {
+        "x": 1,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 8
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "POSITION LIQUIDITÉ"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "weight": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm01s1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s2",
+      "position": {
+        "x": 184,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 9
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "COMPTES CORRESP."
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm02s2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s3",
+      "position": {
+        "x": 367,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 10
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "PLACEMENTS"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm03s3"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s4",
+      "position": {
+        "x": 550,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 11
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "EMPRUNTS"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm04s4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s5",
+      "position": {
+        "x": 733,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 12
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "CPs / T-BILLS"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm05s5"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s6",
+      "position": {
+        "x": 916,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 13
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "GESTION DÉLÉGUÉE"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#6C3483"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm06s6"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "gbl-tab-s7",
+      "position": {
+        "x": 1099,
+        "y": 91,
+        "width": 182,
+        "height": 34,
+        "tabOrder": 14
+      },
+      "visual": {
+        "visualType": "actionButton",
+        "objects": {
+          "text": [
+            {
+              "properties": {
+                "text": {
+                  "value": "P&L"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                },
+                "textAlignment": {
+                  "value": "Center"
+                }
+              }
+            }
+          ],
+          "fill": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "fillColor": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "outline": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#CBD5E1"
+                  }
+                },
+                "weight": {
+                  "value": 1
+                }
+              }
+            }
+          ],
+          "action": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "actionType": {
+                  "value": "Bookmark"
+                },
+                "bookmark": {
+                  "value": "bm07s7"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "s1-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 15
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Liq — Globale CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Liq — Globale CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "LIQUIDITÉ GLOBALE"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s1-k2",
+      "position": {
+        "x": 326,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 16
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Total CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Total CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "CASH CORRESP. (M)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s1-k3",
+      "position": {
+        "x": 642,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 17
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Total CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Total CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "PLACEMENTS (Mrd)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s1-k4",
+      "position": {
+        "x": 958,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 18
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — Total CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — Total CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "CPs / T-BILLS (Mrd)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s1-ch-liq",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 820,
+        "height": 484,
+        "tabOrder": 19
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Liq — Évolution Totale (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Liq — Évolution Totale (selon Vue)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Évolution (selon Vue)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Évolution (selon Vue)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — Évolution (selon Vue)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s1-mc-repartition",
+      "position": {
+        "x": 840,
+        "y": 230,
+        "width": 430,
+        "height": 140,
+        "tabOrder": 20
+      },
+      "visual": {
+        "visualType": "multiRowCard",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Liq — % Cash"
+                    }
+                  },
+                  "queryRef": "_Mesures.Liq — % Cash"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Liq — % Placements"
+                    }
+                  },
+                  "queryRef": "_Mesures.Liq — % Placements"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Liq — % CPs"
+                    }
+                  },
+                  "queryRef": "_Mesures.Liq — % CPs"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s1-mc-marche",
+      "position": {
+        "x": 840,
+        "y": 378,
+        "width": 430,
+        "height": 140,
+        "tabOrder": 21
+      },
+      "visual": {
+        "visualType": "multiRowCard",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Marché — EUR/MAD"
+                    }
+                  },
+                  "queryRef": "_Mesures.Marché — EUR/MAD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Marché — USD/MAD"
+                    }
+                  },
+                  "queryRef": "_Mesures.Marché — USD/MAD"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Marché — €STR"
+                    }
+                  },
+                  "queryRef": "_Mesures.Marché — €STR"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Marché — SOFR"
+                    }
+                  },
+                  "queryRef": "_Mesures.Marché — SOFR"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 22
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Total CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Total CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "TOTAL CV MAD (M)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-k2",
+      "position": {
+        "x": 262,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 23
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Pivot Principal CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Pivot Principal CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "PIVOT PRINCIPAL (M)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-k3",
+      "position": {
+        "x": 514,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 24
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Pivot Secondaire CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Pivot Secondaire CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "PIVOT SECOND. (M)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-k4",
+      "position": {
+        "x": 766,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 25
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Annexes CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Annexes CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ANNEXES (M)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-k5",
+      "position": {
+        "x": 1018,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 26
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Variation vs J-1 (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Variation vs J-1 (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "Δ vs J-1 (M)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-ch-cash",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 820,
+        "height": 484,
+        "tabOrder": 27
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Évolution (selon Vue)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Pivot Principal CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Pivot Principal CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Pivot Secondaire CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Pivot Secondaire CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Annexes CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Annexes CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s2-mc-neg",
+      "position": {
+        "x": 840,
+        "y": 230,
+        "width": 430,
+        "height": 180,
+        "tabOrder": 28
+      },
+      "visual": {
+        "visualType": "multiRowCard",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Jours Négatifs YTD Pivot Principal"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Jours Négatifs YTD Pivot Principal"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Jours Négatifs YTD Pivot Secondaire"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Jours Négatifs YTD Pivot Secondaire"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Cash — Jours Négatifs YTD Annexes"
+                    }
+                  },
+                  "queryRef": "_Mesures.Cash — Jours Négatifs YTD Annexes"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 29
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Total CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Total CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ENCOURS TOTAL (Mrd)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-k2",
+      "position": {
+        "x": 262,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 30
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — TMP EUR Global"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — TMP EUR Global"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "TMP EUR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-k3",
+      "position": {
+        "x": 514,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 31
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — TMP USD Global"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — TMP USD Global"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "TMP USD"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-k4",
+      "position": {
+        "x": 766,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 32
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Spread EUR vs €STR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Spread EUR vs €STR (bps)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "SPREAD EUR vs €STR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-k5",
+      "position": {
+        "x": 1018,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 33
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Spread USD vs SOFR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Spread USD vs SOFR (bps)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "SPREAD USD vs SOFR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-ch-plac",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 820,
+        "height": 484,
+        "tabOrder": 34
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Évolution (selon Vue)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Banques Locales CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Banques Locales CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Banques Étrangères CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Banques Étrangères CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Filiale X CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Filiale X CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Filiale Z CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Filiale Z CV MAD (M)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s3-ch-breakdown",
+      "position": {
+        "x": 840,
+        "y": 230,
+        "width": 430,
+        "height": 484,
+        "tabOrder": 35
+      },
+      "visual": {
+        "visualType": "clusteredBarChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Banques Locales CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Banques Locales CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Banques Étrangères CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Banques Étrangères CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Filiale X CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Filiale X CV MAD (M)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Plac — Filiale Z CV MAD (M)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Plac — Filiale Z CV MAD (M)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 36
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Total CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Total CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ENCOURS TOTAL (Mrd)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-k2",
+      "position": {
+        "x": 262,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 37
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Coût EUR Global"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Coût EUR Global"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "COÛT EUR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-k3",
+      "position": {
+        "x": 514,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 38
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Coût USD Global"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Coût USD Global"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "COÛT USD"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-k4",
+      "position": {
+        "x": 766,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 39
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — NIM Global (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — NIM Global (bps)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "NIM GLOBAL"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-k5",
+      "position": {
+        "x": 1018,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 40
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Levier (Emp/Plac)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Levier (Emp/Plac)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "LEVIER Emp/Plac"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-ch-emp",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 820,
+        "height": 484,
+        "tabOrder": 41
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Évolution (selon Vue)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s4-mc-nim",
+      "position": {
+        "x": 840,
+        "y": 230,
+        "width": 430,
+        "height": 200,
+        "tabOrder": 42
+      },
+      "visual": {
+        "visualType": "multiRowCard",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — NIM Global (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — NIM Global (bps)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Levier (Emp/Plac)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Levier (Emp/Plac)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Spread EUR vs €STR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Spread EUR vs €STR (bps)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Emp — Spread USD vs SOFR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.Emp — Spread USD vs SOFR (bps)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 43
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — Total CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — Total CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ENCOURS TOTAL (Mrd)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-k2",
+      "position": {
+        "x": 262,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 44
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — Durée Moy. Pondérée (j)"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — Durée Moy. Pondérée (j)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "DURÉE MOY."
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#E07B00"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-k3",
+      "position": {
+        "x": 514,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 45
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — TMP EUR"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — TMP EUR"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "TMP EUR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-k4",
+      "position": {
+        "x": 766,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 46
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — TMP USD"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — TMP USD"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "TMP USD"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-k5",
+      "position": {
+        "x": 1018,
+        "y": 134,
+        "width": 248,
+        "height": 88,
+        "tabOrder": 47
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "CPs — Nombre Alertes Critiques"
+                    }
+                  },
+                  "queryRef": "_Mesures.CPs — Nombre Alertes Critiques"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ALERTES 🔴"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#B22222"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-tbl-limites",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 620,
+        "height": 484,
+        "tabOrder": 48
+      },
+      "visual": {
+        "visualType": "tableEx",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "Emetteur"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.Emetteur"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "LimiteGlobale_MAD"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.LimiteGlobale_MAD"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "ExpoTotale_MAD"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.ExpoTotale_MAD"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "UtilLimite_Pct"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.UtilLimite_Pct"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "Statut"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.Statut"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s5-tbl-tickets",
+      "position": {
+        "x": 638,
+        "y": 230,
+        "width": 632,
+        "height": 484,
+        "tabOrder": 49
+      },
+      "visual": {
+        "visualType": "tableEx",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "NumTicket"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.NumTicket"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "Emetteur"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.Emetteur"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "Devise"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.Devise"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "Montant"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.Montant"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "Taux"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.Taux"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "DateEcheance"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.DateEcheance"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CPs_TBills"
+                        }
+                      },
+                      "Property": "JoursRestants"
+                    }
+                  },
+                  "queryRef": "CPs_TBills.JoursRestants"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s6-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 50
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "GD — Total CV MAD (Mrd)"
+                    }
+                  },
+                  "queryRef": "_Mesures.GD — Total CV MAD (Mrd)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "ENCOURS TOTAL (Mrd)"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s6-k2",
+      "position": {
+        "x": 326,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 51
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "GD — Spread EUR vs €STR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.GD — Spread EUR vs €STR (bps)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "GAIN SPREAD EUR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s6-k3",
+      "position": {
+        "x": 642,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 52
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "GD — Spread USD vs SOFR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.GD — Spread USD vs SOFR (bps)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "GAIN SPREAD USD"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s6-k4",
+      "position": {
+        "x": 958,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 53
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Marché — €STR"
+                    }
+                  },
+                  "queryRef": "_Mesures.Marché — €STR"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#6C3483"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "€STR"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#6C3483"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s6-ch-gd",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 620,
+        "height": 484,
+        "tabOrder": 54
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "GD — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.GD — Évolution (selon Vue)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s6-ch-spread",
+      "position": {
+        "x": 638,
+        "y": 230,
+        "width": 632,
+        "height": 484,
+        "tabOrder": 55
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "GD — Spread EUR vs €STR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.GD — Spread EUR vs €STR (bps)"
+                },
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "GD — Spread USD vs SOFR (bps)"
+                    }
+                  },
+                  "queryRef": "_Mesures.GD — Spread USD vs SOFR (bps)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-k1",
+      "position": {
+        "x": 10,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 56
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "PL — Total YTD N (K MAD)"
+                    }
+                  },
+                  "queryRef": "_Mesures.PL — Total YTD N (K MAD)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "P&L YTD N"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "rgba(255,255,255,0.5)"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#C9A84C"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-k2",
+      "position": {
+        "x": 326,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 57
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "PL — TRO Global"
+                    }
+                  },
+                  "queryRef": "_Mesures.PL — TRO Global"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "TRO GLOBAL"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#1A7A4A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-k3",
+      "position": {
+        "x": 642,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 58
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "PL — Variation YTD vs N-1"
+                    }
+                  },
+                  "queryRef": "_Mesures.PL — Variation YTD vs N-1"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "Δ YTD vs N-1"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#2E6DA4"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-k4",
+      "position": {
+        "x": 958,
+        "y": 134,
+        "width": 312,
+        "height": 88,
+        "tabOrder": 59
+      },
+      "visual": {
+        "visualType": "card",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "PL — Objectif Total (K MAD)"
+                    }
+                  },
+                  "queryRef": "_Mesures.PL — Objectif Total (K MAD)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "labels": [
+            {
+              "properties": {
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "fontSize": {
+                  "value": 16
+                },
+                "fontWeight": {
+                  "value": "Bold"
+                }
+              }
+            }
+          ],
+          "categoryLabels": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "title": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "text": {
+                  "value": "OBJECTIF ANNUEL"
+                },
+                "fontColor": {
+                  "solid": {
+                    "color": "#4A5568"
+                  }
+                },
+                "fontSize": {
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "background": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                "transparency": {
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "border": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                },
+                "color": {
+                  "solid": {
+                    "color": "#0D1B2A"
+                  }
+                },
+                "radius": {
+                  "value": 6
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-ch-pl",
+      "position": {
+        "x": 10,
+        "y": 230,
+        "width": 820,
+        "height": 384,
+        "tabOrder": 60
+      },
+      "visual": {
+        "visualType": "lineChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "LabelMoisAnnee"
+                    }
+                  },
+                  "queryRef": "DimDate.LabelMoisAnnee"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "PL — Évolution (selon Vue)"
+                    }
+                  },
+                  "queryRef": "_Mesures.PL — Évolution (selon Vue)"
+                }
+              ]
+            }
+          }
+        },
+        "objects": {
+          "lineStyles": [
+            {
+              "properties": {
+                "strokeWidth": {
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "xAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ],
+          "yAxis": [
+            {
+              "properties": {
+                "show": {
+                  "value": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-ch-tro",
+      "position": {
+        "x": 840,
+        "y": 230,
+        "width": 430,
+        "height": 384,
+        "tabOrder": 61
+      },
+      "visual": {
+        "visualType": "clusteredBarChart",
+        "query": {
+          "queryState": {
+            "Category": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "Compartiment"
+                    }
+                  },
+                  "queryRef": "PL.Compartiment"
+                }
+              ]
+            },
+            "Y": {
+              "projections": [
+                {
+                  "field": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "PL — TRO par Compartiment"
+                    }
+                  },
+                  "queryRef": "_Mesures.PL — TRO par Compartiment"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    },
+    {
+      "name": "s7-tbl-pl",
+      "position": {
+        "x": 10,
+        "y": 618,
+        "width": 1260,
+        "height": 90,
+        "tabOrder": 62
+      },
+      "visual": {
+        "visualType": "tableEx",
+        "query": {
+          "queryState": {
+            "Values": {
+              "projections": [
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "Compartiment"
+                    }
+                  },
+                  "queryRef": "PL.Compartiment"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "PL_N"
+                    }
+                  },
+                  "queryRef": "PL.PL_N"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "PL_N1"
+                    }
+                  },
+                  "queryRef": "PL.PL_N1"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "PL_YTD_N"
+                    }
+                  },
+                  "queryRef": "PL.PL_YTD_N"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "PL_YTD_N1"
+                    }
+                  },
+                  "queryRef": "PL.PL_YTD_N1"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "Objectif"
+                    }
+                  },
+                  "queryRef": "PL.Objectif"
+                },
+                {
+                  "field": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PL"
+                        }
+                      },
+                      "Property": "TRO"
+                    }
+                  },
+                  "queryRef": "PL.TRO"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bookmarkConfig": {
+        "behavior": "hide"
+      }
+    }
+  ]
+}

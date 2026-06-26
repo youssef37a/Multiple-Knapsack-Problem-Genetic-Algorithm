@@ -1,0 +1,31 @@
+table SlicerVue
+    lineageTag: b2c3d4e5-0002-0002-0002-000000000001
+
+    column NomVue
+        dataType: text
+        lineageTag: b2c3d4e5-0002-0002-0002-000000000002
+        summarizeBy: none
+        sourceColumn: NomVue
+
+    column OrdreVue
+        dataType: int64
+        lineageTag: b2c3d4e5-0002-0002-0002-000000000003
+        summarizeBy: none
+        sourceColumn: OrdreVue
+        isHidden
+
+    partition SlicerVue-partition = dax
+        mode: import
+        source
+            ```
+            DATATABLE(
+                "NomVue", STRING,
+                "OrdreVue", INTEGER,
+                {
+                    {"Mensuel", 1},
+                    {"Trimestriel", 2},
+                    {"Annuel", 3}
+                }
+            )
+            ```
+

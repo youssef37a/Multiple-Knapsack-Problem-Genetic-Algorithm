@@ -1,0 +1,133 @@
+table CPs_TBills
+    lineageTag: b8c9d0e1-0008-0008-0008-000000000001
+
+    column NumTicket
+        dataType: text
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000002
+        summarizeBy: none
+        sourceColumn: NumTicket
+
+    column Type
+        dataType: text
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000003
+        summarizeBy: none
+        sourceColumn: Type
+
+    column Emetteur
+        dataType: text
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000004
+        summarizeBy: none
+        sourceColumn: Emetteur
+
+    column Devise
+        dataType: text
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000005
+        summarizeBy: none
+        sourceColumn: Devise
+
+    column DateEmission
+        dataType: dateTime
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000006
+        summarizeBy: none
+        sourceColumn: DateEmission
+        formatString: dd/MM/yyyy
+
+    column DateEcheance
+        dataType: dateTime
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000007
+        summarizeBy: none
+        sourceColumn: DateEcheance
+        formatString: dd/MM/yyyy
+
+    column Duree_j
+        dataType: int64
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000008
+        summarizeBy: none
+        sourceColumn: Duree_j
+        formatString: #,##0
+
+    column JoursRestants
+        dataType: int64
+        lineageTag: b8c9d0e1-0008-0008-0008-000000000009
+        summarizeBy: none
+        sourceColumn: JoursRestants
+        formatString: #,##0
+
+    column Montant
+        dataType: double
+        lineageTag: b8c9d0e1-0008-0008-0008-00000000000a
+        summarizeBy: sum
+        sourceColumn: Montant
+        formatString: #,##0
+
+    column Taux
+        dataType: double
+        lineageTag: b8c9d0e1-0008-0008-0008-00000000000b
+        summarizeBy: none
+        sourceColumn: Taux
+        formatString: 0.00%
+
+    column LimiteGlobale_MAD
+        dataType: double
+        lineageTag: b8c9d0e1-0008-0008-0008-00000000000c
+        summarizeBy: none
+        sourceColumn: LimiteGlobale_MAD
+        formatString: #,##0
+
+    column ExpoTotale_MAD
+        dataType: double
+        lineageTag: b8c9d0e1-0008-0008-0008-00000000000d
+        summarizeBy: none
+        sourceColumn: ExpoTotale_MAD
+        formatString: #,##0
+
+    column UtilLimite_Pct
+        dataType: double
+        lineageTag: b8c9d0e1-0008-0008-0008-00000000000e
+        summarizeBy: none
+        sourceColumn: UtilLimite_Pct
+        formatString: 0.00%
+
+    column Statut
+        dataType: text
+        lineageTag: b8c9d0e1-0008-0008-0008-00000000000f
+        summarizeBy: none
+        sourceColumn: Statut
+
+    partition CPs_TBills-partition = m
+        mode: import
+        source
+            ```
+            let
+                CheminFichier = CheminFichierExcel,
+                Source = Excel.Workbook(File.Contents(CheminFichier), null, null),
+                Sheet = Source{[Item="CPs_TBills", Kind="Sheet"]}[Data],
+                Skip4 = Table.Skip(Sheet, 4),
+                PromoteHeaders = Table.PromoteHeaders(Skip4, [PromoteAllScalars=true]),
+                Filtered = Table.SelectRows(PromoteHeaders, each [#"N° Ticket"] <> null and [#"N° Ticket"] is not text and [Émetteur] <> null),
+                Typed = Table.TransformColumnTypes(Filtered, {
+                    {"Date\nÉmission", type date},
+                    {"Date\nÉchéance", type date}
+                }),
+                Renamed = Table.RenameColumns(Typed, {
+                    {"N° Ticket", "NumTicket"},
+                    {"Émetteur", "Emetteur"},
+                    {"Date\nÉmission", "DateEmission"},
+                    {"Date\nÉchéance", "DateEcheance"},
+                    {"Durée\n(j)", "Duree_j"},
+                    {"Jours\nRest.", "JoursRestants"},
+                    {"Montant\n(Devise)", "Montant"},
+                    {"Taux\n(%)", "Taux"},
+                    {"Limite\nGlobale (MAD)", "LimiteGlobale_MAD"},
+                    {"Expo Totale\nÉmetteur", "ExpoTotale_MAD"},
+                    {"Util.\nLimite %", "UtilLimite_Pct"}
+                }, MissingField.Ignore),
+                FinalCols = Table.SelectColumns(Renamed, {
+                    "NumTicket", "Type", "Emetteur", "Devise",
+                    "DateEmission", "DateEcheance", "Duree_j", "JoursRestants",
+                    "Montant", "Taux", "LimiteGlobale_MAD", "ExpoTotale_MAD", "UtilLimite_Pct", "Statut"
+                }, MissingField.Ignore)
+            in
+                FinalCols
+            ```
+

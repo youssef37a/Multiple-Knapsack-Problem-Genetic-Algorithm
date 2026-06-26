@@ -1,0 +1,121 @@
+table Gestion_Deleguee
+    lineageTag: c9d0e1f2-0009-0009-0009-000000000001
+
+    column Date
+        dataType: dateTime
+        isKey
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000002
+        summarizeBy: none
+        sourceColumn: Date
+        formatString: dd/MM/yyyy
+
+    column EURMAD
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000003
+        summarizeBy: none
+        sourceColumn: EURMAD
+        isHidden
+
+    column USDMAD
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000004
+        summarizeBy: none
+        sourceColumn: USDMAD
+        isHidden
+
+    column ESTR
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000005
+        summarizeBy: none
+        sourceColumn: ESTR
+        isHidden
+
+    column SOFR
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000006
+        summarizeBy: none
+        sourceColumn: SOFR
+        isHidden
+
+    column Encours_EUR
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000007
+        summarizeBy: none
+        sourceColumn: Encours_EUR
+        formatString: #,##0
+
+    column Cout_EUR
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000008
+        summarizeBy: none
+        sourceColumn: Cout_EUR
+        formatString: 0.00%
+
+    column Encours_USD
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-000000000009
+        summarizeBy: none
+        sourceColumn: Encours_USD
+        formatString: #,##0
+
+    column Cout_USD
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-00000000000a
+        summarizeBy: none
+        sourceColumn: Cout_USD
+        formatString: 0.00%
+
+    column Total_CVMAD
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-00000000000b
+        summarizeBy: none
+        sourceColumn: Total_CVMAD
+        formatString: #,##0
+
+    column Spread_EUR_bps
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-00000000000c
+        summarizeBy: none
+        sourceColumn: Spread_EUR_bps
+        formatString: #,##0.0
+
+    column Spread_USD_bps
+        dataType: double
+        lineageTag: c9d0e1f2-0009-0009-0009-00000000000d
+        summarizeBy: none
+        sourceColumn: Spread_USD_bps
+        formatString: #,##0.0
+
+    partition Gestion_Deleguee-partition = m
+        mode: import
+        source
+            ```
+            let
+                CheminFichier = CheminFichierExcel,
+                Source = Excel.Workbook(File.Contents(CheminFichier), null, null),
+                Sheet = Source{[Item="Gestion_Deleguee", Kind="Sheet"]}[Data],
+                Skip4 = Table.Skip(Sheet, 4),
+                PromoteHeaders = Table.PromoteHeaders(Skip4, [PromoteAllScalars=true]),
+                Filtered = Table.SelectRows(PromoteHeaders, each [Date] <> null and [Date] is not text),
+                Typed = Table.TransformColumnTypes(Filtered, {{"Date", type date}}),
+                Renamed = Table.RenameColumns(Typed, {
+                    {"EUR/MAD", "EURMAD"},
+                    {"USD/MAD", "USDMAD"},
+                    {"€STR", "ESTR"},
+                    {"Encours EUR\nEmprunté", "Encours_EUR"},
+                    {"TMP EUR\n(Coût %)", "Cout_EUR"},
+                    {"Encours USD\nEmprunté", "Encours_USD"},
+                    {"TMP USD\n(Coût %)", "Cout_USD"},
+                    {"CV MAD\nTOTAL", "Total_CVMAD"},
+                    {"Spread EUR\nvs €STR (bps)\n€STR − TMP EUR", "Spread_EUR_bps"},
+                    {"Spread USD\nvs SOFR (bps)\nSOFR − TMP USD", "Spread_USD_bps"}
+                }, MissingField.Ignore),
+                FinalCols = Table.SelectColumns(Renamed, {
+                    "Date", "EURMAD", "USDMAD", "ESTR", "SOFR",
+                    "Encours_EUR", "Cout_EUR", "Encours_USD", "Cout_USD",
+                    "Total_CVMAD", "Spread_EUR_bps", "Spread_USD_bps"
+                }, MissingField.Ignore)
+            in
+                FinalCols
+            ```
+
