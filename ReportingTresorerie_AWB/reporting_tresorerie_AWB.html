@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporting Trésorerie — AWB</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A;--navy2:#1A3A5C;--gold:#C9A84C;--blue:#2E6DA4;--blue2:#D6E8F7;
+  --green:#1A7A4A;--green2:#D4EDDA;--red:#B22222;--red2:#FCE8E8;
+  --orange:#E07B00;--orange2:#FFF3CD;--purple:#6C3483;--teal:#0E6655;
+  --bg:#F0F3F7;--surface:#FFFFFF;--border:#CBD5E1;--text:#1C2B3A;--text2:#4A5568;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;scroll-behavior:smooth;}
+
+/* TOP BAR */
+.topbar{background:var(--navy);padding:0 20px;height:46px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;border-bottom:2px solid var(--gold);}
+.logo{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--gold);}
+.rtitle{font-size:10px;color:rgba(255,255,255,.45);margin-left:12px;}
+.dbadge{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);padding:3px 10px;border-radius:4px;}
+
+/* MARKET BAR */
+.mbar{background:var(--navy2);padding:5px 20px;display:flex;gap:18px;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);}
+.mi{display:flex;align-items:center;gap:5px;}
+.mn{font-size:8px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;}
+.mv{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--gold);}
+.md{font-size:9px;font-family:'JetBrains Mono',monospace;}
+.pos{color:#4ADE80;}.neg{color:#F87171;}
+.ms{width:1px;height:14px;background:rgba(255,255,255,.1);}
+
+/* FILTER BAR */
+.fbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:46px;z-index:200;}
+.fbar-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 0;}
+.fbar-row2{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:4px 0;border-top:1px solid rgba(203,213,225,.4);min-height:32px;transition:all .2s;}
+.fbar-row2.hidden{display:none;}
+.fl{font-size:8px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;white-space:nowrap;}
+.chips{display:flex;gap:3px;flex-wrap:wrap;}
+.chip{font-size:10px;padding:2px 9px;border-radius:20px;border:1px solid var(--border);cursor:pointer;background:var(--bg);color:var(--text2);font-weight:500;transition:all .15s;white-space:nowrap;}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip:hover:not(.on){border-color:var(--blue);color:var(--blue);}
+.chip.vue-btn{border-radius:4px;padding:3px 10px;font-weight:600;}
+.chip.vue-btn.on{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.fsep{width:1px;height:20px;background:var(--border);flex-shrink:0;}
+.slicer-label{font-size:8px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:.8px;background:var(--blue2);padding:2px 7px;border-radius:3px;margin-right:2px;}
+
+/* TABS / NAV */
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;overflow-x:auto;position:sticky;top:112px;z-index:100;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:10px 16px;font-size:10.5px;font-weight:600;color:var(--text2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:all .15s;text-decoration:none;}
+.tab.on{color:var(--navy);border-bottom-color:var(--gold);}
+.tab:hover:not(.on){color:var(--navy);background:var(--bg);}
+.tdot{width:6px;height:6px;border-radius:50%;}
+
+/* SECTION HEADERS */
+.sec-hdr{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--navy);margin-bottom:0;position:relative;}
+.sec-hdr-dot{width:10px;height:10px;border-radius:50%;}
+.sec-hdr-title{font-size:11px;font-weight:700;color:#fff;letter-spacing:.6px;text-transform:uppercase;}
+.sec-hdr-badge{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);padding:2px 8px;border-radius:3px;margin-left:auto;}
+
+/* PAGES — all always visible */
+.page{display:block;padding:14px 20px;scroll-margin-top:168px;}
+
+/* GRIDS */
+.krow{display:grid;gap:10px;margin-bottom:12px;}
+.k3{grid-template-columns:repeat(3,1fr);}
+.k4{grid-template-columns:repeat(4,1fr);}
+.k5{grid-template-columns:repeat(5,1fr);}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.g2e{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.gcol{display:flex;flex-direction:column;gap:12px;}
+
+/* CARDS */
+.kcard{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:11px 13px;position:relative;overflow:hidden;}
+.kcard::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;}
+.kcard.c-navy::before{background:var(--navy)}.kcard.c-blue::before{background:var(--blue)}
+.kcard.c-green::before{background:var(--green)}.kcard.c-red::before{background:var(--red)}
+.kcard.c-orange::before{background:var(--orange)}.kcard.c-purple::before{background:var(--purple)}
+.kcard.c-gold::before{background:var(--gold)}.kcard.c-teal::before{background:var(--teal)}
+.kcard.dark{background:var(--navy);border-color:var(--gold);}
+.kl{font-size:8px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.kcard.dark .kl{color:rgba(255,255,255,.45);}
+.kv{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--text);line-height:1;margin-bottom:4px;}
+.kcard.dark .kv{color:var(--gold);font-size:19px;}
+.ks{font-size:8.5px;color:var(--text2);}
+.kcard.dark .ks{color:rgba(255,255,255,.38);}
+.dp{color:var(--green);font-weight:700;}.dn{color:var(--red);font-weight:700;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px;}
+.ct{font-size:10px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;display:flex;justify-content:space-between;align-items:center;}
+.cs{font-size:8.5px;color:var(--text2);margin-bottom:10px;}
+.ey{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+.yb{font-size:8px;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--navy);color:var(--gold);}
+
+/* LEGEND */
+.leg{display:flex;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.li{display:flex;align-items:center;gap:4px;font-size:8.5px;color:var(--text2);}
+.ld{width:8px;height:8px;border-radius:50%;}
+
+/* TABLE */
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px;}
+.th2{padding:9px 13px;border-bottom:1px solid var(--border);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between;align-items:center;}
+table{width:100%;border-collapse:collapse;}
+thead th{background:var(--bg);padding:5px 9px;text-align:right;font-weight:700;color:var(--text2);font-size:8px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);}
+thead th:first-child{text-align:left;}
+tbody tr{border-bottom:1px solid rgba(203,213,225,.3);}
+tbody tr:hover{background:var(--bg);}
+tbody td{padding:5px 9px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:8.5px;}
+tbody td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:500;font-size:8.5px;}
+.trt td{font-weight:700;background:var(--navy);color:#fff;}
+.trt td:first-child{font-family:'Inter',sans-serif;}
+.gld{color:var(--gold)!important;}
+
+/* BARS */
+.bi{margin-bottom:9px;}
+.bt{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;}
+.bn{font-size:8.5px;font-weight:600;color:var(--text);}
+.bv{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;}
+.tr2{height:5px;background:var(--bg);border-radius:3px;overflow:hidden;}
+.f{height:100%;border-radius:3px;}
+.fp{background:var(--green);}.fn{background:var(--red);}.fb{background:var(--blue);}
+.fo{background:var(--orange);}.fpu{background:var(--purple);}
+
+/* GAUGE */
+.gi{display:flex;align-items:center;margin-bottom:7px;}
+.gl{font-size:8.5px;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gt{flex:2;height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin:0 7px;}
+.gf{height:100%;border-radius:4px;}
+.gp{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;width:30px;text-align:right;}
+
+/* DONUT */
+.dw{display:flex;align-items:center;gap:14px;}
+.dl{display:flex;flex-direction:column;gap:5px;}
+.dli{display:flex;align-items:center;gap:5px;font-size:8.5px;}
+.dd{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+
+/* YTD */
+.yg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px;}
+.yb2{background:var(--bg);border-radius:6px;padding:7px;text-align:center;}
+.yl{font-size:7.5px;font-weight:700;color:var(--text2);margin-bottom:2px;text-transform:uppercase;}
+.yv{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--navy);}
+
+/* ALERT */
+.als{background:var(--red2);border:1px solid var(--red);border-radius:6px;padding:7px 12px;font-size:8.5px;font-weight:700;color:var(--red);margin-bottom:10px;}
+
+/* TIMELINE */
+.te{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;}
+.ted{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;}
+.tei{flex:1;}
+.teda{font-size:7.5px;font-weight:700;color:var(--text2);margin-bottom:1px;}
+.tev{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;}
+.tes{font-size:7.5px;color:var(--text2);}
+
+/* TRO */
+.tro-h{color:var(--green);font-weight:700;}
+.tro-m{color:var(--orange);font-weight:700;}
+.tro-l{color:var(--red);font-weight:700;}
+
+/* VUE INDICATOR */
+.vue-badge{display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--orange2);color:var(--orange);border:1px solid var(--orange);}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="logo">AWB</div>
+    <div class="rtitle">REPORTING TRÉSORERIE & TRADING MONÉTAIRE</div>
+  </div>
+  <div class="dbadge">16 / 06 / 2026</div>
+</div>
+
+<!-- MARKET BAR -->
+<div class="mbar">
+  <div class="mi"><span class="mn">EUR/MAD</span><span class="mv">10.9842</span><span class="md pos">▲+0.0018</span></div>
+  <div class="ms"></div>
+  <div class="mi"><span class="mn">USD/MAD</span><span class="mv">9.8615</span><span class="md neg">▼−0.0043</span></div>
+  <div class="ms"></div>
+  <div class="mi"><span class="mn">€STR</span><span class="mv">3.7800%</span><span class="md neg">▼−1.5bps</span></div>
+  <div class="ms"></div>
+  <div class="mi"><span class="mn">SOFR</span><span class="mv">5.0600%</span><span class="md" style="color:rgba(255,255,255,.3)">—stable</span></div>
+  <div class="ms"></div>
+  <div class="mi"><span class="mn">NIM</span><span class="mv" style="color:#4ADE80">+18.4bps</span><span class="md pos">▲+2.1bps YTD</span></div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="fbar">
+  <!-- ROW 1 : Niveau + Année -->
+  <div class="fbar-row">
+    <div style="display:flex;align-items:center;gap:5px;">
+      <span class="fl">Niveau</span>
+      <div class="chips" id="chips-vue">
+        <span class="chip vue-btn on" data-vue="quotidien">Jour J</span>
+        <span class="chip vue-btn" data-vue="mensuel">Mensuel</span>
+        <span class="chip vue-btn" data-vue="trimestriel">Trimestriel</span>
+        <span class="chip vue-btn" data-vue="annuel">Annuel</span>
+      </div>
+    </div>
+    <div class="fsep"></div>
+    <div style="display:flex;align-items:center;gap:5px;">
+      <span class="fl">Année</span>
+      <div class="chips" id="chips-year">
+        <span class="chip" data-group="year">2024</span>
+        <span class="chip" data-group="year">2025</span>
+        <span class="chip on" data-group="year">2026</span>
+        <span class="chip" data-group="year">Tout</span>
+      </div>
+    </div>
+    <div class="fsep"></div>
+    <div style="display:flex;align-items:center;gap:5px;">
+      <span class="fl">Devise</span>
+      <div class="chips">
+        <span class="chip on" data-group="devise">Toutes</span>
+        <span class="chip" data-group="devise">EUR</span>
+        <span class="chip" data-group="devise">USD</span>
+        <span class="chip" data-group="devise">CV MAD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2 : Mois toujours visible + Trimestre conditionnel -->
+  <div class="fbar-row2" id="slicer-mois">
+    <span class="slicer-label">Mois</span>
+    <div class="chips">
+      <span class="chip on" data-group="mois">Jan</span>
+      <span class="chip" data-group="mois">Fév</span>
+      <span class="chip" data-group="mois">Mar</span>
+      <span class="chip" data-group="mois">Avr</span>
+      <span class="chip" data-group="mois">Mai</span>
+      <span class="chip" data-group="mois">Jun</span>
+      <span class="chip" data-group="mois">Jul</span>
+      <span class="chip" data-group="mois">Aoû</span>
+      <span class="chip" data-group="mois">Sep</span>
+      <span class="chip" data-group="mois">Oct</span>
+      <span class="chip" data-group="mois">Nov</span>
+      <span class="chip" data-group="mois">Déc</span>
+    </div>
+    <div class="fsep" id="sep-quarter" style="display:none"></div>
+    <span class="slicer-label" id="lbl-quarter" style="display:none">Trimestre</span>
+    <div class="chips" id="chips-quarter" style="display:none">
+      <span class="chip on" data-group="quarter">Q1</span>
+      <span class="chip" data-group="quarter">Q2</span>
+      <span class="chip" data-group="quarter">Q3</span>
+      <span class="chip" data-group="quarter">Q4</span>
+    </div>
+  </div>
+</div>
+
+<!-- VUE INDICATOR (badge flottant) -->
+<div id="vue-indicator" style="position:fixed;bottom:16px;right:16px;z-index:999;display:none;">
+  <div class="vue-badge" id="vue-badge-text">
+    <span>📅</span><span id="vbi">Vue : Quotidien</span>
+  </div>
+</div>
+
+<!-- TABS / NAV ANCRES -->
+<div class="tabs" id="main-nav">
+  <a class="tab" href="#p1"><span class="tdot" style="background:var(--blue)"></span>POSITION LIQUIDITÉ</a>
+  <a class="tab" href="#p2"><span class="tdot" style="background:#4A90D9"></span>COMPTES CORRESP.</a>
+  <a class="tab" href="#p3"><span class="tdot" style="background:var(--green)"></span>PLACEMENTS</a>
+  <a class="tab" href="#p4"><span class="tdot" style="background:var(--red)"></span>EMPRUNTS</a>
+  <a class="tab" href="#p5"><span class="tdot" style="background:var(--orange)"></span>CPs / T-BILLS</a>
+  <a class="tab" href="#p6"><span class="tdot" style="background:var(--purple)"></span>GESTION DÉLÉGUÉE</a>
+  <a class="tab" href="#p7"><span class="tdot" style="background:var(--gold)"></span>P&L</a>
+</div>
+
+<!-- ═══ SECTION 1 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--blue)"></span>
+  <span class="sec-hdr-title">01 — Position Liquidité Globale</span>
+  <span class="sec-hdr-badge">Cash + Placements + CPs/T-Bills</span>
+</div>
+<div class="page" id="p1">
+  <div class="krow k4">
+    <div class="kcard dark">
+      <div class="kl">Position Liquidité Globale</div>
+      <div class="kv">34.5 Mrd MAD</div>
+      <div class="ks"><span class="dp">▲ +530 M</span> vs hier &nbsp;|&nbsp; <span class="dp">+3.8%</span> YTD N-1</div>
+      <div style="margin-top:6px;font-size:8px;color:rgba(255,255,255,.3)">Cash + Placements + CPs/T-Bills</div>
+    </div>
+    <div class="kcard c-blue">
+      <div class="kl">Cash Correspondants</div>
+      <div class="kv">7.49 Mrd</div>
+      <div class="ks"><span class="dp">▲ +94 M</span> vs hier &nbsp;|&nbsp; <span style="color:var(--blue);font-weight:700">21.7%</span> du total</div>
+    </div>
+    <div class="kcard c-green">
+      <div class="kl">Placements</div>
+      <div class="kv">18.4 Mrd</div>
+      <div class="ks"><span class="dp">▲ +320 M</span> YTD &nbsp;|&nbsp; <span style="color:var(--green);font-weight:700">53.3%</span> du total</div>
+    </div>
+    <div class="kcard c-orange">
+      <div class="kl">CPs / T-Bills</div>
+      <div class="kv">8.6 Mrd</div>
+      <div class="ks"><span class="dp">▲ +116 M</span> YTD &nbsp;|&nbsp; <span style="color:var(--orange);font-weight:700">24.9%</span> du total</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Évolution Position Liquidité — 3 Compartiments <span class="yb" id="chart-badge-p1">Quotidien — YTD 2026</span></div>
+      <div class="cs">Cash Corresp. + Placements + CPs/T-Bills — CV MAD &nbsp;|&nbsp; 📌 = Faits marquants</div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:var(--gold)"></div>Total Liquidité</div>
+        <div class="li"><div class="ld" style="background:var(--blue)"></div>Cash Corresp.</div>
+        <div class="li"><div class="ld" style="background:var(--green)"></div>Placements</div>
+        <div class="li"><div class="ld" style="background:var(--orange)"></div>CPs/T-Bills</div>
+      </div>
+      <svg id="chart-p1" style="width:100%;height:160px;" viewBox="0 0 620 160" preserveAspectRatio="none">
+        <!-- AXES -->
+        <line x1="0" y1="28" x2="620" y2="28" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="75" x2="620" y2="75" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="122" x2="620" y2="122" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="26" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" id="y3">38 Mrd</text>
+        <text x="2" y="73" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" id="y2">34 Mrd</text>
+        <text x="2" y="120" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" id="y1">30 Mrd</text>
+        <defs><linearGradient id="gLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".12"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></linearGradient></defs>
+        <!-- TOTAL AREA + LINE -->
+        <path d="M35,85 C90,82 140,77 190,71 C240,65 290,69 340,64 C390,59 440,52 490,48 C535,45 565,46 590,44" fill="url(#gLiq)" stroke="none"/>
+        <path d="M35,85 C90,82 140,77 190,71 C240,65 290,69 340,64 C390,59 440,52 490,48 C535,45 565,46 590,44" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+        <!-- PLACEMENTS -->
+        <path d="M35,98 C90,95 140,92 190,87 C240,82 290,86 330,82 C380,78 430,73 490,69 C535,67 565,67 590,66" fill="none" stroke="#1A7A4A" stroke-width="1.8"/>
+        <!-- CPs -->
+        <path d="M35,118 C90,117 140,116 190,114 C240,112 290,113 340,111 C390,109 440,106 490,104 C535,102 565,103 590,101" fill="none" stroke="#E07B00" stroke-width="1.5"/>
+        <!-- CASH -->
+        <path d="M35,126 C90,125 140,124 190,122 C240,120 290,121 340,120 C390,119 440,117 490,115 C535,114 565,115 590,113" fill="none" stroke="#2E6DA4" stroke-width="1.2"/>
+        <!-- MAX -->
+        <circle cx="140" cy="77" r="5" fill="none" stroke="#1A7A4A" stroke-width="1.5"/>
+        <text x="148" y="74" font-size="7" fill="#1A7A4A" font-family="JetBrains Mono">MAX 35.2</text>
+        <!-- MIN -->
+        <circle cx="290" cy="86" r="5" fill="none" stroke="#B22222" stroke-width="1.5"/>
+        <text x="298" y="91" font-size="7" fill="#B22222" font-family="JetBrains Mono">MIN 33.1</text>
+        <!-- FAITS MARQUANTS -->
+        <circle cx="190" cy="71" r="4" fill="#6C3483"/>
+        <text x="185" y="64" font-size="7" fill="#6C3483" text-anchor="middle">📌</text>
+        <circle cx="490" cy="48" r="4" fill="#6C3483"/>
+        <text x="485" y="41" font-size="7" fill="#6C3483" text-anchor="middle">📌</text>
+        <!-- TODAY -->
+        <line x1="590" y1="8" x2="590" y2="145" stroke="#C9A84C" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="590" cy="44" r="4" fill="#C9A84C"/>
+        <!-- X LABELS QUOTIDIEN -->
+        <g id="xlabels-daily">
+          <text x="35" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">02/01</text>
+          <text x="140" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">15/02</text>
+          <text x="240" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">16/03</text>
+          <text x="340" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">14/04</text>
+          <text x="440" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">12/05</text>
+          <text x="540" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">09/06</text>
+        </g>
+        <!-- X LABELS MENSUEL (hidden by default) -->
+        <g id="xlabels-monthly" style="display:none">
+          <text x="35" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+          <text x="140" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+          <text x="240" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+          <text x="340" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Avr</text>
+          <text x="440" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+          <text x="540" y="155" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jun</text>
+        </g>
+        <!-- X LABELS QUARTERLY (hidden by default) -->
+        <g id="xlabels-quarterly" style="display:none">
+          <text x="100" y="155" font-size="8" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">Q1 2026</text>
+          <text x="350" y="155" font-size="8" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">Q2 2026</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="gcol">
+      <div class="card">
+        <div class="ct">Répartition des 3 Compartiments</div>
+        <div class="dw" style="margin-top:6px">
+          <svg viewBox="0 0 90 90" style="width:85px;height:85px;flex-shrink:0;">
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#1A7A4A" stroke-width="16" stroke-dasharray="100 88" stroke-dashoffset="0"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#E07B00" stroke-width="16" stroke-dasharray="47 141" stroke-dashoffset="-100"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#2E6DA4" stroke-width="16" stroke-dasharray="41 147" stroke-dashoffset="-147"/>
+            <text x="45" y="49" font-size="8" font-weight="700" fill="#1C2B3A" text-anchor="middle" font-family="JetBrains Mono">34.5</text>
+          </svg>
+          <div class="dl">
+            <div class="dli"><div class="dd" style="background:var(--green)"></div><span>Placements 53%</span><span style="font-family:'JetBrains Mono';font-weight:700;margin-left:auto;color:var(--green)">18.4 Mrd</span></div>
+            <div class="dli"><div class="dd" style="background:var(--orange)"></div><span>CPs/T-Bills 25%</span><span style="font-family:'JetBrains Mono';font-weight:700;margin-left:auto;color:var(--orange)">8.6 Mrd</span></div>
+            <div class="dli"><div class="dd" style="background:var(--blue)"></div><span>Cash Corresp. 22%</span><span style="font-family:'JetBrains Mono';font-weight:700;margin-left:auto;color:var(--blue)">7.5 Mrd</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ey">Max &amp; Min Position YTD 2026</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div class="yb2" style="background:var(--green2)">
+            <div class="yl" style="color:var(--green)">MAX YTD</div>
+            <div class="yv" style="color:var(--green)">35.2 Mrd</div>
+            <div style="font-size:8px;color:var(--green)">15 Fév 2026</div>
+          </div>
+          <div class="yb2" style="background:var(--red2)">
+            <div class="yl" style="color:var(--red)">MIN YTD</div>
+            <div class="yv" style="color:var(--red)">33.1 Mrd</div>
+            <div style="font-size:8px;color:var(--red)">12 Mar 2026</div>
+          </div>
+          <div class="yb2" style="grid-column:span 2;background:var(--navy)">
+            <div class="yl" style="color:var(--gold)">Moy. YTD 2026 vs YTD 2025</div>
+            <div class="yv" style="color:var(--gold);font-size:15px">34.1 Mrd &nbsp;<span class="dp" style="font-size:12px">+3.8%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 2 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:#4A90D9"></span>
+  <span class="sec-hdr-title">02 — Comptes Correspondants</span>
+  <span class="sec-hdr-badge">Pivot Principal + Secondaire + Annexes</span>
+</div>
+<div class="page" id="p2">
+  <div class="krow k5">
+    <div class="kcard dark"><div class="kl">Total CV MAD</div><div class="kv">7.49 Mrd</div><div class="ks"><span class="dp">▲ +94 M</span> vs hier &nbsp;|&nbsp; <span class="dp">+4.1%</span> YTD N-1</div></div>
+    <div class="kcard c-navy"><div class="kl">Pivot Principal</div><div class="kv">4.82 Mrd</div><div class="ks"><span class="dp">▲ +120 M</span> vs hier &nbsp;|&nbsp; <span class="dp">+4.8%</span> YTD</div></div>
+    <div class="kcard c-blue"><div class="kl">Pivot Secondaire</div><div class="kv">1.94 Mrd</div><div class="ks"><span class="dn">▼ −38 M</span> vs hier &nbsp;|&nbsp; <span class="dp">+2.1%</span> YTD</div></div>
+    <div class="kcard c-blue"><div class="kl">Comptes Annexes</div><div class="kv">0.73 Mrd</div><div class="ks"><span class="dp">▲ +12 M</span> vs hier &nbsp;|&nbsp; <span class="dp">+1.4%</span> YTD</div></div>
+    <div class="kcard c-red"><div class="kl">Jours Négatifs YTD</div><div class="kv" style="font-size:11px;margin-top:4px;line-height:1.8"><span style="color:var(--green)">Pivot P. : 0 j</span><br><span style="color:var(--orange)">Pivot S. : 2 j</span><br><span style="color:var(--orange)">Annexes : 1 j</span></div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Évolution Comptes Correspondants <span class="yb" id="chart-badge-p2">Quotidien — YTD 2026</span></div>
+      <div class="cs">Pivot Principal, Secondaire, Annexes &nbsp;|&nbsp; 🔴 = jours solde négatif</div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:var(--navy)"></div>Pivot Principal</div>
+        <div class="li"><div class="ld" style="background:var(--blue)"></div>Pivot Secondaire</div>
+        <div class="li"><div class="ld" style="background:#94A3B8"></div>Annexes</div>
+        <div class="li"><div class="ld" style="background:var(--gold)"></div>Total CV MAD</div>
+      </div>
+      <svg style="width:100%;height:150px;" viewBox="0 0 600 150" preserveAspectRatio="none">
+        <line x1="0" y1="35" x2="600" y2="35" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="80" x2="600" y2="80" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="120" x2="600" y2="120" stroke="#E2E8F0" stroke-width=".5"/>
+        <defs><linearGradient id="gCash2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".1"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></linearGradient></defs>
+        <path d="M30,88 C80,84 130,80 180,74 C230,68 280,72 330,68 C380,64 430,57 480,53 C530,50 560,51 580,49" fill="url(#gCash2)" stroke="none"/>
+        <path d="M30,88 C80,84 130,80 180,74 C230,68 280,72 330,68 C380,64 430,57 480,53 C530,50 560,51 580,49" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+        <path d="M30,100 C80,97 130,94 180,89 C230,84 280,88 330,84 C380,80 430,73 480,69 C530,66 560,67 580,65" fill="none" stroke="#0D1B2A" stroke-width="2"/>
+        <path d="M30,120 C80,119 130,118 180,116 C230,114 280,115 330,113 C380,111 430,108 480,106 C530,104 560,105 580,103" fill="none" stroke="#2E6DA4" stroke-width="1.5"/>
+        <circle cx="220" cy="122" r="5" fill="var(--red)" opacity=".8"/>
+        <text x="230" y="119" font-size="6.5" fill="var(--red)">Nég. Pivot S.</text>
+        <text x="30" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="150" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="270" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="390" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Avr</text>
+        <text x="510" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jun</text>
+        <line x1="580" y1="8" x2="580" y2="135" stroke="#C9A84C" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="580" cy="49" r="4" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="gcol">
+      <div class="card">
+        <div class="ey">Comparaison YTD</div>
+        <div class="yg">
+          <div class="yb2"><div class="yl">YTD 2026</div><div class="yv">7.21 Mrd</div></div>
+          <div class="yb2"><div class="yl">YTD 2025</div><div class="yv" style="color:var(--text2)">6.93 Mrd</div></div>
+          <div class="yb2" style="grid-column:span 2;background:var(--green2)"><div class="yl" style="color:var(--green)">Δ YTD N vs N-1</div><div class="yv" style="color:var(--green);font-size:17px">+280 M ▲ +4.1%</div></div>
+        </div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="ey">Position du jour</div>
+        <table><thead><tr><th>Compte</th><th>EUR</th><th>USD</th><th>CV MAD</th></tr></thead>
+        <tbody>
+          <tr><td>Pivot Princ.</td><td>282 M</td><td>194 M</td><td>4 820 M</td></tr>
+          <tr><td>Pivot Sec.</td><td>105 M</td><td>72 M</td><td>1 940 M</td></tr>
+          <tr><td>Annexes</td><td>38 M</td><td>25 M</td><td>730 M</td></tr>
+          <tr class="trt"><td>TOTAL</td><td>425 M</td><td>291 M</td><td class="gld">7 490 M</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--green)"></span>
+  <span class="sec-hdr-title">03 — Placements</span>
+  <span class="sec-hdr-badge">BL · BE · Filiales · TMP · Spreads</span>
+</div>
+<div class="page" id="p3">
+  <div class="krow k5">
+    <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">18.4 Mrd</div><div class="ks"><span class="dp">▲ +320 M</span> YTD &nbsp;|&nbsp; <span class="dp">+4.1%</span> vs N-1</div></div>
+    <div class="kcard c-green"><div class="kl">TMP EUR Pondéré</div><div class="kv">4.20%</div><div class="ks"><span class="dp">▲ +14 bps</span> YTD &nbsp;|&nbsp; vs €STR 3.78% &nbsp;<span class="dp">+42 bps</span></div></div>
+    <div class="kcard c-blue"><div class="kl">TMP USD Pondéré</div><div class="kv">5.44%</div><div class="ks"><span class="dp">▲ +12 bps</span> YTD &nbsp;|&nbsp; vs SOFR 5.06% &nbsp;<span class="dp">+38 bps</span></div></div>
+    <div class="kcard c-green"><div class="kl">Spread EUR vs €STR</div><div class="kv">+42 bps</div><div class="ks"><span class="dp">4.20% − 3.78% — performance positive</span></div></div>
+    <div class="kcard c-blue"><div class="kl">Spread USD vs SOFR</div><div class="kv">+38 bps</div><div class="ks"><span class="dp">5.44% − 5.06% — performance positive</span></div></div>
+    <div class="kcard c-orange"><div class="kl">Top Contrepartie</div><div class="kv">44.6%</div><div class="ks">Banques Locales — 8.2 Mrd</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Évolution Encours Placements <span class="yb" id="chart-badge-p3">Quotidien — YTD 2026</span></div>
+      <div class="cs">CV MAD par contrepartie</div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:var(--gold)"></div>Total</div>
+        <div class="li"><div class="ld" style="background:var(--blue)"></div>Banques Locales</div>
+        <div class="li"><div class="ld" style="background:var(--green)"></div>Banques Étr.</div>
+        <div class="li"><div class="ld" style="background:var(--navy)"></div>Filiale X</div>
+        <div class="li"><div class="ld" style="background:#94A3B8"></div>Filiale Z</div>
+      </div>
+      <svg style="width:100%;height:150px;" viewBox="0 0 600 150" preserveAspectRatio="none">
+        <line x1="0" y1="35" x2="600" y2="35" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="80" x2="600" y2="80" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="120" x2="600" y2="120" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="33" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">20 Mrd</text>
+        <text x="2" y="78" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">17 Mrd</text>
+        <text x="2" y="118" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">14 Mrd</text>
+        <path d="M30,82 C80,78 130,74 180,70 C230,66 280,68 330,64 C380,60 430,56 480,53 C530,51 560,51 580,49" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+        <path d="M30,98 C80,95 130,92 180,88 C230,84 280,87 330,83 C380,79 430,76 480,73 C530,71 560,71 580,69" fill="none" stroke="#2E6DA4" stroke-width="1.8"/>
+        <path d="M30,116 C80,114 130,112 180,109 C230,107 280,109 330,107 C380,104 430,102 480,99 C530,97 560,97 580,96" fill="none" stroke="#1A7A4A" stroke-width="1.5"/>
+        <circle cx="480" cy="53" r="4" fill="#6C3483"/>
+        <text x="460" y="46" font-size="7" fill="#6C3483">📌</text>
+        <text x="30" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="180" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="330" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="480" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+        <circle cx="580" cy="49" r="4" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="gcol">
+      <div class="card">
+        <div class="ey">Répartition par contrepartie</div>
+        <div class="bi"><div class="bt"><span class="bn">Banques Locales</span><span class="bv" style="color:var(--blue)">44.6% — 8.2 Mrd</span></div><div class="tr2"><div class="f fb" style="width:100%"></div></div></div>
+        <div class="bi"><div class="bt"><span class="bn">Banques Étr.</span><span class="bv" style="color:var(--green)">32.1% — 5.9 Mrd</span></div><div class="tr2"><div class="f fp" style="width:72%"></div></div></div>
+        <div class="bi"><div class="bt"><span class="bn">Filiale X</span><span class="bv" style="color:var(--navy)">15.2% — 2.8 Mrd</span></div><div class="tr2"><div class="f" style="width:34%;background:var(--navy)"></div></div></div>
+        <div class="bi"><div class="bt"><span class="bn">Filiale Z</span><span class="bv" style="color:#94A3B8">8.1% — 1.5 Mrd</span></div><div class="tr2"><div class="f" style="width:18%;background:#94A3B8"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="ey">Répartition Devise + Durée Moy.</div>
+        <div class="dw">
+          <svg viewBox="0 0 70 70" style="width:65px;height:65px;flex-shrink:0;">
+            <circle cx="35" cy="35" r="22" fill="none" stroke="#2E6DA4" stroke-width="12" stroke-dasharray="83 55" stroke-dashoffset="0"/>
+            <circle cx="35" cy="35" r="22" fill="none" stroke="#1A7A4A" stroke-width="12" stroke-dasharray="55 83" stroke-dashoffset="-83"/>
+          </svg>
+          <div class="dl">
+            <div class="dli"><div class="dd" style="background:var(--blue)"></div><span>EUR 60% — 11.0 Mrd</span></div>
+            <div class="dli"><div class="dd" style="background:var(--green)"></div><span>USD 40% — 7.4 Mrd</span></div>
+            <div style="border-top:1px solid var(--border);padding-top:5px;margin-top:4px;font-size:8px;">
+              <div>Durée moy. BL : <b>45 j</b></div>
+              <div>Durée moy. BE : <b>62 j</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g2e">
+    <div class="card">
+      <div class="ct">Spread EUR — TMP EUR vs €STR <span class="yb">YTD 2026</span></div>
+      <div class="cs">Basis points — zone verte = performance positive</div>
+      <svg style="width:100%;height:115px;" viewBox="0 0 520 115" preserveAspectRatio="none">
+        <defs><linearGradient id="gSEUR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A7A4A" stop-opacity=".15"/><stop offset="100%" stop-color="#1A7A4A" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="18" x2="520" y2="18" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="58" x2="520" y2="58" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="0" y1="95" x2="520" y2="95" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="16" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+60bps</text>
+        <text x="2" y="56" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+30bps</text>
+        <text x="2" y="93" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0bps</text>
+        <path d="M25,52 C80,49 135,46 190,43 C245,40 300,42 355,39 C400,37 445,36 495,34 L495,95 L25,95 Z" fill="url(#gSEUR)" stroke="none"/>
+        <path d="M25,52 C80,49 135,46 190,43 C245,40 300,42 355,39 C400,37 445,36 495,34" fill="none" stroke="#1A7A4A" stroke-width="2.2"/>
+        <line x1="0" y1="68" x2="520" y2="68" stroke="#6C3483" stroke-width="1.2" stroke-dasharray="5,3"/>
+        <text x="435" y="65" font-size="7" fill="#6C3483" font-family="JetBrains Mono">€STR</text>
+        <path d="M25,43 C80,41 135,38 190,35 C245,33 300,35 355,32 C400,30 445,29 495,27" fill="none" stroke="#2E6DA4" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="435" y="25" font-size="7" fill="#2E6DA4" font-family="JetBrains Mono">TMP EUR</text>
+        <rect x="440" y="26" width="55" height="14" rx="3" fill="var(--green)"/>
+        <text x="467" y="36" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="JetBrains Mono">+42 bps</text>
+        <text x="25" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="155" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="285" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="415" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="ct">Spread USD — TMP USD vs SOFR <span class="yb">YTD 2026</span></div>
+      <div class="cs">Basis points — zone verte = performance positive</div>
+      <svg style="width:100%;height:115px;" viewBox="0 0 520 115" preserveAspectRatio="none">
+        <defs><linearGradient id="gSUSD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A7A4A" stop-opacity=".15"/><stop offset="100%" stop-color="#1A7A4A" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="18" x2="520" y2="18" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="58" x2="520" y2="58" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="0" y1="95" x2="520" y2="95" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="16" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+60bps</text>
+        <text x="2" y="56" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+30bps</text>
+        <text x="2" y="93" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0bps</text>
+        <path d="M25,55 C80,52 135,50 190,47 C245,44 300,46 355,43 C400,41 445,40 495,38 L495,95 L25,95 Z" fill="url(#gSUSD)" stroke="none"/>
+        <path d="M25,55 C80,52 135,50 190,47 C245,44 300,46 355,43 C400,41 445,40 495,38" fill="none" stroke="#1A7A4A" stroke-width="2.2"/>
+        <line x1="0" y1="70" x2="520" y2="70" stroke="#0E6655" stroke-width="1.2" stroke-dasharray="5,3"/>
+        <text x="435" y="67" font-size="7" fill="#0E6655" font-family="JetBrains Mono">SOFR</text>
+        <path d="M25,46 C80,44 135,42 190,39 C245,37 300,39 355,36 C400,34 445,33 495,31" fill="none" stroke="#2E6DA4" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="435" y="29" font-size="7" fill="#2E6DA4" font-family="JetBrains Mono">TMP USD</text>
+        <rect x="440" y="30" width="55" height="14" rx="3" fill="var(--green)"/>
+        <text x="467" y="40" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="JetBrains Mono">+38 bps</text>
+        <text x="25" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="155" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="285" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="415" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+      </svg>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="th2"><span>Détail par contrepartie</span><span style="font-size:9px;font-family:'JetBrains Mono';color:var(--green)">Total : 18.4 Mrd CV MAD</span></div>
+    <table><thead><tr><th>Contrepartie</th><th>Enc. EUR</th><th>TMP EUR</th><th>Spread EUR vs €STR</th><th>Enc. USD</th><th>TMP USD</th><th>Spread USD vs SOFR</th><th>CV MAD</th><th>% Total</th><th>Δ YTD MAD</th></tr></thead>
+    <tbody>
+      <tr><td>Banques Locales</td><td>470 M</td><td class="dp">4.22%</td><td class="dp">+44 bps</td><td>320 M</td><td class="dp">5.46%</td><td class="dp">+40 bps</td><td>8 200 M</td><td>44.6%</td><td class="dp">+180 M</td></tr>
+      <tr><td>Banques Étr.</td><td>310 M</td><td class="dp">4.18%</td><td class="dp">+40 bps</td><td>210 M</td><td class="dp">5.42%</td><td class="dp">+36 bps</td><td>5 900 M</td><td>32.1%</td><td class="dp">+95 M</td></tr>
+      <tr><td>Filiale X</td><td>150 M</td><td class="dp">4.15%</td><td class="dp">+37 bps</td><td>95 M</td><td class="dp">5.38%</td><td class="dp">+32 bps</td><td>2 800 M</td><td>15.2%</td><td class="dp">+32 M</td></tr>
+      <tr><td>Filiale Z</td><td>82 M</td><td class="dp">4.10%</td><td class="dp">+32 bps</td><td>51 M</td><td class="dp">5.35%</td><td class="dp">+29 bps</td><td>1 500 M</td><td>8.1%</td><td class="dp">+13 M</td></tr>
+      <tr class="trt"><td>TOTAL</td><td>1 012 M</td><td>4.20%</td><td class="dp">+42 bps</td><td>676 M</td><td>5.44%</td><td class="dp">+38 bps</td><td class="gld">18 400 M</td><td>100%</td><td class="dp">+320 M</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--red)"></span>
+  <span class="sec-hdr-title">04 — Emprunts</span>
+  <span class="sec-hdr-badge">Coût · NIM · Levier · Spreads</span>
+</div>
+<div class="page" id="p4">
+  <div class="krow k5">
+    <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">14.2 Mrd</div><div class="ks"><span class="dn">▼ −180 M</span> YTD &nbsp;|&nbsp; <span class="dn">−1.2%</span> vs N-1</div></div>
+    <div class="kcard c-red"><div class="kl">Coût EUR Pondéré</div><div class="kv">3.48%</div><div class="ks"><span class="dn">▲ +8 bps</span> YTD &nbsp;|&nbsp; vs €STR 3.78% &nbsp;<span class="dp">−30 bps</span></div></div>
+    <div class="kcard c-red"><div class="kl">Coût USD Pondéré</div><div class="kv">4.73%</div><div class="ks"><span class="dn">▲ +6 bps</span> YTD &nbsp;|&nbsp; vs SOFR 5.06% &nbsp;<span class="dp">−33 bps</span></div></div>
+    <div class="kcard c-green"><div class="kl">NIM Global</div><div class="kv">+18.4 bps</div><div class="ks">TMP Plac. − Coût Empr. &nbsp;<span class="dp">▲ +2.1 bps</span></div></div>
+    <div class="kcard c-orange"><div class="kl">Levier</div><div class="kv">0.77x</div><div class="ks">Emprunts / Placements = 14.2 / 18.4</div></div>
+    <div class="kcard c-blue"><div class="kl">Spread vs Benchmark</div><div class="kv" style="font-size:12px;margin-top:4px;line-height:1.8"><span class="dp">EUR : −30 bps</span><br><span class="dp" style="font-size:11px">USD : −33 bps</span></div><div class="ks">Emprunt sous marché ✓</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Évolution Encours + Coûts EUR &amp; USD <span class="yb">YTD 2026</span></div>
+      <div class="cs">CV MAD — overlay coût EUR vs €STR</div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:var(--red)"></div>Encours total</div>
+        <div class="li"><div class="ld" style="background:var(--orange)"></div>Coût Moy. EUR</div>
+        <div class="li"><div class="ld" style="background:var(--purple);border-radius:2px"></div>€STR (benchmark)</div>
+        <div class="li"><div class="ld" style="background:var(--teal);border-radius:2px"></div>SOFR</div>
+      </div>
+      <svg style="width:100%;height:150px;" viewBox="0 0 600 150" preserveAspectRatio="none">
+        <line x1="0" y1="35" x2="600" y2="35" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="80" x2="600" y2="80" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="120" x2="600" y2="120" stroke="#E2E8F0" stroke-width=".5"/>
+        <path d="M30,78 C80,80 130,83 180,82 C230,80 280,83 330,85 C380,87 430,86 480,88 C530,89 560,90 580,91" fill="none" stroke="#B22222" stroke-width="2.5"/>
+        <path d="M30,106 C80,105 130,104 180,102 C230,101 280,102 330,100 C380,99 430,99 480,98 C530,97 560,97 580,96" fill="none" stroke="#E07B00" stroke-width="1.8"/>
+        <line x1="0" y1="110" x2="600" y2="110" stroke="#6C3483" stroke-width="1.2" stroke-dasharray="5,3"/>
+        <text x="500" y="107" font-size="7" fill="#6C3483" font-family="JetBrains Mono">€STR</text>
+        <line x1="0" y1="100" x2="600" y2="100" stroke="#0E6655" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="500" y="97" font-size="7" fill="#0E6655" font-family="JetBrains Mono">SOFR</text>
+        <text x="30" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="180" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="330" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="480" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+      </svg>
+    </div>
+    <div class="gcol">
+      <div class="card">
+        <div class="ey">NIM — Comparaison YTD</div>
+        <div class="yg">
+          <div class="yb2" style="background:var(--green2)"><div class="yl" style="color:var(--green)">NIM YTD 2026</div><div class="yv" style="color:var(--green);font-size:18px">+18.4 bps</div></div>
+          <div class="yb2"><div class="yl">NIM YTD 2025</div><div class="yv" style="color:var(--text2);font-size:18px">+16.3 bps</div></div>
+          <div class="yb2" style="grid-column:span 2;background:var(--navy)"><div class="yl" style="color:var(--gold)">Δ NIM YTD N vs N-1</div><div class="yv" style="color:var(--gold);font-size:18px">+2.1 bps ▲</div></div>
+        </div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="ey">Levier — Évolution</div>
+        <svg style="width:100%;height:75px;" viewBox="0 0 240 75">
+          <line x1="0" y1="18" x2="240" y2="18" stroke="#E2E8F0" stroke-width=".5"/>
+          <line x1="0" y1="48" x2="240" y2="48" stroke="#E2E8F0" stroke-width=".5"/>
+          <text x="2" y="16" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">1.0x</text>
+          <text x="2" y="46" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0.7x</text>
+          <path d="M10,44 C40,42 70,41 100,39 C130,38 160,39 190,41 C210,42 225,42 235,43" fill="none" stroke="#E07B00" stroke-width="2"/>
+          <line x1="0" y1="33" x2="240" y2="33" stroke="#B22222" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="175" y="30" font-size="7" fill="#B22222">Seuil 0.85x</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="th2"><span>Détail par catégorie</span><span style="font-size:9px;font-family:'JetBrains Mono';color:var(--red)">Total : 14.2 Mrd CV MAD</span></div>
+    <table><thead><tr><th>Catégorie</th><th>CV MAD</th><th>Coût EUR</th><th>Spread EUR vs €STR</th><th>Coût USD</th><th>Spread USD vs SOFR</th><th>Δ YTD MAD</th></tr></thead>
+    <tbody>
+      <tr><td>Banques Locales</td><td>5 800 M</td><td class="dp">3.42%</td><td class="dp">−36 bps</td><td class="dp">4.68%</td><td class="dp">−38 bps</td><td class="dn">−80 M</td></tr>
+      <tr><td>Banques Étr.</td><td>3 200 M</td><td class="dp">3.61%</td><td class="dp">−17 bps</td><td class="dp">4.82%</td><td class="dp">−24 bps</td><td class="dp">+20 M</td></tr>
+      <tr><td>Filiale X</td><td>2 100 M</td><td class="dp">3.28%</td><td class="dp">−50 bps</td><td class="dp">4.55%</td><td class="dp">−51 bps</td><td class="dn">−40 M</td></tr>
+      <tr><td>Filiale Y</td><td>1 200 M</td><td class="dn">3.71%</td><td class="dn">−7 bps</td><td class="dn">4.91%</td><td class="dn">−15 bps</td><td class="dp">+10 M</td></tr>
+      <tr><td>Trades Loan</td><td>1 100 M</td><td class="dp">3.45%</td><td class="dp">−33 bps</td><td class="dp">4.72%</td><td class="dp">−34 bps</td><td class="dn">−50 M</td></tr>
+      <tr><td>DAT</td><td>500 M</td><td class="dp">3.18%</td><td class="dp">−60 bps</td><td class="dp">4.44%</td><td class="dp">−62 bps</td><td class="dn">−30 M</td></tr>
+      <tr><td>Filiale Z</td><td>300 M</td><td class="dp">3.35%</td><td class="dp">−43 bps</td><td class="dp">4.61%</td><td class="dp">−45 bps</td><td class="dn">−20 M</td></tr>
+      <tr class="trt"><td>TOTAL</td><td class="gld">14 200 M</td><td>3.48%</td><td class="dp">−30 bps</td><td>4.73%</td><td class="dp">−33 bps</td><td class="dn">−190 M</td></tr>
+    </tbody></table>
+  </div>
+  <!-- GRAPHES SPREAD EMPRUNTS -->
+  <div class="g2e">
+    <div class="card">
+      <div class="ct">Spread EUR — Coût EUR vs €STR <span class="yb">YTD 2026</span></div>
+      <div class="cs">Basis points — zone verte = emprunt EN DESSOUS du marché (gain)</div>
+      <svg style="width:100%;height:115px;" viewBox="0 0 520 115" preserveAspectRatio="none">
+        <defs><linearGradient id="gEmpEUR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A7A4A" stop-opacity=".12"/><stop offset="100%" stop-color="#1A7A4A" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="18" x2="520" y2="18" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="58" x2="520" y2="58" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="0" y1="95" x2="520" y2="95" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="16" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+60bps</text>
+        <text x="2" y="56" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+30bps</text>
+        <text x="2" y="93" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0bps</text>
+        <!-- Zone spread (coût SOUS benchmark = zone positive) -->
+        <path d="M25,52 C80,50 135,48 190,46 C245,44 300,46 355,43 C400,41 445,40 495,38 L495,95 L25,95 Z" fill="url(#gEmpEUR)" stroke="none"/>
+        <!-- Ligne spread -->
+        <path d="M25,52 C80,50 135,48 190,46 C245,44 300,46 355,43 C400,41 445,40 495,38" fill="none" stroke="#1A7A4A" stroke-width="2.2"/>
+        <!-- €STR (benchmark) -->
+        <line x1="0" y1="68" x2="520" y2="68" stroke="#6C3483" stroke-width="1.2" stroke-dasharray="5,3"/>
+        <text x="435" y="65" font-size="7" fill="#6C3483" font-family="JetBrains Mono">€STR</text>
+        <!-- Coût EUR -->
+        <path d="M25,62 C80,60 135,59 190,57 C245,56 300,57 355,55 C400,54 445,53 495,52" fill="none" stroke="#B22222" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="435" y="50" font-size="7" fill="#B22222" font-family="JetBrains Mono">Coût EUR</text>
+        <!-- Bulle spread -->
+        <rect x="440" y="30" width="55" height="14" rx="3" fill="var(--green)"/>
+        <text x="467" y="40" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="JetBrains Mono">−30 bps</text>
+        <text x="25" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="155" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="285" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="415" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="ct">Spread USD — Coût USD vs SOFR <span class="yb">YTD 2026</span></div>
+      <div class="cs">Basis points — zone verte = emprunt EN DESSOUS du marché (gain)</div>
+      <svg style="width:100%;height:115px;" viewBox="0 0 520 115" preserveAspectRatio="none">
+        <defs><linearGradient id="gEmpUSD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A7A4A" stop-opacity=".12"/><stop offset="100%" stop-color="#1A7A4A" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="18" x2="520" y2="18" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="58" x2="520" y2="58" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="0" y1="95" x2="520" y2="95" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="16" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+60bps</text>
+        <text x="2" y="56" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+30bps</text>
+        <text x="2" y="93" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0bps</text>
+        <path d="M25,54 C80,52 135,51 190,49 C245,47 300,49 355,46 C400,44 445,43 495,41 L495,95 L25,95 Z" fill="url(#gEmpUSD)" stroke="none"/>
+        <path d="M25,54 C80,52 135,51 190,49 C245,47 300,49 355,46 C400,44 445,43 495,41" fill="none" stroke="#1A7A4A" stroke-width="2.2"/>
+        <line x1="0" y1="70" x2="520" y2="70" stroke="#0E6655" stroke-width="1.2" stroke-dasharray="5,3"/>
+        <text x="435" y="67" font-size="7" fill="#0E6655" font-family="JetBrains Mono">SOFR</text>
+        <path d="M25,64 C80,62 135,61 190,59 C245,58 300,59 355,57 C400,55 445,54 495,53" fill="none" stroke="#B22222" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="435" y="51" font-size="7" fill="#B22222" font-family="JetBrains Mono">Coût USD</text>
+        <rect x="440" y="32" width="55" height="14" rx="3" fill="var(--green)"/>
+        <text x="467" y="42" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="JetBrains Mono">−33 bps</text>
+        <text x="25" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="155" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="285" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="415" y="108" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--orange)"></span>
+  <span class="sec-hdr-title">05 — CPs / T-Bills</span>
+  <span class="sec-hdr-badge">Limites · Tombées · TMP · Alertes</span>
+</div>
+<div class="page" id="p5">
+  <div class="krow k5">
+    <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">8.6 Mrd</div><div class="ks"><span class="dp">▲ +210 M</span> YTD &nbsp;|&nbsp; <span class="dp">+2.5%</span> vs N-1</div></div>
+    <div class="kcard c-orange"><div class="kl">Durée Moy. Portefeuille</div><div class="kv">47 jours</div><div class="ks">Pondérée par encours</div></div>
+    <div class="kcard c-blue"><div class="kl">Répartition Devise</div><div class="kv" style="font-size:12px;margin-top:4px;line-height:1.8"><span style="color:var(--blue)">USD : 58%</span><br><span style="color:var(--green);font-size:11px">EUR : 42%</span></div></div>
+    <div class="kcard c-green"><div class="kl">TMP EUR / USD</div><div class="kv" style="font-size:12px;margin-top:4px;line-height:1.8"><span class="dp">EUR : 4.18%</span><br><span class="dp" style="font-size:11px">USD : 5.41%</span></div></div>
+    <div class="kcard c-red"><div class="kl">Alertes Limites</div><div class="kv" style="margin-top:4px;font-size:12px"><span style="background:var(--red2);color:var(--red);padding:2px 6px;border-radius:3px;font-size:9px;font-weight:700">🔴 1 Critique</span><br><span style="background:var(--orange2);color:var(--orange);padding:2px 6px;border-radius:3px;font-size:9px;font-weight:700;margin-top:4px;display:inline-block">🟡 1 Vigilance</span></div></div>
+  </div>
+  <div class="als">⚠️ BNP PARIBAS — Utilisation limite : 93% — Exposition 653 M MAD / Limite 700 M MAD — Action requise</div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct">Utilisation des Limites</div>
+      <div class="cs">Exposition totale vs limite globale par émetteur</div>
+      <div class="gi"><span class="gl">BNP Paribas</span><div class="gt"><div class="gf" style="width:93%;background:var(--red)"></div></div><span class="gp" style="color:var(--red)">93%</span></div>
+      <div class="gi"><span class="gl">JP Morgan</span><div class="gt"><div class="gf" style="width:78%;background:var(--orange)"></div></div><span class="gp" style="color:var(--orange)">78%</span></div>
+      <div class="gi"><span class="gl">US Treasury</span><div class="gt"><div class="gf" style="width:61%;background:var(--green)"></div></div><span class="gp" style="color:var(--green)">61%</span></div>
+      <div class="gi"><span class="gl">France Trésor</span><div class="gt"><div class="gf" style="width:58%;background:var(--green)"></div></div><span class="gp" style="color:var(--green)">58%</span></div>
+      <div class="gi"><span class="gl">Goldman Sachs</span><div class="gt"><div class="gf" style="width:42%;background:var(--green)"></div></div><span class="gp" style="color:var(--green)">42%</span></div>
+      <div class="gi"><span class="gl">Germany Bund</span><div class="gt"><div class="gf" style="width:38%;background:var(--green)"></div></div><span class="gp" style="color:var(--green)">38%</span></div>
+      <div class="gi"><span class="gl">HSBC</span><div class="gt"><div class="gf" style="width:35%;background:var(--green)"></div></div><span class="gp" style="color:var(--green)">35%</span></div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);display:flex;gap:10px;font-size:8.5px;">
+        <span style="color:var(--red);font-weight:700">🔴 1</span><span style="color:var(--orange);font-weight:700">🟡 1</span><span style="color:var(--green);font-weight:700">🟢 20</span><span style="color:var(--text2)">sur 22 émetteurs</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Tombées sur 1 Mois</div>
+      <div class="cs">Échéances avant le 16/07/2026</div>
+      <div class="te"><div class="ted" style="background:var(--red)">3j</div><div class="tei"><div class="teda">19/06/2026</div><div class="tev" style="color:var(--red)">USD 85 M</div><div class="tes">JP Morgan — CP</div></div></div>
+      <div class="te"><div class="ted" style="background:var(--orange)">7j</div><div class="tei"><div class="teda">23/06/2026</div><div class="tev" style="color:var(--orange)">EUR 60 M</div><div class="tes">BNP Paribas — CP</div></div></div>
+      <div class="te"><div class="ted" style="background:var(--blue)">14j</div><div class="tei"><div class="teda">30/06/2026</div><div class="tev" style="color:var(--blue)">USD 120 M</div><div class="tes">US Treasury — T-Bill</div></div></div>
+      <div class="te"><div class="ted" style="background:var(--green)">30j</div><div class="tei"><div class="teda">14/07/2026</div><div class="tev" style="color:var(--green)">EUR 45 M</div><div class="tes">France Trésor — T-Bill</div></div></div>
+      <div style="background:var(--bg);border-radius:6px;padding:8px;margin-top:6px;">
+        <div style="font-size:8px;font-weight:700;color:var(--text2);margin-bottom:4px;text-transform:uppercase">Total tombées 1 mois</div>
+        <div style="display:flex;gap:16px;">
+          <div><span style="font-size:8px;color:var(--blue)">EUR</span>&nbsp;<span style="font-family:'JetBrains Mono';font-size:14px;font-weight:700;color:var(--blue)">105 M</span></div>
+          <div><span style="font-size:8px;color:var(--green)">USD</span>&nbsp;<span style="font-family:'JetBrains Mono';font-size:14px;font-weight:700;color:var(--green)">205 M</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Spreads vs Benchmarks</div>
+      <div class="cs">TMP portefeuille vs €STR et SOFR</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--green2);border-radius:6px;padding:10px;text-align:center;">
+          <div style="font-size:8px;font-weight:700;color:var(--green)">TMP EUR vs €STR</div>
+          <div style="font-family:'JetBrains Mono';font-size:20px;font-weight:700;color:var(--green)">+40 bps</div>
+          <div style="font-size:8px;color:var(--green)">4.18% vs 3.78%</div>
+        </div>
+        <div style="background:var(--green2);border-radius:6px;padding:10px;text-align:center;">
+          <div style="font-size:8px;font-weight:700;color:var(--green)">TMP USD vs SOFR</div>
+          <div style="font-family:'JetBrains Mono';font-size:20px;font-weight:700;color:var(--green)">+35 bps</div>
+          <div style="font-size:8px;color:var(--green)">5.41% vs 5.06%</div>
+        </div>
+      </div>
+      <svg style="width:100%;height:80px;" viewBox="0 0 240 80">
+        <line x1="0" y1="20" x2="240" y2="20" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="50" x2="240" y2="50" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="18" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+50bps</text>
+        <text x="2" y="48" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0bps</text>
+        <path d="M10,38 C50,36 90,34 130,32 C170,30 200,30 230,29" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+        <path d="M10,35 C50,33 90,31 130,29 C170,27 200,26 230,25" fill="none" stroke="#1A7A4A" stroke-width="2"/>
+        <text x="180" y="70" font-size="7" fill="#2E6DA4">— EUR</text>
+        <text x="205" y="70" font-size="7" fill="#1A7A4A">— USD</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 6 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--purple)"></span>
+  <span class="sec-hdr-title">06 — Gestion Déléguée</span>
+  <span class="sec-hdr-badge">Spreads gagnés · Filiales · CV MAD</span>
+</div>
+<div class="page" id="p6">
+  <div class="krow k4">
+    <div class="kcard dark"><div class="kl">Encours Total CV MAD</div><div class="kv">6.1 Mrd</div><div class="ks"><span class="dp">▲ +85 M</span> YTD &nbsp;|&nbsp; <span class="dp">+1.4%</span> vs N-1</div></div>
+    <div class="kcard c-purple"><div class="kl">Coût EUR (Filiale)</div><div class="kv">3.28%</div><div class="ks">vs €STR 3.78% &nbsp;→&nbsp; <span class="dp">Gain +50 bps</span></div></div>
+    <div class="kcard c-purple"><div class="kl">Coût USD (Filiale)</div><div class="kv">4.52%</div><div class="ks">vs SOFR 5.06% &nbsp;→&nbsp; <span class="dp">Gain +54 bps</span></div></div>
+    <div class="kcard c-green"><div class="kl">Gain Spread YTD</div><div class="kv" style="font-size:12px;margin-top:4px;line-height:1.8"><span class="dp">EUR : +50 bps</span><br><span class="dp" style="font-size:11px">USD : +54 bps</span></div><div class="ks"><span class="dp">▲ +3 bps</span> vs YTD N-1</div></div>
+  </div>
+  <div class="g2e">
+    <div class="card">
+      <div class="ct">Évolution Encours + Coût <span class="yb">YTD 2026</span></div>
+      <div class="cs">EUR et USD — CV MAD</div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:var(--purple)"></div>Enc. EUR</div>
+        <div class="li"><div class="ld" style="background:var(--teal)"></div>Enc. USD</div>
+        <div class="li"><div class="ld" style="background:var(--gold)"></div>Total CV MAD</div>
+      </div>
+      <svg style="width:100%;height:130px;" viewBox="0 0 400 130" preserveAspectRatio="none">
+        <line x1="0" y1="30" x2="400" y2="30" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="70" x2="400" y2="70" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="110" x2="400" y2="110" stroke="#E2E8F0" stroke-width=".5"/>
+        <path d="M20,65 C70,62 120,59 170,56 C220,53 270,55 320,52 C360,50 385,49 395,47" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+        <path d="M20,80 C70,77 120,75 170,72 C220,70 270,72 320,69 C360,67 385,66 395,64" fill="none" stroke="#6C3483" stroke-width="1.8"/>
+        <path d="M20,95 C70,93 120,91 170,89 C220,87 270,89 320,86 C360,84 385,83 395,81" fill="none" stroke="#0E6655" stroke-width="1.5"/>
+        <text x="20" y="125" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="120" y="125" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="220" y="125" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="320" y="125" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Avr</text>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="ct">Spreads Gagnés <span class="yb">YTD 2026</span></div>
+      <div class="cs">€STR − Coût EUR &nbsp;|&nbsp; SOFR − Coût USD (bps)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--green2);border-radius:6px;padding:10px;text-align:center;border-left:3px solid var(--green);">
+          <div style="font-size:8px;font-weight:700;color:var(--green)">Spread EUR vs €STR</div>
+          <div style="font-family:'JetBrains Mono';font-size:22px;font-weight:700;color:var(--green)">+50 bps</div>
+          <div style="font-size:8px;color:var(--green)">3.28% vs €STR 3.78%</div>
+        </div>
+        <div style="background:var(--green2);border-radius:6px;padding:10px;text-align:center;border-left:3px solid var(--green);">
+          <div style="font-size:8px;font-weight:700;color:var(--green)">Spread USD vs SOFR</div>
+          <div style="font-family:'JetBrains Mono';font-size:22px;font-weight:700;color:var(--green)">+54 bps</div>
+          <div style="font-size:8px;color:var(--green)">4.52% vs SOFR 5.06%</div>
+        </div>
+      </div>
+      <svg style="width:100%;height:80px;" viewBox="0 0 400 80" preserveAspectRatio="none">
+        <line x1="0" y1="20" x2="400" y2="20" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="50" x2="400" y2="50" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="2" y="18" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+80bps</text>
+        <text x="2" y="48" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">+40bps</text>
+        <path d="M20,35 C70,33 120,31 170,29 C220,27 270,29 320,27 C360,25 385,24 395,23" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+        <path d="M20,32 C70,30 120,28 170,26 C220,24 270,26 320,24 C360,22 385,21 395,20" fill="none" stroke="#1A7A4A" stroke-width="2"/>
+        <text x="20" y="72" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="200" y="72" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="380" y="72" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jun</text>
+      </svg>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="th2"><span>Détail journalier</span></div>
+    <table><thead><tr><th>Date</th><th>Enc. EUR</th><th>TMP EUR</th><th>Enc. USD</th><th>TMP USD</th><th>CV MAD</th><th>Spread EUR vs €STR</th><th>Spread USD vs SOFR</th><th>Δ vs J-1 MAD</th></tr></thead>
+    <tbody>
+      <tr><td>16/06/2026</td><td>420 M</td><td class="dp">3.28%</td><td>215 M</td><td class="dp">4.52%</td><td>6 730 M</td><td class="dp">+50 bps</td><td class="dp">+54 bps</td><td class="dp">+42 M</td></tr>
+      <tr><td>13/06/2026</td><td>415 M</td><td class="dp">3.29%</td><td>212 M</td><td class="dp">4.53%</td><td>6 688 M</td><td class="dp">+49 bps</td><td class="dp">+53 bps</td><td class="dn">−18 M</td></tr>
+      <tr><td>12/06/2026</td><td>418 M</td><td class="dp">3.30%</td><td>214 M</td><td class="dp">4.51%</td><td>6 706 M</td><td class="dp">+48 bps</td><td class="dp">+55 bps</td><td class="dp">+31 M</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 7 ═══ -->
+<div class="sec-hdr">
+  <span class="sec-hdr-dot" style="background:var(--gold)"></span>
+  <span class="sec-hdr-title">07 — P&amp;L TRD</span>
+  <span class="sec-hdr-badge">TRO · Objectif 2026 · Par compartiment</span>
+</div>
+<div class="page" id="p7">
+  <div class="krow k4">
+    <div class="kcard dark"><div class="kl">PL TRD YTD 2026</div><div class="kv">54.2 M MAD</div><div class="ks"><span class="dp">▲ +6.2 M</span> vs YTD 2025 &nbsp;|&nbsp; <span class="dp">+12.9%</span></div></div>
+    <div class="kcard c-gold"><div class="kl">TRO Global</div><div class="kv">29.3%</div><div class="ks">Objectif 2026 : 185.2 M MAD &nbsp;|&nbsp; à 50% de l'année</div></div>
+    <div class="kcard c-green"><div class="kl">Meilleur Compartiment</div><div class="kv" style="font-size:13px">Plac. &lt;1M</div><div class="ks">TRO : <span class="dp">38.2%</span> — 20.1 M MAD</div></div>
+    <div class="kcard c-red"><div class="kl">Compartiment en retard</div><div class="kv" style="font-size:13px">Emprunt MM</div><div class="ks">TRO : <span class="dn">18.4%</span> — 8.0 M / 43.5 M obj.</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Évolution P&L YTD vs Objectif <span class="yb">2026</span></div>
+      <div class="cs">Cumul mensuel PL TRD — vs trajectoire objectif annuel</div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:var(--gold)"></div>PL TRD YTD réalisé</div>
+        <div class="li"><div class="ld" style="background:var(--navy);border-radius:2px"></div>Trajectoire objectif</div>
+        <div class="li"><div class="ld" style="background:var(--green)"></div>PL TRD YTD N-1</div>
+      </div>
+      <svg style="width:100%;height:150px;" viewBox="0 0 600 150" preserveAspectRatio="none">
+        <line x1="0" y1="35" x2="600" y2="35" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="80" x2="600" y2="80" stroke="#E2E8F0" stroke-width=".5"/>
+        <line x1="0" y1="120" x2="600" y2="120" stroke="#E2E8F0" stroke-width=".5"/>
+        <text x="2" y="33" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">185 M</text>
+        <text x="2" y="78" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">92 M</text>
+        <text x="2" y="118" font-size="7" fill="#94A3B8" font-family="JetBrains Mono">0 M</text>
+        <line x1="30" y1="120" x2="580" y2="35" stroke="#0D1B2A" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <path d="M30,120 C90,113 150,105 210,97 C270,89 330,83 380,76" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+        <circle cx="380" cy="76" r="4" fill="#C9A84C"/>
+        <path d="M30,120 C90,114 150,108 210,102 C270,96 330,90 380,85 C430,80 480,75 530,70 C555,67 570,66 580,65" fill="none" stroke="#1A7A4A" stroke-width="1.5" opacity=".6"/>
+        <text x="30" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jan</text>
+        <text x="130" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Fév</text>
+        <text x="230" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mar</text>
+        <text x="330" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Avr</text>
+        <text x="430" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Mai</text>
+        <text x="530" y="145" font-size="7" fill="#94A3B8" font-family="JetBrains Mono" text-anchor="middle">Jun</text>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="ct">TRO par Compartiment</div>
+      <div class="cs">P&L YTD / Objectif annuel — Juin 2026</div>
+      <div class="bi"><div class="bt"><span class="bn">Placement &lt;1M</span><span class="bv tro-h">38.2%</span></div><div class="tr2"><div class="f fp" style="width:76%"></div></div><div style="font-size:8px;color:var(--text2);margin-top:1px">20.1 M / 52.5 M MAD</div></div>
+      <div class="bi"><div class="bt"><span class="bn">Placement &gt;1M</span><span class="bv tro-h">31.5%</span></div><div class="tr2"><div class="f fp" style="width:63%"></div></div><div style="font-size:8px;color:var(--text2);margin-top:1px">11.0 M / 35.0 M MAD</div></div>
+      <div class="bi"><div class="bt"><span class="bn">CPs/Tbills</span><span class="bv tro-m">28.1%</span></div><div class="tr2"><div class="f fb" style="width:56%"></div></div><div style="font-size:8px;color:var(--text2);margin-top:1px">12.2 M / 43.5 M MAD</div></div>
+      <div class="bi"><div class="bt"><span class="bn">Gestion déléguée</span><span class="bv tro-m">26.3%</span></div><div class="tr2"><div class="f fo" style="width:53%"></div></div><div style="font-size:8px;color:var(--text2);margin-top:1px">0.53 M / 2.0 M MAD</div></div>
+      <div class="bi"><div class="bt"><span class="bn">Emprunt MM</span><span class="bv tro-l">18.4%</span></div><div class="tr2"><div class="f fn" style="width:37%"></div></div><div style="font-size:8px;color:var(--red);margin-top:1px">⚠️ 8.0 M / 43.5 M MAD</div></div>
+      <div style="margin-top:10px;padding:8px;background:var(--navy);border-radius:6px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:'JetBrains Mono';font-size:15px;font-weight:700;color:var(--gold)">TRO GLOBAL : 29.3%</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.4)">54.2 M / 185.2 M</div>
+      </div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="th2"><span>Suivi P&L — Juin 2026 vs Juin 2025</span><span style="font-size:9px;color:var(--text2)">Date d'arrêtée : 30/06/2026</span></div>
+    <table><thead><tr><th>Compartiment PL</th><th>P&L juin-25</th><th>P&L juin-26</th><th>Variation</th><th>P&L YTD 2026</th><th>P&L YTD 2025</th><th>Variation YTD</th><th>Objectif 2026</th><th>TRO</th></tr></thead>
+    <tbody>
+      <tr><td>Placement &lt;1M</td><td>2 950 K</td><td>3 380 K</td><td class="dp">+430 K</td><td>20 100 K</td><td>17 200 K</td><td class="dp">+2 900 K</td><td>52 500 K</td><td class="tro-h">38.2%</td></tr>
+      <tr><td>Placement &gt;1M</td><td>1 680 K</td><td>1 820 K</td><td class="dp">+140 K</td><td>11 020 K</td><td>9 800 K</td><td class="dp">+1 220 K</td><td>35 000 K</td><td class="tro-m">31.5%</td></tr>
+      <tr><td>Emprunt MM</td><td>1 200 K</td><td>1 340 K</td><td class="dp">+140 K</td><td>8 010 K</td><td>9 100 K</td><td class="dn">−1 090 K</td><td>43 500 K</td><td class="tro-l">18.4%</td></tr>
+      <tr><td>CPs/Tbills</td><td>1 950 K</td><td>2 030 K</td><td class="dp">+80 K</td><td>12 210 K</td><td>11 400 K</td><td class="dp">+810 K</td><td>43 500 K</td><td class="tro-m">28.1%</td></tr>
+      <tr><td>Gestion déléguée</td><td>82 K</td><td>90 K</td><td class="dp">+8 K</td><td>526 K</td><td>480 K</td><td class="dp">+46 K</td><td>2 000 K</td><td class="tro-m">26.3%</td></tr>
+      <tr class="trt"><td>PL TRD</td><td>7 862 K</td><td>8 660 K</td><td class="dp">+798 K</td><td class="gld">54 200 K</td><td>47 980 K</td><td class="dp">+6 220 K</td><td class="gld">185 200 K</td><td style="color:var(--gold);font-weight:700">29.3%</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<script>
+// ── SCROLL-SPY : met en surbrillance l'onglet de la section visible ──
+const sections = ['p1','p2','p3','p4','p5','p6','p7'];
+const navLinks  = {};
+document.querySelectorAll('.tab').forEach(a=>{
+  const id = a.getAttribute('href').replace('#','');
+  navLinks[id] = a;
+});
+
+function updateActiveTab(){
+  let active = sections[0];
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){
+      const hdr = el.previousElementSibling; // sec-hdr just before
+      const top = (hdr||el).getBoundingClientRect().top;
+      if(top <= 175) active = id;
+    }
+  });
+  Object.values(navLinks).forEach(a=>a.classList.remove('on'));
+  if(navLinks[active]) navLinks[active].classList.add('on');
+}
+window.addEventListener('scroll', updateActiveTab, {passive:true});
+updateActiveTab();
+
+// ── FILTRES SIMPLES ───────────────────────────────────────────────
+['year','devise','mois','quarter'].forEach(group=>{
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(c=>{
+    c.addEventListener('click',()=>{
+      document.querySelectorAll(`[data-group="${group}"]`).forEach(x=>x.classList.remove('on'));
+      c.classList.add('on');
+    });
+  });
+});
+
+// ── VUE DYNAMIQUE ─────────────────────────────────────────────────
+const vueMap = {
+  quotidien:   { label:'Jour J',      showQ:false },
+  mensuel:     { label:'Mensuel',     showQ:false },
+  trimestriel: { label:'Trimestriel', showQ:true  },
+  annuel:      { label:'Annuel',      showQ:false },
+};
+
+function applyVue(vue) {
+  const cfg = vueMap[vue];
+
+  // Trimestre : visible seulement en vue Trimestriel
+  const showQ = cfg.showQ;
+  document.getElementById('sep-quarter').style.display   = showQ ? '' : 'none';
+  document.getElementById('lbl-quarter').style.display   = showQ ? '' : 'none';
+  document.getElementById('chips-quarter').style.display = showQ ? '' : 'none';
+
+  // Badge flottant
+  const badge = document.getElementById('vue-indicator');
+  const badgeText = document.getElementById('vbi');
+  badge.style.display = 'block';
+  badgeText.textContent = `Niveau : ${cfg.label}`;
+  setTimeout(()=>badge.style.display='none', 2500);
+
+  // Labels X du graphique principal
+  const dailyEl   = document.getElementById('xlabels-daily');
+  const monthlyEl = document.getElementById('xlabels-monthly');
+  const quarterEl = document.getElementById('xlabels-quarterly');
+  if(dailyEl)   dailyEl.style.display   = vue==='quotidien' ? '' : 'none';
+  if(monthlyEl) monthlyEl.style.display = (vue==='mensuel'||vue==='annuel') ? '' : 'none';
+  if(quarterEl) quarterEl.style.display = vue==='trimestriel' ? '' : 'none';
+
+  // Badges sur les charts
+  const suffix = vue==='quotidien'   ? 'Jour J — YTD 2026'
+               : vue==='mensuel'     ? 'Mensuel — 2026'
+               : vue==='trimestriel' ? 'Trimestriel — 2026'
+               : 'Annuel — 2026';
+  ['chart-badge-p1','chart-badge-p2','chart-badge-p3'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.textContent = suffix;
+  });
+}
+
+document.querySelectorAll('[data-vue]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-vue]').forEach(x=>x.classList.remove('on'));
+    btn.classList.add('on');
+    applyVue(btn.dataset.vue);
+  });
+});
+
+// Init
+applyVue('quotidien');
+</script>
+</body>
+</html>
